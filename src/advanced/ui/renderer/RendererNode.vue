@@ -75,6 +75,7 @@ onBeforeUnmount(() => ctx.setInvalid(id, false));
     <h3 v-if="node.title" class="rm-schema-renderer__heading">{{ node.title }}</h3>
     <SchemaForm
       :schema="node.schema" :ui-hints="node.uiHints" :field-options="ctx.settings.options"
+      :open-media-picker="ctx.settings.openMediaPicker"
       :model-value="formValues" :disabled="locked" @update:model-value="write"
       @draft-errors="ctx.setInvalid(id, Object.keys($event).length > 0)"
     />

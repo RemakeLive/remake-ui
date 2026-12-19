@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { effectScope } from 'vue';
+import { effectScope, h } from 'vue';
 import { filterLogEntries, formatLogEntries, logPage, logTime, type LogEntry } from '../src/advanced/ui/log/log-entries';
 import { useLogExport } from '../src/advanced/ui/log/use-log-export';
 import { createComponentRenderer } from './render-component';
@@ -101,5 +101,24 @@ describe('LogViewer', () => {
     const empty = await render(path, { entries: [], selectedId: 'gone' });
     expect(empty).toContain('No entries yet.');
     expect(empty).toContain('The selected entry is no longer available.');
+  });
+
+  test('lets hosts own filtered actions and metadata while paging and expanding a single entry', async () => {
+    const html = await render(path, {
+      entries, source: 'Server', pageSize: 1, selectedId: 'a b', copyable: false, downloadable: false,
+    }, {
+      controls: ({ filtered }: { filtered: LogEntry[] }) => h('div', 'Export ' + filtered.map(entry => entry.id).join(',')),
+      meta: ({ entry }: { entry: LogEntry }) => h('span', 'Event ' + entry.id),
+      details: ({ entry }: { entry: LogEntry }) => h('p', 'Details ' + entry.id),
+    });
+    expect(html).toContain('Export a b,2');
+    expect(html).toContain('Event 2');
+    expect(html).toContain('Event a b');
+    expect(html).toContain('Details a b');
+    expect(html).toContain('aria-expanded="true"');
+    expect(html).not.toContain('Event 0');
+    expect(html).not.toContain('Details 2');
+    expect(html).not.toContain('Search logs');
+    expect(html).not.toContain('Missing route');
   });
 });

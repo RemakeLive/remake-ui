@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="Entry extends LogEntry">
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue';
 import Button from '../../../Button.vue';
 import SearchInput from '../../../SearchInput.vue';
@@ -17,7 +17,7 @@ import { useLogExport } from './use-log-export';
 
 const props = withDefaults(defineProps<{
   /** Oldest first. Copy and download include every enumerable field of matching entries. */
-  entries: readonly LogEntry[];
+  entries: readonly Entry[];
   label?: string;
   /** Entries added by each request for older rows, clamped to 1–500. */
   pageSize?: number;
@@ -73,9 +73,9 @@ const levels = computed(() => {
 const filtered = computed(() => level.value ? matches.value.filter(entry => entry.level === level.value) : matches.value);
 const visible = computed(() => logPage(filtered.value, props.pageSize, pages.value, selectedId.value)
   .map(entry => ({ entry, time: logTime(entry) })));
-const selectionNotice = computed(() => {
+const selectionStatus = computed(() => {
   if (selectedId.value == null || visible.value.some(({ entry }) => entry.id === selectedId.value)) return '';
-  return t(props.entries.some(entry => entry.id === selectedId.value) ? 'logViewer.hidden' : 'logViewer.missing');
+  return props.entries.some(entry => entry.id === selectedId.value) ? 'hidden' : 'missing';
 });
 
 watch([search, source, level, () => props.pageSize], () => { pages.value = 1; });
@@ -107,68 +107,70 @@ async function loadMore(): Promise<void> {
 
 <template>
   <section class="log-viewer" :aria-label="label ?? t('logViewer.title')">
-    <div class="log-viewer__tools">
-      <SearchInput
-        ref="searchInput"
-        v-model="search"
-        class="log-viewer__search"
-        :label="t('logViewer.search')"
-        :placeholder="t('logViewer.search')"
-        :clear-label="t('logViewer.clearSearch')"
-      />
-      <ComboBox
-        class="log-viewer__source"
-        :model-value="source"
-        :options="sourceOptions"
-        :aria-label="t('logViewer.source')"
-        @update:model-value="source = $event ?? ''"
-      />
-      <div v-if="copyable || downloadable || clearable" class="log-viewer__actions" role="group" :aria-label="t('logViewer.actions')">
-        <IconButton
-          v-if="copyable"
-          :label="t(active ? 'logViewer.copyFiltered' : 'logViewer.copyAll')"
-          :disabled="!filtered.length"
-          @click="exportEntries(filtered)"
-        ><IconCopy /></IconButton>
-        <IconButton
-          v-if="downloadable"
-          :label="t('logViewer.download')"
-          :disabled="!filtered.length"
-          @click="exportEntries(filtered, filename)"
-        ><IconDownload /></IconButton>
-        <IconButton
-          v-if="clearable"
-          :label="t('logViewer.clear')"
-          :disabled="!entries.length"
-          variant="danger"
-          @click="emit('clear')"
-        ><IconTrash /></IconButton>
+    <slot name="controls" :filtered="filtered" :levels="levels" :selection-status="selectionStatus">
+      <div class="log-viewer__tools">
+        <SearchInput
+          ref="searchInput"
+          v-model="search"
+          class="log-viewer__search"
+          :label="t('logViewer.search')"
+          :placeholder="t('logViewer.search')"
+          :clear-label="t('logViewer.clearSearch')"
+        />
+        <ComboBox
+          class="log-viewer__source"
+          :model-value="source"
+          :options="sourceOptions"
+          :aria-label="t('logViewer.source')"
+          @update:model-value="source = $event ?? ''"
+        />
+        <div v-if="copyable || downloadable || clearable" class="log-viewer__actions" role="group" :aria-label="t('logViewer.actions')">
+          <IconButton
+            v-if="copyable"
+            :label="t(active ? 'logViewer.copyFiltered' : 'logViewer.copyAll')"
+            :disabled="!filtered.length"
+            @click="exportEntries(filtered)"
+          ><IconCopy /></IconButton>
+          <IconButton
+            v-if="downloadable"
+            :label="t('logViewer.download')"
+            :disabled="!filtered.length"
+            @click="exportEntries(filtered, filename)"
+          ><IconDownload /></IconButton>
+          <IconButton
+            v-if="clearable"
+            :label="t('logViewer.clear')"
+            :disabled="!entries.length"
+            variant="danger"
+            @click="emit('clear')"
+          ><IconTrash /></IconButton>
+        </div>
       </div>
-    </div>
 
-    <div v-if="levels.length || active" class="log-viewer__filters" role="group" :aria-label="t('logViewer.levels')">
-      <button class="log-viewer__level" type="button" :aria-pressed="!level" @click="level = ''">
-        {{ t('logViewer.allLevels') }} <span>{{ matches.length }}</span>
-      </button>
-      <button
-        v-for="item in levels"
-        :key="item.key"
-        type="button"
-        class="log-viewer__level"
-        :aria-pressed="level === item.key"
-        @click="level = level === item.key ? '' : item.key"
-      >
-        <i aria-hidden="true" :class="['log-viewer__dot', 'log-viewer__dot--' + item.key]" />
-        {{ t('logViewer.' + item.key) }} <span>{{ item.count }}</span>
-      </button>
-      <Button v-if="active" size="sm" variant="ghost" @click="resetFilters">{{ t('logViewer.reset') }}</Button>
-    </div>
-    <p class="log-viewer__summary" role="status">
-      <template v-if="filtered.length">{{ t('logViewer.results', { shown: visible.length, count: filtered.length }) }}</template>
-      <template v-else>{{ t(entries.length ? 'logViewer.noMatches' : 'logViewer.empty') }}</template>
-      <span v-if="dropped > 0">{{ t('logViewer.dropped', { count: dropped }) }}</span>
-      <span v-if="selectionNotice">{{ selectionNotice }}</span>
-    </p>
+      <div v-if="levels.length || active" class="log-viewer__filters" role="group" :aria-label="t('logViewer.levels')">
+        <button class="log-viewer__level" type="button" :aria-pressed="!level" @click="level = ''">
+          {{ t('logViewer.allLevels') }} <span>{{ matches.length }}</span>
+        </button>
+        <button
+          v-for="item in levels"
+          :key="item.key"
+          type="button"
+          class="log-viewer__level"
+          :aria-pressed="level === item.key"
+          @click="level = level === item.key ? '' : item.key"
+        >
+          <i aria-hidden="true" :class="['log-viewer__dot', 'log-viewer__dot--' + item.key]" />
+          {{ t('logViewer.' + item.key) }} <span>{{ item.count }}</span>
+        </button>
+        <Button v-if="active" size="sm" variant="ghost" @click="resetFilters">{{ t('logViewer.reset') }}</Button>
+      </div>
+      <p class="log-viewer__summary" role="status">
+        <template v-if="filtered.length">{{ t('logViewer.results', { shown: visible.length, count: filtered.length }) }}</template>
+        <template v-else>{{ t(entries.length ? 'logViewer.noMatches' : 'logViewer.empty') }}</template>
+        <span v-if="dropped > 0">{{ t('logViewer.dropped', { count: dropped }) }}</span>
+        <span v-if="selectionStatus">{{ t('logViewer.' + selectionStatus) }}</span>
+      </p>
+    </slot>
     <div role="status" class="log-viewer__notice" :class="{ 'log-viewer__notice--error': fallback || notice === 'logViewer.formatFailed' }">
       <template v-if="notice">{{ t(notice) }}</template>
     </div>
@@ -193,21 +195,23 @@ async function loadMore(): Promise<void> {
         >
           <IconChevronDown v-if="selectedId === entry.id" />
           <IconChevronRight v-else />
-          <span class="log-viewer__meta">
-            <span class="log-viewer__severity">
-              <i aria-hidden="true" :class="['log-viewer__dot', 'log-viewer__dot--' + entry.level]" />
-              {{ t('logViewer.' + entry.level) }}
+          <slot name="meta" :entry="entry" :time="time" :formatted-time="time ? timeFormat.format(time) : ''">
+            <span class="log-viewer__meta">
+              <span class="log-viewer__severity">
+                <i aria-hidden="true" :class="['log-viewer__dot', 'log-viewer__dot--' + entry.level]" />
+                {{ t('logViewer.' + entry.level) }}
+              </span>
+              <time v-if="time" :datetime="time.toISOString()">{{ timeFormat.format(time) }}</time>
+              <span class="log-viewer__origin">{{ entry.source }}</span>
+              <span v-if="entry.repeatCount && entry.repeatCount > 1" :aria-label="t('logViewer.repeated', { count: entry.repeatCount })">
+                ×{{ entry.repeatCount }}
+              </span>
             </span>
-            <time v-if="time" :datetime="time.toISOString()">{{ timeFormat.format(time) }}</time>
-            <span class="log-viewer__origin">{{ entry.source }}</span>
-            <span v-if="entry.repeatCount && entry.repeatCount > 1" :aria-label="t('logViewer.repeated', { count: entry.repeatCount })">
-              ×{{ entry.repeatCount }}
-            </span>
-          </span>
+          </slot>
           <span class="log-viewer__message">{{ entry.message }}</span>
         </button>
         <div v-show="selectedId === entry.id" :id="`${id}-details-${index}`" class="log-viewer__details">
-          <template v-if="selectedId === entry.id">
+          <slot v-if="selectedId === entry.id" name="details" :entry="entry">
             <JsonView
               :value="entry"
               :label="t('logViewer.details', { id: entry.id })"
@@ -220,7 +224,7 @@ async function loadMore(): Promise<void> {
               <template #icon><IconCopy /></template>
               {{ t('logViewer.copyEntry') }}
             </Button>
-          </template>
+          </slot>
         </div>
       </li>
     </ol>

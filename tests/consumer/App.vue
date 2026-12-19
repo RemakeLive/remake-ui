@@ -74,6 +74,7 @@ const pasted = ref('');
 const nested = ref<JsonObject>({ settings: { options: { count: 1 } }, enabled: true });
 const saved = ref('');
 const code = ref('first document');
+const templateEditor = ref<InstanceType<typeof CodeEditor> | null>(null);
 const logs = ref<LogEntry[]>([{ id: 1, level: 'info', message: 'First project', source: 'app' }]);
 const copyable = ref(true);
 const layout: SchemaNode = {
@@ -174,7 +175,8 @@ function onAction(name: string, values: JsonObject) {
     <div data-testid="serialized"><JsonView :value="serialized" switchable /></div>
     <SchemaRenderer v-model="nested" :schema="layout" @action="onAction" />
     <output data-testid="saved">{{ saved }}</output>
-    <CodeEditor v-model="code" aria-label="Template source" :rows="2" />
+    <CodeEditor ref="templateEditor" v-model="code" aria-label="Template source" :rows="2" />
+    <button type="button" @click="templateEditor?.replaceSelection('snippet')">Insert snippet</button>
     <button type="button" @click="code = 'next document'">Replace template</button>
     <section data-testid="logs">
       <LogViewer :entries="logs" :copyable="copyable" :downloadable="false" />

@@ -1,3 +1,5 @@
+@import './json-editor.css';
+
 
 /* BaseButton.vue. */
 .base-button {
@@ -230,29 +232,6 @@
 .rm-notification__close { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: var(--radius-md); color: var(--color-text-muted); }
 .rm-notification__close:hover { background: var(--color-bg-hover); color: var(--color-text); }
 .rm-notification__actions button:focus-visible, .rm-notification__close:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
-
-.rm-json-editor { position: relative; box-sizing: border-box; width: 100%; min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-json-bg); }
-.rm-json-editor:focus-within { border-color: var(--color-border-focus); box-shadow: var(--focus-ring); }
-.rm-json-editor--invalid { border-color: var(--color-text-danger); }
-.rm-json-editor--disabled { opacity: .6; }
-.rm-json-editor__input:disabled { cursor: not-allowed; }
-.rm-json-editor__input, .rm-json-editor__highlight { box-sizing: border-box; width: 100%; margin: 0; padding: var(--space-5); border: 0; font: 13px/1.5 var(--font-family-mono, monospace); letter-spacing: normal; tab-size: 2; white-space: pre; overflow-wrap: normal; }
-.rm-json-editor__input { position: relative; display: block; min-width: 0; resize: vertical; overflow: auto; outline: none; background: transparent; color: var(--color-text); caret-color: var(--color-text); }
-.rm-json-editor__highlight { position: absolute; inset: 0; height: 100%; overflow: hidden; color: var(--color-text); pointer-events: none; }
-.rm-json-editor__highlight::after { content: '\200b'; }
-.rm-json-editor--highlighted .rm-json-editor__input { color: transparent; -webkit-text-fill-color: transparent; }
-.rm-json-editor__input::selection { background: color-mix(in srgb, var(--color-accent) 35%, transparent); }
-.rm-json-editor__input::placeholder { color: var(--color-text-muted); -webkit-text-fill-color: var(--color-text-muted); }
-.rm-json-token--key { color: var(--color-json-key); }
-.rm-json-token--string { color: var(--color-json-string); }
-.rm-json-token--number { color: var(--color-json-number); }
-.rm-json-token--boolean { color: var(--color-json-boolean); }
-.rm-json-token--null { color: var(--color-json-null); }
-.rm-json-token--punct { color: var(--color-json-punct); }
-@media (forced-colors: active) {
-  .rm-json-editor__highlight { display: none; }
-  .rm-json-editor--highlighted .rm-json-editor__input { color: CanvasText; -webkit-text-fill-color: CanvasText; }
-}
 
 .rm-card { display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-panel); color: var(--color-text); }
 .rm-card__header, .rm-card__footer { padding: var(--space-4) var(--space-5); }

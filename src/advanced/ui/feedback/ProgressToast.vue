@@ -10,6 +10,8 @@ const props = withDefaults(defineProps<{
   label: string;
   message?: string;
   state?: ProgressToastState;
+  /** Localized phase name when multiple steps share the same progress state. */
+  stateLabel?: string;
   /** Fraction from 0 to 1. Omit it for an indeterminate running task. */
   progress?: number;
   dismissible?: boolean;
@@ -35,7 +37,7 @@ const display = computed(() => percent.value === undefined
     <div class="rm-progress-toast__content" role="status" aria-atomic="true">
       <div class="rm-progress-toast__heading">
         <strong :id="labelId">{{ label }}</strong>
-        <span class="rm-progress-toast__state">{{ t(`progressToast.${state}`) }}</span>
+        <span class="rm-progress-toast__state">{{ stateLabel ?? t(`progressToast.${state}`) }}</span>
         <span v-if="display" class="rm-progress-toast__percent" aria-hidden="true">{{ display }}</span>
       </div>
       <p v-if="message" class="rm-progress-toast__message">{{ message }}</p>

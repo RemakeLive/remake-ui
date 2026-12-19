@@ -298,7 +298,7 @@ export type DiffItem =
   | { type: 'fold'; /** Index of the first hidden row; unique per fold. */ start: number; count: number };
 
 export interface FoldOptions {
-  /** Unchanged lines kept around each change. Default 3. */
+  /** Unchanged lines kept around each change. Infinity disables folding. Default 3. */
   context?: number;
   /** Runs hiding fewer lines than this stay visible. Default 3. */
   minHidden?: number;
@@ -318,7 +318,7 @@ export function foldRows(rows: readonly DiffRow[], options: FoldOptions = {}): D
     const leading = index === 0 ? 0 : context;
     const trailing = end === rows.length ? 0 : context;
     const hidden = end - index - leading - trailing;
-    if (hidden < minHidden) {
+    if (context === Infinity || hidden < minHidden) {
       for (let at = index; at < end; at += 1) items.push({ type: 'row', index: at, row: elem(rows, at) });
     } else {
       for (let at = index; at < index + leading; at += 1) items.push({ type: 'row', index: at, row: elem(rows, at) });

@@ -104,6 +104,41 @@ describe('chart components', () => {
     expect(html).not.toContain('NaN');
   });
 
+  test('custom axis ticks keep complete inspection labels and suppress a duplicate heading', async () => {
+    const html = await render('/src/charts/SlotChart.vue', {
+      ...data, hideHeading: true, tickIndices: [1, 1, -1, 0.5, 2], tickLabel: (i: number) => 'Day ' + i,
+    });
+    expect(html).not.toContain('rm-chart__heading');
+    expect(html).toContain('aria-label="Visitors"');
+    expect(html).toContain('aria-valuetext="Mon, Views');
+    expect(html.match(/Day \d/g)).toEqual(['Day 1']);
+  });
+
+  test('a custom KPI comparison and summary preserve host rounding, dates and accessibility', async () => {
+    const html = await render('/src/charts/MetricStrip.vue', {
+      items: [{
+        label: 'Peak', value: 1002, previous: 1000, values: [1002, 500],
+        delta: { text: '=', direction: 0 }, summary: { average: '501', peak: 'Mon · 1,002' },
+      }],
+    });
+    expect(html).toContain('aria-label="Peak, 1,002, =, Previous 1,000"');
+    expect(html).toContain('data-direction="0"');
+    expect(html).toContain('Mon · 1,002');
+    expect(html).toContain('Average <b>501</b>');
+    expect(html).not.toContain('+0.2%');
+  });
+
+  test('compact rows keep the reference accessible and hide the floating chart until inspection', async () => {
+    const html = await render('/src/charts/MetricStrip.vue', {
+      compact: true, items: [{ label: 'Orders', value: 6, previous: 3, values: [1, 5] }],
+    });
+    expect(html).toContain('rm-metrics--compact');
+    expect(html).toContain('aria-label="Orders, 6, +100%, Previous 3"');
+    expect(html).not.toContain('rm-metrics__reference');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toMatch(/class="rm-metrics__preview" style="display:none;"/);
+  });
+
   test('empty charts render the configured message without an inoperable slider', async () => {
     const html = await render('/src/charts/SlotChart.vue', { ...data, labels: [], emptyLabel: 'Sin datos' });
     expect(html).toContain('Sin datos');

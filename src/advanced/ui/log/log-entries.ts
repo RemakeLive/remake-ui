@@ -63,7 +63,7 @@ export function logTime(entry: LogEntry): Date | undefined {
 }
 
 /** Keep an expanded entry visible when new records arrive, but never override active filters. */
-export function logPage(entries: readonly LogEntry[], pageSize: number, pages: number, selectedId?: LogEntry['id'] | null) {
+export function logPage<T extends LogEntry>(entries: readonly T[], pageSize: number, pages: number, selectedId?: LogEntry['id'] | null) {
   const size = Number.isFinite(pageSize) ? Math.min(500, Math.max(1, Math.floor(pageSize))) : 100;
   const limit = size * pages;
   const rows = entries.slice(-limit).reverse();

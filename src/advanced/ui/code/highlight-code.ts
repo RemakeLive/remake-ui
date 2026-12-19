@@ -9,7 +9,19 @@ export interface CodeEditorDiagnostic {
   message?: string;
 }
 
-type CodeToken = JsonEditorToken | { kind: 'error'; text: string };
+/** Token kinds are CSS suffixes for rm-json-token--*. Text is rendered verbatim. */
+export interface CodeEditorToken {
+  kind: string | null;
+  text: string;
+}
+export type CodeEditorTokenizer = (text: string) => readonly CodeEditorToken[] | null;
+
+function customTokens(text: string, tokenize: CodeEditorTokenizer): CodeEditorToken[] | null {
+  const tokens = tokenize(text);
+  // A partial overlay would obscure the actual input and misalign selections.
+  if (!tokens || tokens.length > 4000 || tokens.map(token => token.text).join('') !== text) return null;
+  return tokens.slice();
+}
 
 function templateTokens(text: string): JsonEditorToken[] | null {
   // Keep literal template text intact. Only highlight expressions inside {{ }} or {% %}.
@@ -64,14 +76,17 @@ function markOffset(text: string, mark: CodeEditorDiagnostic): number | undefine
 }
 
 /** Tokens are always plain text. On large inputs the native editor stays visible. */
-export function highlightCode(source: string, language: CodeEditorLanguage, mark?: CodeEditorDiagnostic | null): CodeToken[] | null {
+export function highlightCode(
+  source: string, language: CodeEditorLanguage, mark?: CodeEditorDiagnostic | null, tokenize?: CodeEditorTokenizer,
+): CodeEditorToken[] | null {
   if (source.length > 32_000) return null;
   const text = source.replace(/\r\n?/g, '\n');
-  const tokens: CodeToken[] | null = language === 'json' ? highlightJson(text)
+  const tokens: CodeEditorToken[] | null = tokenize ? customTokens(text, tokenize)
+    : language === 'json' ? highlightJson(text)
     : language === 'template' ? templateTokens(text) : [{ kind: 'plain', text }];
   if (!tokens) return null;
   const offset = mark && markOffset(text, mark);
-  if (offset == null) return language === 'text' || !text ? null : tokens;
+  if (offset == null) return (!tokenize && language === 'text') || !text ? null : tokens;
 
   let start = 0;
   for (const [index, token] of tokens.entries()) {

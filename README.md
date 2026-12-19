@@ -4,13 +4,13 @@ Remake UI is a Vue 3 component library extracted from TikTools. It provides acce
 
 ## Install
 
-The previous development prerelease is available from [GitHub Releases](https://github.com/RemakeLive/remake-ui/releases/tag/v0.1.0-dev.2); it is not yet published to the npm registry.
+Install the development prerelease from [GitHub Releases](https://github.com/RemakeLive/remake-ui/releases/tag/v0.1.0-dev.5).
 
 ```sh
-npm install https://github.com/RemakeLive/remake-ui/releases/download/v0.1.0-dev.2/remakelive-ui-0.1.0-dev.2.tgz
+npm install https://github.com/RemakeLive/remake-ui/releases/download/v0.1.0-dev.5/remakelive-ui-0.1.0-dev.5.tgz
 ```
 
-The release tarball's SHA-256 is `669987830211c45806e1d640ca3913e29f1f6ba0dfd573b98063d1a9f45f8f35`. Vue `^3.5.0` is a peer dependency.
+Check the tarball’s SHA-256 against the digest on the release page. Vue `^3.5.0` is a peer dependency.
 
 ## Usage
 
@@ -92,10 +92,10 @@ import '@remakelive/ui/styles.css';
 import '@remakelive/ui/advanced.css';
 ```
 
-Advanced components use English by
-default. Hosts can provide `uiLocaleKey` with a reactive locale, translation and
+Advanced components use English by default. The `englishMessages` export
+from `@remakelive/ui/advanced` lists every translation key and placeholder. Hosts can provide `uiLocaleKey` with a reactive locale, translation and
 number-formatting functions, and a localized-text resolver. `SchemaForm` accepts
-an `openMediaPicker` callback; hosts handle file selection and map application
+an `openMediaPicker` callback. Hosts handle file selection and map application
 specific schema hints and options to the generic `custom-search` field.
 File-drop paste is scoped to the drop zone or its enclosing import dialog.
 
@@ -194,7 +194,7 @@ both the viewer and the diff. A truncated diff cannot confirm equality.
 
 ### Settings, conditions and change review
 
-These components and the charts below are available in the source build. See
+See
 [the gallery examples](demo/portable) for complete Vue components.
 
 `SchemaSettingsEditor` keeps edits local until Save. It accepts the same field
@@ -202,6 +202,8 @@ options, hints and error messages as `SchemaForm`. Presets supply partial values
 Discard also clears incomplete JSON drafts. For an asynchronous save, pass
 `:model-value` and `:saving`, listen for `save`, then replace the stored values
 when persistence succeeds. Use a distinct Vue `key` when switching records.
+The `preset` slot customizes preset content. The `actions` slot receives
+`dirty`, `invalid` and `disabled` for additional controls.
 
 ```vue
 <script setup lang="ts">
@@ -228,13 +230,18 @@ const draft = ref(saved.value)
 record, while `null` is data. Control `mode` (`elements` or `code`), `layout`
 (`unified` or `side-by-side`) and `showUnchanged` with named models. Field mode
 treats arrays as single values. Both views default to 500 lines and 200,000
-characters. Remove any confidential fields before passing records to a viewer.
+characters. A hidden item still contributes to totals. Use the `tools` slot’s
+`hiddenCount` to explain filtered results. Remove any confidential fields
+before passing records to a viewer.
 
 `ConditionBuilder` edits a flat `ConditionRule[]` with a shared
 `v-model:match-mode` of `and` or `or`. Configure fields, choices and operators
 through `fields`. Numeric operands remain editable strings, lists use string
 arrays and unary operators omit the value. The `validation` event reports
 `{ valid, errors }` in row order. The application evaluates the rules.
+Use the `value`, `actions` and `detail` slots for domain-specific content.
+Pass `getRowKey` to preserve row identity when reordering conditions.
+Set `showAdd` or `showMatchMode` to false to supply external controls.
 
 ### Declarative interfaces
 
@@ -259,7 +266,8 @@ const layout: SchemaNode = {
   `list` for display, and `input`, `select`, `range`, `checkbox` or `form` for edits.
 - Bindings are literal top-level keys. A form without `bind` edits the root object.
   A bound form edits an object at that key. Supply choices inline or reference
-  an entry in the host's `options` map with `optionsFrom`.
+  an entry in the host's `options` map with `optionsFrom`. Provide
+  `openMediaPicker` to handle file selection in embedded forms.
 - Buttons emit `action(name, values)`. Handle recognized names in the host and
   pass pending names in `busyActions`. Invalid structured drafts disable actions.
   The host owns validation, permissions, navigation and persistence.
@@ -271,13 +279,13 @@ const layout: SchemaNode = {
 
 | Export from `@remakelive/ui/advanced` | Usage |
 | --- | --- |
-| `CodeEditor` | Edit text with `v-model`, set `language` to `template`, `json` or `text` and supply an optional one-based `errorMark` with line, column and message. Large documents stay editable without highlighting. |
+| `CodeEditor` | Edit text with `v-model`, set `language` to `template`, `json` or `text` and supply an optional one-based `errorMark` with line, column and message. Pass `tokenize` for custom highlighting. Tokens must reproduce the entire source. Call `replaceSelection(text)` through a template ref to insert text with undo support. |
 | `JsonRecordInspector` | Pass `records` containing a label, source and value. Navigate with `v-model:index` starting at zero, and handle `close`. |
-| `LogViewer` | Pass `entries` oldest first. Filter by search, level or source. A page contains 100 entries by default. Copy and download include all matching entries and their enumerable fields. Handle `clear` when `clearable` is enabled. |
+| `LogViewer` | Pass `entries` oldest first. Filter by search, level or source. A page contains 100 entries by default. Copy and download include all matching entries and their enumerable fields. Handle `clear` when `clearable` is enabled. Customize the toolbar and rows with `controls`, `meta` and `details` slots. |
 | `LanguageSwitcher` | Bind `v-model:locale`. Supply language tags in `locales`, optional display `names` and an optional `hrefFor` callback for real links. |
 | `StatusAction` | Supply `label`, `actionLabel` and a status `tone`. Handle `click` to show details or run the action. |
 | `SessionRecoveryDialog` | Control `v-model:open`, `state` (`expired` or `unavailable`) and `busy`. Handle `retry` and `pair` in the host. |
-| `ProgressToast` | Pass `label` and a progress fraction from 0 to 1. Omit progress for an indeterminate task. Handle `dismiss` to remove it. |
+| `ProgressToast` | Pass `label` and a progress fraction from 0 to 1. Omit progress for an indeterminate task. Use `stateLabel` for a custom status. Handle `dismiss` to remove it. |
 | `vSpotlight` | Import the directive and bind `v-spotlight="active"`. Escape or an outside click dismisses the highlight. Toggle the binding off and on to show it again. |
 
 ## Optional charts
@@ -310,6 +318,9 @@ Both plots support pointer, touch and keyboard inspection. Arrow keys, Home
 and End change the active point. Escape hides the tooltip. The `inspect` event
 emits an index or `null`. `ChartHoverTooltip` is also exported for custom plots.
 Use `locale`, `formatValue` and label props to localize the display.
+`tickIndices` and `tickLabel` customize the axis independently of inspection
+labels. Set `compact` on `MetricStrip` for a single column with floating previews.
+An item’s `summary` and `delta` override the calculated values.
 
 ## Optional design inspector
 

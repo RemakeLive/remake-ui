@@ -30,6 +30,14 @@ describe('CodeEditor highlighting', () => {
     expect(highlightCode('{{foo}}'.repeat(2_000), 'template')).toBeNull();
     expect(highlightCode('[]'.repeat(2_500), 'json')).toBeNull();
   });
+
+  test('marks custom syntax without modifying cached tokens or rendering an incomplete overlay', () => {
+    const tokens = [{ kind: 'tag', text: '<widget>' }];
+    const mark = { line: 1, column: 2 };
+    expect(highlightCode('<widget>', 'template', mark, () => tokens)).toContainEqual({ kind: 'error', text: 'widget' });
+    expect(tokens).toEqual([{ kind: 'tag', text: '<widget>' }]);
+    expect(highlightCode('<widget>!', 'template', mark, () => tokens)).toBeNull();
+  });
 });
 
 describe('CodeEditor history', () => {

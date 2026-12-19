@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { nextTick, reactive } from 'vue';
 import { conditionIssue, conditionOperators, conditionRule, type ConditionField } from '../src/advanced/ui/settings/conditions';
-import { matchesSettings, settingsActions, useSettingsDraft, type SettingsSource } from '../src/advanced/ui/settings/settings-draft';
+import { matchesSettings, settingsActions, useSettingsDraft, type SettingsSource, type SettingsPreset } from '../src/advanced/ui/settings/settings-draft';
 import { createComponentRenderer } from './render-component';
 
 const schema = {
@@ -145,6 +145,39 @@ describe('condition operands', () => {
 
 describe('portable settings components', () => {
   const render = createComponentRenderer();
+  test('shares validated presets and edit state with host actions', async () => {
+    const html = await render('/src/advanced/ui/settings/SchemaSettingsEditor.vue', {
+      schema, modelValue: {}, saving: true, presets: [{ id: 'normal', label: 'Normal', values: { limit: 4, key: 'secret' } }],
+    }, {
+      preset: ({ preset, active, disabled, apply }: { preset: SettingsPreset; active: boolean; disabled: boolean; apply: () => void }) =>
+        [Object.keys(preset.values).join(), active, disabled, typeof apply].join('/'),
+      actions: ({ dirty, invalid, disabled }: Record<string, boolean>) => [dirty, invalid, disabled].join('/'),
+    });
+    expect(html).toContain('limit/true/true/function');
+    expect(html).toContain('false/false/true');
+  });
+
+  test('custom condition pickers leave ordinary operands and list inputs intact', async () => {
+    const html = await render('/src/advanced/ui/settings/ConditionBuilder.vue', {
+      fields: [{ value: 'user', label: 'User', customValue: true }, { value: 'text', label: 'Text' }],
+      modelValue: [
+        { field: 'user', operator: 'eq', value: 'Ada' },
+        { field: 'user', operator: 'in', value: ['Grace'] },
+        { field: 'text', operator: 'contains', value: 'Hello' },
+      ],
+      showAdd: false, showMatchMode: false, getRowKey: (_: unknown, index: number) => 'entry ' + index,
+    }, {
+      value: ({ rule, update }: { rule: { value: string }; update: unknown }) => 'Picker ' + rule.value + ' ' + typeof update,
+      actions: ({ index }: { index: number }) => 'Action ' + index,
+      detail: ({ index }: { index: number }) => 'Detail ' + index,
+    });
+    expect(html).toContain('Picker Ada function');
+    expect(html).toContain('Grace');
+    expect(html).toContain('value="Hello"');
+    expect(html).toContain('Action 1');
+    expect(html).toContain('Detail 2');
+    expect(html).not.toMatch(/Add condition|All conditions|Duplicate condition|Picker Grace|Picker Hello/);
+  });
   test('renders imported conditions with distinct accessible IDs even for shared rule objects', async () => {
     const rule = { field: 'price', operator: 'eq', value: null };
     const html = await render('/src/advanced/ui/settings/ConditionBuilder.vue', {

@@ -16,6 +16,8 @@ export interface ChangeReviewItem {
   status?: ChangeReviewStatus;
   /** Number of records represented by this card. */
   count?: number;
+  /** Hide the card while retaining its contribution to totals and its expansion state. */
+  hidden?: boolean;
   editable?: boolean;
   alwaysShowFields?: boolean;
   /** Only undefined means the record is absent. Null is a JSON value. */

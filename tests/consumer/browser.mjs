@@ -17,6 +17,8 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(() => Object.defineProperty(crypto, 'randomUUID', { value: undefined, configurable: true }));
   await page.goto(process.env.CONSUMER_URL ?? 'http://127.0.0.1:4399');
+  assert.deepEqual(await page.evaluate(async () => (await import('/retained.ts')).checkCallbacks()), []);
+  assert.deepEqual(await page.evaluate(async () => (await import('/review.ts')).checkReview()), []);
   const dynamic = page.getByTestId('dynamic-attrs');
   const toggleAttrs = dynamic.getByRole('button');
   for (const state of [false, true, false, true]) {
@@ -348,6 +350,14 @@ try {
   await replaceDuringComposition(code, page.getByRole('button', { name: 'Replace template' }), 'next document');
   await code.press('Control+z');
   assert.equal(await code.inputValue(), 'next document');
+  await code.evaluate(input => input.setSelectionRange(0, 4, 'backward'));
+  await page.getByRole('button', { name: 'Insert snippet' }).click();
+  assert.equal(await code.inputValue(), 'snippet document');
+  await code.press('Control+z');
+  assert.equal(await code.inputValue(), 'next document');
+  assert.deepEqual(await code.evaluate(input => [input.selectionStart, input.selectionEnd, input.selectionDirection]), [0, 4, 'backward']);
+  await code.press('Control+y');
+  assert.equal(await code.inputValue(), 'snippet document');
 
   const logs = page.getByTestId('logs');
   const copyLogs = logs.getByRole('button', { name: 'logViewer.copyAll' });

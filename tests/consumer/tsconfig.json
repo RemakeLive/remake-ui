@@ -8,5 +8,5 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["vite/client"]
   },
-  "include": ["App.vue", "main.ts", "types.ts"]
+  "include": ["App.vue", "main.ts", "types.ts", "retained.ts", "review.ts"]
 }

@@ -96,6 +96,22 @@ describe('Review components', () => {
     expect(id).not.toContain(' ');
   });
 
+  test('keeps totals for filtered cards without rendering their contents or announcing no changes', async () => {
+    const hidden = { id: 'hidden', title: 'Hidden title', after: { text: 'hidden body' }, hidden: true, count: 4 };
+    const html = await render(review, { items: [hidden], initiallyOpen: ['hidden'], showUnchanged: true });
+    expect(html).toContain('Added <strong>4</strong>');
+    expect(html).not.toMatch(/Hidden title|hidden body|change-review__card|No changes to review|No records to review/);
+  });
+
+  test('shows identical documents in code mode when unchanged lines are requested', async () => {
+    const data = { message: 'unchanged payload' };
+    const html = await render(review, {
+      items: [{ id: 'same', title: 'Same record', before: data, after: data }],
+      initiallyOpen: ['same'], mode: 'code', showUnchanged: true,
+    });
+    expect(html).toContain('unchanged payload');
+  });
+
   test('renders the first visible difference within a one-row budget and bounds long keys', async () => {
     const fields = await render(review, { items, initiallyOpen: ['edit key'], maxLines: 1 });
     expect(fields).toContain('change-review__key">num</span>');

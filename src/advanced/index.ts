@@ -71,6 +71,7 @@ export * from './ui/tabs/tab-types';
 export * from './ui/tooltip/v-tooltip';
 export * from './types';
 export * from './locale';
+export { englishMessages } from './english';
 export * from './lib/intl';
 export * from './lib/markdown-lite';
 export * from './lib/motion';

@@ -1,0 +1,46 @@
+name: Publish development package
+
+on:
+  push:
+    tags: ['v*-dev.*']
+
+permissions:
+  contents: read
+
+concurrency: prerelease-${{ github.ref }}
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.5
+      - name: Check tag against package version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-dev\.[0-9]+$ ]]
+          test "$GITHUB_REF_NAME" = "v$version"
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run build
+      - name: Verify packed consumer
+        run: |
+          npm pack
+          mkdir -p tests/consumer/node_modules/@remakelive/ui
+          tar -xzf remakelive-ui-*.tgz --strip-components=1 -C tests/consumer/node_modules/@remakelive/ui
+          node tests/consumer/verify-package.mjs
+      - name: Publish a new prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file="remakelive-ui-${GITHUB_REF_NAME#v}.tgz"
+          digest=$(sha256sum "$file" | cut -d' ' -f1)
+          gh release create "$GITHUB_REF_NAME" "$file" --verify-tag --prerelease \
+            --title "Remake UI ${GITHUB_REF_NAME#v}" --generate-notes \
+            --notes "Install the attached Vue package with npm or Bun. SHA-256 for $file is $digest."

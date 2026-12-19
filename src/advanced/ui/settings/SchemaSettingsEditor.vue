@@ -6,7 +6,7 @@ import type { JsonObject } from '../../types';
 import { editableJsonText } from '../json/json-tokens';
 import BaseSchemaForm from '../schema-form/BaseSchemaForm.vue';
 import type { SchemaRowOptions } from '../schema-form/lib/schema-rows-props';
-import { matchesSettings, settingsActions, useSettingsDraft, type SettingsSource } from './settings-draft';
+import { matchesSettings, settingsActions, useSettingsDraft, type SettingsPreset, type SettingsSource } from './settings-draft';
 
 const props = withDefaults(defineProps<SettingsSource & SchemaRowOptions & { saving?: boolean }>(), { switches: true });
 const emit = defineEmits<{
@@ -42,6 +42,10 @@ function apply(valuesToApply: JsonObject): void {
   change({ ...values.value, ...patch });
 }
 
+function applyPreset(preset: SettingsPreset): void {
+  if (actions.value.presets.includes(preset)) apply(preset.values);
+}
+
 function reset(): void {
   if (locked.value) return;
   discard();
@@ -62,17 +66,25 @@ function save(): void {
     <fieldset v-if="actions.presets.length" class="schema-settings__presets" :disabled="locked || invalid">
       <legend>{{ t('schemaSettings.presets') }}</legend>
       <div class="schema-settings__choices">
-        <button
-          v-for="preset in actions.presets"
-          :key="preset.id"
-          type="button"
-          class="schema-settings__preset"
-          :aria-pressed="matchesSettings(values, preset.values)"
-          @click="apply(preset.values)"
-        >
-          <strong>{{ preset.label }}</strong>
-          <span v-if="preset.hint">{{ preset.hint }}</span>
-        </button>
+        <template v-for="preset in actions.presets" :key="preset.id">
+          <slot
+            name="preset"
+            :preset="preset"
+            :active="matchesSettings(values, preset.values)"
+            :disabled="locked || invalid"
+            :apply="() => applyPreset(preset)"
+          >
+            <button
+              type="button"
+              class="schema-settings__preset"
+              :aria-pressed="matchesSettings(values, preset.values)"
+              @click="apply(preset.values)"
+            >
+              <strong>{{ preset.label }}</strong>
+              <span v-if="preset.hint">{{ preset.hint }}</span>
+            </button>
+          </slot>
+        </template>
       </div>
     </fieldset>
     <BaseSchemaForm
@@ -92,6 +104,7 @@ function save(): void {
       @draft-errors="errors = $event"
     />
     <div class="schema-settings__footer">
+      <slot name="actions" :dirty="dirty" :invalid="blocked" :disabled="locked" />
       <span role="status" :class="{ 'schema-settings__error': blocked }">
         {{ blocked ? t('schemaSettings.invalid') : dirty ? t('schemaSettings.dirty') : t('schemaSettings.clean') }}
       </span>

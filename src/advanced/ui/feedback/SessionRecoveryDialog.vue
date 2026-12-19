@@ -21,12 +21,27 @@ const { t } = useUiLocale();
 const descriptionId = useId();
 const statusId = useId();
 const expired = computed(() => props.state === 'expired');
+const actions = computed(() => {
+  const pair = { key: 'pair', label: props.pairLabel ?? t('sessionRecoveryDialog.pair'), run: () => emit('pair') };
+  const retry = { key: 'retry', label: props.retryLabel ?? t('sessionRecoveryDialog.retry'), run: () => emit('retry') };
+  return expired.value ? [pair, retry] : [retry, pair];
+});
 const status = useTemplateRef('status');
 let lastAction: HTMLButtonElement | undefined;
 
 function rememberAction(event: FocusEvent): void {
   lastAction = event.currentTarget as HTMLButtonElement;
 }
+
+// Reordering keyed buttons can detach the focused action during the patch.
+watch(expired, () => {
+  const action = lastAction;
+  if (!action || action.ownerDocument.activeElement !== action) return;
+  void nextTick(() => {
+    const doc = action.ownerDocument;
+    if (open.value && !props.busy && doc.activeElement === doc.body) action.focus();
+  });
+});
 
 // Browsers move focus to the page body when the active button becomes disabled.
 watch([open, () => props.busy], ([visible, busy]) => {
@@ -57,11 +72,15 @@ watch([open, () => props.busy], ([visible, busy]) => {
       {{ busy ? t('sessionRecoveryDialog.reconnecting') : '' }}
     </p>
     <template #footer>
-      <BaseButton :variant="expired ? 'primary' : 'default'" :disabled="busy" @focus="rememberAction" @click="emit('pair')">
-        {{ pairLabel ?? t('sessionRecoveryDialog.pair') }}
-      </BaseButton>
-      <BaseButton :variant="expired ? 'default' : 'primary'" :disabled="busy" @focus="rememberAction" @click="emit('retry')">
-        {{ retryLabel ?? t('sessionRecoveryDialog.retry') }}
+      <BaseButton
+        v-for="(action, index) in actions"
+        :key="action.key"
+        :variant="index === 0 ? 'primary' : 'default'"
+        :disabled="busy"
+        @focus="rememberAction"
+        @click="action.run"
+      >
+        {{ action.label }}
       </BaseButton>
     </template>
   </BaseDialog>

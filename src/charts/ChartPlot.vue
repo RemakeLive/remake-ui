@@ -18,8 +18,19 @@ const format = computed(() => props.formatValue ?? chartValueFormatter(props.loc
 const display = (value: unknown) => finite(value) ? format.value(value) : '—';
 const ticks = computed(() => {
   const last = count.value - 1;
-  const slots = last <= 0 ? [0] : last === 1 ? [0, last] : [0, Math.round(last / 2), last];
-  return slots.map(i => ({ i, style: position(slotPosition(i, count.value, props.bars)) }));
+  const slots = props.tickIndices
+    ? [...new Set(props.tickIndices)].filter(i => Number.isInteger(i) && i >= 0 && i <= last).sort((a, b) => a - b)
+    : last <= 0 ? [0] : last === 1 ? [0, last] : [0, Math.round(last / 2), last];
+  return slots.map((i, n) => {
+    const style = position(slotPosition(i, count.value, props.bars));
+    const label = props.tickLabel?.(i) ?? props.labels[i];
+    if (!props.tickIndices || slots.length < 2) return { i, label, style };
+    const gap = Math.min(i - (slots[n - 1] ?? -Infinity), (slots[n + 1] ?? Infinity) - i);
+    // Across a fractional gap d, the two inward offsets consume (1 + d)
+    // label widths. Reserve 6% of the gap for separation.
+    const distance = gap / (props.bars ? count.value : last);
+    return { i, label, style: { ...style, maxWidth: `${94 * distance / (1 + distance)}%` } };
+  });
 });
 
 // The fractional offset also aligns the tooltip to the plot's nearest edge.
@@ -56,7 +67,7 @@ function onPointer(event: PointerEvent) {
 
 <template>
   <div class="rm-chart" role="group" :aria-label="label">
-    <div class="rm-chart__heading">
+    <div v-if="!hideHeading" class="rm-chart__heading">
       <strong>{{ label }}</strong>
       <template v-if="!plot.empty">
         <span v-for="(item, i) in series" :key="i">
@@ -117,7 +128,7 @@ function onPointer(event: PointerEvent) {
         />
       </div>
       <div class="rm-chart__ticks" aria-hidden="true">
-        <span v-for="tick in ticks" :key="tick.i" :style="tick.style" :title="labels[tick.i]">{{ labels[tick.i] }}</span>
+        <span v-for="tick in ticks" :key="tick.i" :style="tick.style" :title="labels[tick.i]">{{ tick.label }}</span>
       </div>
     </div>
   </div>

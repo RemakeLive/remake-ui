@@ -64,9 +64,10 @@ describe('portable feedback controls', () => {
     expect(html).toContain(`<p id="${descriptionId}"`);
     expect(html).toContain(`<p id="${statusId}"`);
     expect(html.match(/<button [^>]*disabled/g)).toHaveLength(2);
+    expect(html).toMatch(/base-button--primary.*?Sign in again.*?base-button--default.*?Retry/s);
     const unavailable = await render(component, { open: true, retryLabel: 'Try again' });
     expect(unavailable).toContain('Connection interrupted');
-    expect(unavailable).toContain('Try again');
+    expect(unavailable).toMatch(/base-button--primary.*?Try again.*?base-button--default.*?Sign in again/s);
     expect(unavailable).toContain('role="status"></p>');
     expect(unavailable).not.toContain('disabled');
     expect(await render(component, { open: false })).not.toContain('aria-describedby');
@@ -82,6 +83,9 @@ describe('portable feedback controls', () => {
       const labelId = html.match(/aria-labelledby="([^"]+)"/)?.[1];
       expect(html).toContain(`<strong id="${labelId}">Deploy`);
     }
+    const loading = await render(component, { label: 'Deploy', stateLabel: 'Downloading' });
+    expect(loading).toContain('Downloading');
+    expect(loading).toContain('role="progressbar"');
     const completed = await render(component, { label: 'Deploy', state: 'success', dismissible: false });
     expect(completed).toContain('Completed');
     expect(completed).toContain('aria-valuenow="100"');

@@ -52,7 +52,9 @@ const records = computed(() => props.items.map((item, index) => {
   };
 }).sort((a, b) => order[a.status] - order[b.status]));
 
-const visible = computed(() => records.value.filter(row => showUnchanged.value || row.status !== 'unchanged'));
+const matching = computed(() => records.value.filter(row => showUnchanged.value || row.status !== 'unchanged'));
+const visible = computed(() => matching.value.filter(row => !row.item.hidden));
+const hiddenCount = computed(() => matching.value.reduce((sum, row) => row.item.hidden ? sum + row.count : sum, 0));
 const totals = computed(() => {
   const counts = { added: 0, modified: 0, deleted: 0, unchanged: 0 };
   for (const { count, status } of records.value) counts[status] += count;
@@ -76,6 +78,7 @@ function toggle(id: string): void {
         <IconButton size="sm" :label="t('jsonView.sideBySide')" :pressed="layout === 'side-by-side'" @click="layout = 'side-by-side'">
           <IconColumns />
         </IconButton>
+        <slot name="tools" :hidden-count="hiddenCount" />
         <IconButton size="sm" :label="t('changeReview.showUnchanged')" :pressed="showUnchanged" @click="showUnchanged = !showUnchanged">
           <IconEye v-if="showUnchanged" />
           <IconEyeOff v-else />
@@ -89,7 +92,7 @@ function toggle(id: string): void {
     </div>
 
     <EmptyState
-      v-if="!visible.length"
+      v-if="!matching.length"
       :title="t(items.length ? 'changeReview.noChanges' : 'changeReview.empty')"
       :description="items.length ? t('changeReview.emptyLead') : undefined"
     />

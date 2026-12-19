@@ -26,6 +26,8 @@ export interface ConditionField {
   value: string;
   label: string;
   kind?: 'text' | 'number' | 'boolean';
+  /** Render a host-provided single-value picker through the value slot. */
+  customValue?: boolean;
   options?: readonly SelectOption<string>[];
   operators?: readonly (ConditionOperatorId | ConditionOperator)[];
 }

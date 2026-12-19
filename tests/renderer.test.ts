@@ -56,6 +56,17 @@ describe('schema renderer', () => {
     expect(html.match(/<(?:button|input)\b[^>]*>/g)?.every(tag => /\bdisabled\b/.test(tag))).toBe(true);
   });
 
+  test('forwards the host media picker through a nested form', async () => {
+    const schema: SchemaNode = {
+      type: 'card', children: [{
+        type: 'form', schema: { properties: { audio: { type: 'string' } } },
+        uiHints: { fields: { audio: { kind: 'media' } } },
+      }],
+    };
+    expect(await render(component, { schema, modelValue: {} })).not.toContain('Browse…');
+    expect(await render(component, { schema, modelValue: {}, openMediaPicker() {} })).toContain('Browse…');
+  });
+
   test('renders scoped schema forms, literal keys, host choices and conditions without mutating the model', async () => {
     const schema: SchemaNode = {
       type: 'card', title: 'Profile', children: [

@@ -15,7 +15,15 @@ import {
   type ConditionField, type ConditionMatchMode, type ConditionRule,
 } from './conditions';
 
-const props = defineProps<{ fields: readonly ConditionField[]; disabled?: boolean }>();
+const props = withDefaults(defineProps<{
+  fields: readonly ConditionField[];
+  disabled?: boolean;
+  /** Disable built-in controls when the host provides its own toolbar. */
+  showAdd?: boolean;
+  showMatchMode?: boolean;
+  /** Stable row identity for hosts that recreate the rules when translating their model. */
+  getRowKey?: (rule: ConditionRule, index: number) => string | number;
+}>(), { showAdd: true, showMatchMode: true });
 const rules = defineModel<ConditionRule[]>({ required: true });
 const matchMode = defineModel<ConditionMatchMode>('matchMode', { default: 'and' });
 const emit = defineEmits<{ validation: [result: { valid: boolean; errors: string[] }] }>();
@@ -44,10 +52,10 @@ function rowKey(rule: ConditionRule): number {
   return keys.get(raw)!;
 }
 
-const rows = computed(() => {
+const descriptors = computed(() => {
   // A caller can reuse the same rule object in more than one position.
   const occurrences = new Map<number, number>();
-  return rules.value.map(source => {
+  return rules.value.map((source, index) => {
     const rule = source && typeof source === 'object' ? source : { field: '', operator: '' };
     const field = choices.value.find(choice => choice.value === rule.field);
     const operator = field?.operators.find(choice => choice.value === rule.operator);
@@ -55,10 +63,39 @@ const rows = computed(() => {
     const serial = rowKey(rule);
     const occurrence = occurrences.get(serial) ?? 0;
     occurrences.set(serial, occurrence + 1);
-    const key = `${serial}-${occurrence}`;
-    return { rule, field, operator, serial, key, error: issue ? t(`conditionBuilder.${issue}`) : '', id: `${id}-${key}` };
+    const identity = `${serial}-${occurrence}`;
+    const key = props.getRowKey?.(rule, index) ?? identity;
+    return {
+      rule, field, operator, serial, key, identity, fieldId: rule.field, operatorId: rule.operator,
+      inputKind: operator ? operator.input ?? 'single' : undefined,
+      error: issue ? t(`conditionBuilder.${issue}`) : '', id: `${id}-${index}`,
+    };
   });
 });
+// Snapshot the operand type and keep a token only for a continuous row lifetime.
+// A surviving object can move into a removed row's index-based host key.
+type Row = (typeof descriptors.value)[number] & { token: symbol };
+const removing = new Set<symbol>();
+const rows = computed<Row[]>((previous = []) => {
+  const byIdentity = new Map(previous.map(row => [row.identity, row]));
+  const byKey = new Map(previous.map(row => [row.key, row]));
+  const live = new Set(descriptors.value.map(row => row.identity));
+  return descriptors.value.map(row => {
+    const keyed = byKey.get(row.key);
+    const prior = byIdentity.get(row.identity) ?? (keyed && !live.has(keyed.identity) ? keyed : undefined);
+    const token = prior && !removing.has(prior.token)
+      && prior.fieldId === row.fieldId && prior.operatorId === row.operatorId && prior.inputKind === row.inputKind
+      ? prior.token : Symbol();
+    return { ...row, token };
+  });
+});
+
+function withRow(token: symbol, action: (index: number, rule: ConditionRule) => void): void {
+  if (removing.has(token)) return;
+  const index = rows.value.findIndex(row => row.token === token);
+  if (index >= 0) action(index, rows.value[index].rule);
+}
+
 watch(() => rows.value.map(row => row.error), (errors, previous) => {
   if (!previous || previous.length !== errors.length || errors.some((error, index) => error !== previous[index])) {
     emit('validation', { valid: !errors.some(Boolean), errors });
@@ -87,10 +124,15 @@ function operatorChanged(index: number, value?: string): void {
 
 function splice(index: number, remove: number, ...items: ConditionRule[]): void {
   if (props.disabled) return;
+  // When the host reconstructs all rules and reuses a positional key, the
+  // removed row cannot be identified from the next model alone.
+  const removed = remove ? rows.value[index]?.token : undefined;
+  if (removed) removing.add(removed);
   const next = [...rules.value];
   next.splice(index, remove, ...items);
   rules.value = next;
   void nextTick(() => {
+    if (removed) removing.delete(removed);
     const targets = root.value?.querySelectorAll<HTMLElement>('.condition-builder__field [role="combobox"]');
     const target = targets?.[Math.min(index, next.length - 1)] ?? root.value?.querySelector<HTMLElement>('.condition-builder__add');
     target?.focus();
@@ -111,7 +153,7 @@ function duplicate(index: number): void {
 
 <template>
   <div ref="root" class="condition-builder" role="group" :aria-label="t('conditionBuilder.label')">
-    <div v-if="rows.length > 1" class="condition-builder__mode">
+    <div v-if="showMatchMode && rows.length > 1" class="condition-builder__mode">
       <span>{{ t('conditionBuilder.match') }}</span>
       <BaseSegmented
         v-model="matchMode"
@@ -124,8 +166,9 @@ function duplicate(index: number): void {
       {{ t(first ? 'conditionBuilder.empty' : 'conditionBuilder.noFields') }}
     </p>
     <div
-      v-for="({ rule, field, operator, key, id: rowId, error }, index) in rows"
+      v-for="({ rule, field, operator, key, token, id: rowId, error }, index) in rows"
       :key="key"
+      :data-condition-index="index"
       class="condition-builder__row"
       role="group"
       :aria-label="t('conditionBuilder.row', { index: index + 1 })"
@@ -169,6 +212,17 @@ function duplicate(index: number): void {
           :aria-describedby="error ? rowId : undefined"
           @update:model-value="replace(index, { ...rule, value: $event })"
         />
+        <slot
+          v-else-if="field?.customValue && $slots.value"
+          name="value"
+          :id="rowId + '-value'"
+          :index="index"
+          :rule="rule"
+          :disabled="disabled"
+          :error="error"
+          :described-by="error ? rowId : undefined"
+          :update="(value: string) => withRow(token, (i, current) => replace(i, { ...current, value }))"
+        />
         <BaseComboBox
           v-else-if="field?.options"
           :id="rowId + '-value'"
@@ -191,16 +245,26 @@ function duplicate(index: number): void {
         />
       </div>
       <div class="condition-builder__actions">
-        <BaseIconButton :label="t('conditionBuilder.duplicate', { index: index + 1 })" :disabled="disabled" @click="duplicate(index)">
-          <IconCopy />
-        </BaseIconButton>
-        <BaseIconButton :label="t('conditionBuilder.remove', { index: index + 1 })" :disabled="disabled" @click="splice(index, 1)">
-          <IconTrash />
-        </BaseIconButton>
+        <slot
+          name="actions"
+          :index="index"
+          :rule="rule"
+          :disabled="disabled"
+          :duplicate="() => withRow(token, duplicate)"
+          :remove="() => withRow(token, i => splice(i, 1))"
+        >
+          <BaseIconButton :label="t('conditionBuilder.duplicate', { index: index + 1 })" :disabled="disabled" @click="duplicate(index)">
+            <IconCopy />
+          </BaseIconButton>
+          <BaseIconButton :label="t('conditionBuilder.remove', { index: index + 1 })" :disabled="disabled" @click="splice(index, 1)">
+            <IconTrash />
+          </BaseIconButton>
+        </slot>
       </div>
+      <slot name="detail" :index="index" :rule="rule" :disabled="disabled" />
       <p v-if="error" :id="rowId" class="condition-builder__error" role="status">{{ error }}</p>
     </div>
-    <BaseButton class="condition-builder__add" :disabled="disabled || !first" @click="add">
+    <BaseButton v-if="showAdd" class="condition-builder__add" :disabled="disabled || !first" @click="add">
       <template #icon><IconPlus :size="14" /></template>
       {{ t('conditionBuilder.add') }}
     </BaseButton>

@@ -17,8 +17,8 @@ export function createComponentRenderer() {
   });
   afterAll(() => vite.close());
 
-  return async (path: string, props: Record<string, unknown>) => {
+  return async (path: string, props: Record<string, unknown>, slots?: Record<string, unknown>) => {
     const component = await vite.ssrLoadModule(path);
-    return renderToString(h(component.default, props));
+    return renderToString(h(component.default, props, slots));
   };
 }
