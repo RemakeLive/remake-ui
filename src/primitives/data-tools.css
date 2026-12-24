@@ -92,6 +92,7 @@
   font: inherit;
   font-size: var(--font-size-sm);
   cursor: pointer;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .rm-date-range-presets__trigger:focus-visible,

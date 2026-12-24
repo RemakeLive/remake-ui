@@ -88,6 +88,7 @@
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: background-color var(--duration-fast), color var(--duration-fast);
 }
 .rm-template__popup [role="option"] code {
   display: block;

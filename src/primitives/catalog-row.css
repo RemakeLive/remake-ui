@@ -7,6 +7,7 @@
   min-height: calc(var(--control-height-lg) + var(--space-3));
   padding: var(--space-3) var(--space-4);
   min-width: 0;
+  transition: background-color var(--duration-fast);
 }
 
 .rm-catalog-row + .rm-catalog-row {

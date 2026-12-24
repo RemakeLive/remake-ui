@@ -76,7 +76,7 @@ Every public component consumes semantic CSS custom properties under `.rm-theme`
 
 See [docs/theming.md](docs/theming.md) for the supported token API, custom-theme and component-scoped examples, the appearance generator/export format, and [docs/theme-audit.md](docs/theme-audit.md) for the full component coverage matrix and intentional exceptions.
 
-The Appearance panel includes representative presets (default, light, compact, dark emerald, warm light, high contrast), and the `ThemeCustomization` gallery example demonstrates token-scoped component customization. Gallery screenshots for representative themes are in `docs/screenshots/`; `tests/theme-browser.mjs` verifies interactive states in Chromium.
+The Appearance panel includes representative presets (TikTools dark/light, default, light, compact, dark emerald, warm light, high contrast), and the `ThemeCustomization` gallery example demonstrates token-scoped component customization. Gallery screenshots for representative themes are in `docs/screenshots/`; `tests/theme-browser.mjs` verifies interactive states in Chromium.
 
 ```
 docs/screenshots/gallery-dark-default.png

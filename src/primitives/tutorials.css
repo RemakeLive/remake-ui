@@ -61,6 +61,7 @@
   background: var(--color-bg-panel);
   color: var(--color-text);
   cursor: pointer;
+  transition: border-color var(--duration-fast), background-color var(--duration-fast);
 }
 .rm-tutorial-card:hover { border-color: var(--color-border-strong); background: var(--color-bg-hover); }
 .rm-tutorial-card:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
@@ -76,7 +77,7 @@
 .rm-tutorial-card__copy { display: grid; gap: var(--space-1); min-width: 0; }
 .rm-tutorial-card__copy strong { font-weight: 600; }
 .rm-tutorial-card__copy > span { color: var(--color-text-muted); font-size: var(--font-size-sm); }
-.rm-tutorial-card__arrow { color: var(--color-text-muted); }
+.rm-tutorial-card__arrow { color: var(--color-text-muted); transition: color var(--duration-fast); }
 .rm-tutorial-card:hover .rm-tutorial-card__arrow { color: var(--color-text); }
 .rm-tutorial-detail footer { justify-content: space-between; flex-wrap: wrap; }
 .rm-tutorial-detail footer > :last-child { margin-inline-start: auto; }

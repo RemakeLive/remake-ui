@@ -10,6 +10,16 @@ mkdirSync(media, { recursive: true });
 const scenarios = [
   { name: 'gallery-dark-default', mode: 'dark', accent: '#6d8cf0' },
   {
+    name: 'gallery-dark-tiktools', mode: 'dark', accent: '#d81b3c', dots: true,
+    radius: 12, weight: 500, font: 'brand', finish: 'tactile', borderColor: '#30313c', borderOpacity: 100, shadow: 'medium',
+    surfaces: { app: '#0b0c10', panel: '#15161d', card: '#1c1e27', control: '#252834' },
+  },
+  {
+    name: 'gallery-light-tiktools', mode: 'light', accent: '#d81b3c', dots: true,
+    radius: 12, weight: 500, font: 'brand', finish: 'tactile', borderColor: '#e0e2e8', borderOpacity: 100, shadow: 'soft',
+    surfaces: { app: '#fff7f8', panel: '#ffffff', card: '#ffffff', control: '#fff5f6' },
+  },
+  {
     name: 'gallery-dark-emerald', mode: 'dark', accent: '#10b981',
     radius: 10, borderColor: '#3c6b58', borderOpacity: 80, shadow: 'soft',
     surfaces: { app: '#0f1c17', panel: '#16261f', card: '#1d3329', control: '#243d31' },
@@ -61,6 +71,13 @@ try {
     assert.equal(await token('--color-border-selected'), scenario.accent);
     assert.equal(await token('--color-border-focus'), await token('--color-text-accent'));
     assert.equal(await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--color-accent').trim()), scenario.accent);
+    if (scenario.font === 'brand') {
+      assert.match(await token('--font-family'), /Public Sans/);
+    }
+    if (scenario.finish === 'tactile') {
+      assert.equal(await token('--button-depth'), '3px');
+      assert.equal(await token('--button-depth-active'), '1px');
+    }
 
     const surfaces = scenario.surfaces;
     if (surfaces) {

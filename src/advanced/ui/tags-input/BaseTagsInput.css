@@ -9,6 +9,7 @@
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg-field);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .base-tags-input:focus-within {
@@ -42,6 +43,7 @@
   color: var(--color-text-muted);
   cursor: pointer;
   transform: none;
+  transition: background-color var(--duration-fast), color var(--duration-fast);
 }
 
 .base-tags-input__remove:hover {

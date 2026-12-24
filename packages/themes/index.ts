@@ -8,20 +8,37 @@ export interface Appearance {
   dots: boolean;
   source: boolean;
   surfaces: Partial<Record<'app' | 'panel' | 'card' | 'control', string>>;
-  font: 'sans' | 'mono' | 'serif';
+  font: 'sans' | 'brand' | 'mono' | 'serif';
   fontSize: number;
   weight: 400 | 500 | 600;
   borderWidth: number;
   borderColor: string;
   borderOpacity: number;
   shadow: 'none' | 'soft' | 'medium' | 'raised';
+  finish: 'flat' | 'tactile';
   motion: 'none' | 'fast' | 'normal';
 }
 
 export const defaultAppearance = (): Appearance => ({
   mode: 'dark', density: 'normal', height: 32, radius: 6, accent: '#6d8cf0', dots: false, source: false,
   surfaces: {}, font: 'sans', fontSize: 13, weight: 400, borderWidth: 1, borderColor: '',
-  borderOpacity: 100, shadow: 'medium', motion: 'normal',
+  borderOpacity: 100, shadow: 'medium', finish: 'flat', motion: 'normal',
+});
+
+export const tikToolsAppearance = (mode: 'dark' | 'light' = 'dark'): Appearance => ({
+  ...defaultAppearance(),
+  mode,
+  accent: '#d81b3c',
+  dots: true,
+  radius: 12,
+  weight: 500,
+  borderColor: mode === 'dark' ? '#30313c' : '#e0e2e8',
+  font: 'brand',
+  finish: 'tactile',
+  shadow: mode === 'dark' ? 'medium' : 'soft',
+  surfaces: mode === 'dark'
+    ? { app: '#0b0c10', panel: '#15161d', card: '#1c1e27', control: '#252834' }
+    : { app: '#fff7f8', panel: '#ffffff', card: '#ffffff', control: '#fff5f6' },
 });
 
 export function parseAppearance(input: unknown): Appearance {
@@ -37,10 +54,11 @@ export function parseAppearance(input: unknown): Appearance {
       !oneOf(result.density, ['compact', 'normal', 'spacious', 'custom']) ||
       !number(result.height, 24, 48) || !number(result.radius, 0, 24) || !color(result.accent) ||
       typeof result.dots !== 'boolean' || typeof result.source !== 'boolean' ||
-      !oneOf(result.font, ['sans', 'mono', 'serif']) || !number(result.fontSize, 12, 18) ||
+      !oneOf(result.font, ['sans', 'brand', 'mono', 'serif']) || !number(result.fontSize, 12, 18) ||
       !oneOf(result.weight, [400, 500, 600]) || !number(result.borderWidth, 0, 3) ||
       !(result.borderColor === '' || color(result.borderColor)) || !number(result.borderOpacity, 0, 100) ||
       !oneOf(result.shadow, ['none', 'soft', 'medium', 'raised']) ||
+      !oneOf(result.finish, ['flat', 'tactile']) ||
       !oneOf(result.motion, ['none', 'fast', 'normal'])) throw new Error('Valor de apariencia inválido');
   if (!result.surfaces || typeof result.surfaces !== 'object' || Array.isArray(result.surfaces) ||
       Object.entries(result.surfaces).some(([key, value]) => !['app', 'panel', 'card', 'control'].includes(key) || !color(value))) {
@@ -127,7 +145,7 @@ export function appearanceTokens(settings: Appearance, theme: 'dark' | 'light' =
   const contrastTarget = onAccent === '#000000' ? 255 : 0;
   const hover = hex(mix(color, contrastTarget, .12));
   const active = hex(mix(color, contrastTarget, .2));
-  const font = { sans: "'Segoe UI', system-ui, sans-serif", mono: "Consolas, 'Courier New', monospace", serif: "Georgia, serif" }[settings.font];
+  const font = { sans: "'Segoe UI', system-ui, sans-serif", brand: "'Public Sans', 'Segoe UI', system-ui, sans-serif", mono: "Consolas, 'Courier New', monospace", serif: "Georgia, serif" }[settings.font];
   const shadow = { none: 'none', soft: '0 2px 6px rgb(0 0 0 / 15%)', medium: '0 4px 14px rgb(0 0 0 / 35%)', raised: '0 8px 24px rgb(0 0 0 / 45%)' }[settings.shadow];
   const durations = { none: [0, 0, 0], fast: [40, 80, 120], normal: [80, 160, 240] }[settings.motion];
   const border = settings.borderColor || (theme === 'dark' ? '#3f4350' : '#c9cfdb');
@@ -165,6 +183,15 @@ export function appearanceTokens(settings: Appearance, theme: 'dark' | 'light' =
   const profileForegroundRgb = rgb(luminance(profileBgRgb) < .18 ? '#ffffff' : '#000000');
   const profileBar = theme === 'dark' ? hex(blend(color, [255, 255, 255], .55)) : accent;
   const profileMuted = readableTone(profileForegroundRgb, profileBgRgb, 4.5);
+  const tactile = settings.finish === 'tactile';
+  const buttonSide = hex(blend(borderRgb, [0, 0, 0], theme === 'dark' ? .35 : .2));
+  const buttonTokens = tactile ? {
+    '--button-highlight': theme === 'dark' ? 'rgb(255 255 255 / 16%)' : 'rgb(255 255 255 / 72%)',
+    '--button-depth': '3px',
+    '--button-depth-active': '1px',
+    '--button-side': buttonSide,
+    '--button-drop': theme === 'dark' ? '0 10px 16px -10px rgb(0 0 0 / 55%)' : '0 10px 16px -10px rgb(24 32 56 / 18%)',
+  } : {};
   return {
     '--control-height-sm': `${density.heights[0]}px`,
     '--control-height-md': `${density.heights[1]}px`,
@@ -202,6 +229,7 @@ export function appearanceTokens(settings: Appearance, theme: 'dark' | 'light' =
       '--color-border-subtle': `color-mix(in srgb, ${borderSubtle} ${settings.borderOpacity}%, transparent)`,
     } : {}),
     '--shadow-popup': shadow,
+    ...buttonTokens,
     '--duration-fast': `${durations[0]}ms`,
     '--duration-normal': `${durations[1]}ms`,
     '--duration-slow': `${durations[2]}ms`,

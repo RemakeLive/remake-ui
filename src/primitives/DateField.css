@@ -10,7 +10,7 @@
   font-variant-numeric: tabular-nums;
   outline: none;
   box-shadow: none;
-  transition: border-color var(--duration-fast);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .base-date-field:hover {

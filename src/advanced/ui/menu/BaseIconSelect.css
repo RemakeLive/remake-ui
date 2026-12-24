@@ -15,6 +15,7 @@
   font-size: var(--font-size-md, 13px);
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color var(--duration-fast, 80ms), border-color var(--duration-fast, 80ms), color var(--duration-fast, 80ms), box-shadow var(--duration-fast, 80ms);
 }
 .icon-select:hover { border-color: var(--color-border-strong, var(--vp-c-brand-1, currentColor)); }
 .icon-select[aria-expanded='true'] { border-color: var(--color-border-focus, var(--vp-c-brand-1, currentColor)); }

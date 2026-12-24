@@ -11,7 +11,7 @@
   color: var(--color-text);
   font-family: var(--font-family);
   font-size: var(--font-size-md);
-  transition: border-color var(--duration-fast);
+  transition: border-color var(--duration-fast), background-color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .base-text-field:hover {
@@ -94,6 +94,7 @@
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg-field);
+  transition: border-color var(--duration-fast), background-color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .base-text-area:hover {
@@ -322,6 +323,7 @@
   border: var(--border-width) solid var(--color-bg-app);
   border-radius: var(--radius-sm);
   background: var(--slider-thumb);
+  transition: background-color var(--duration-fast), box-shadow var(--duration-fast), scale var(--duration-fast);
 }
 
 .base-slider:hover::-webkit-slider-thumb {
@@ -330,6 +332,10 @@
 
 .base-slider:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 2px var(--color-border-focus);
+}
+
+.base-slider:active::-webkit-slider-thumb {
+  scale: 1.12;
 }
 
 .base-slider:disabled {
@@ -352,12 +358,17 @@
   background: var(--slider-progress);
 }
 
+.base-slider:active::-moz-range-thumb {
+  scale: 1.12;
+}
+
 .base-slider::-moz-range-thumb {
   width: 10px;
   height: 16px;
   border: var(--border-width) solid var(--color-bg-app);
   border-radius: var(--radius-sm);
   background: var(--slider-thumb);
+  transition: background-color var(--duration-fast), box-shadow var(--duration-fast), scale var(--duration-fast);
 }
 
 .base-combo-box {
@@ -385,7 +396,8 @@
   transform: none;
   transition:
     background-color var(--duration-fast),
-    border-color var(--duration-fast);
+    border-color var(--duration-fast),
+    box-shadow var(--duration-fast);
 }
 
 .base-combo-box__trigger:hover {

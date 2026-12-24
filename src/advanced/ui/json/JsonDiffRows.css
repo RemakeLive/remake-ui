@@ -93,6 +93,7 @@
   cursor: pointer;
   outline: none;
   transform: none;
+  transition: background-color var(--duration-fast), color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .base-json-diff__fold:hover {

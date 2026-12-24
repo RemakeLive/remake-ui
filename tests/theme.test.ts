@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { appearanceTokens, defaultAppearance, exportAppearanceCss, importAppearanceCss, parseAppearance } from '../packages/themes';
+import { appearanceTokens, defaultAppearance, exportAppearanceCss, importAppearanceCss, parseAppearance, tikToolsAppearance } from '../packages/themes';
 
 type RGB = [number, number, number];
 function channels(hex: string): RGB {
@@ -123,6 +123,29 @@ describe('surface and border appearance tokens', () => {
     const incompatible = { ...defaultAppearance(), surfaces: { panel: '#000000', card: '#ffffff' } };
     expect(() => parseAppearance({ surfaces: { panel: '#000000', card: '#ffffff' } })).toThrow('Superficies incompatibles');
     expect(() => appearanceTokens(incompatible, 'dark')).toThrow('Superficies incompatibles');
+  });
+
+  test('TikTools presets use brand surfaces with readable text and distinct controls', () => {
+    for (const mode of ['dark', 'light'] as const) {
+      const settings = tikToolsAppearance(mode);
+      expect(parseAppearance(settings)).toEqual(settings);
+      const tokens = appearanceTokens(settings, mode);
+      expect(tokens['--color-accent']).toBe('#d81b3c');
+      expect(tokens['--color-bg-app']).toBe(settings.surfaces.app);
+      expect(tokens['--color-bg-panel']).toBe(settings.surfaces.panel);
+      expect(tokens['--color-bg-card']).toBe(settings.surfaces.card);
+      expect(tokens['--color-bg-control']).toBe(settings.surfaces.control);
+      expect(settings.font).toBe('brand');
+      expect(tokens['--font-family']).toContain('Public Sans');
+      expect(tokens['--button-depth']).toBe('3px');
+      expect(tokens['--button-depth-active']).toBe('1px');
+      expect(tokens['--button-highlight']).toBeTruthy();
+      expect(tokens['--color-bg-control-hover']).not.toBe(tokens['--color-bg-control-active']);
+      for (const surfaceToken of ['--color-bg-panel', '--color-bg-card', '--color-bg-control']) {
+        expect(contrast(tokens['--color-text'], tokens[surfaceToken])).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(tokens['--color-text-muted'], tokens[surfaceToken])).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   });
 
   test('custom border settings derive strong and subtle borders with opacity', () => {

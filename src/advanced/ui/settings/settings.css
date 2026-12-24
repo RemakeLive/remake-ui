@@ -41,6 +41,7 @@
   font: inherit;
   text-align: start;
   cursor: pointer;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast), color var(--duration-fast);
 }
 
 .schema-settings__preset:hover:enabled { background: var(--color-bg-hover); }
