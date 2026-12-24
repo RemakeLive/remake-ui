@@ -288,7 +288,7 @@ async function* closingIssues(github, repo, pullNumber) {
 }
 
 export async function handleClaims(payload, github) {
-  const { repository, issue, comment, pull_request: pullRequest } = payload;
+  const { action, repository, issue, comment, pull_request: pullRequest } = payload;
   const repo = {
     owner: repository.owner.login,
     repo: repository.name,
@@ -299,32 +299,39 @@ export async function handleClaims(payload, github) {
       pullRequest.base.ref !== repository.default_branch ||
       pullRequest.user?.type !== 'User'
     ) {
-      return;
+      return {};
     }
     for await (const issueNumber of closingIssues(github, repo, pullRequest.number)) {
       const result = await claimIssue(github, repo, issueNumber, pullRequest.user, {
         automatic: true,
         feedbackIssueNumber: pullRequest.number,
       });
-      if (result === 'limit') return;
+      if (result === 'limit') return {};
     }
-    return;
+    return {};
   }
 
   if (comment) {
-    if (!issue || issue.pull_request) return;
-    if (comment.user?.type !== 'User') return;
+    if (!issue || issue.pull_request) return {};
+    if (comment.user?.type !== 'User') return {};
 
     const command = comment.body.trim();
     if (command === '/claim') {
-      await claimIssue(github, repo, issue.number, comment.user, { explicit: true });
+      const result = await claimIssue(github, repo, issue.number, comment.user, { explicit: true });
+      if (result === 'claimed' || result === 'already-claimed') {
+        return { scaffoldIssue: issue.number };
+      }
     } else if (command === '/unclaim') {
       await unclaimIssue(github, repo, issue.number, comment.user);
     }
-    return;
+    return {};
   }
 
   if (issue && !issue.pull_request) {
     await syncIssueState(github, repo, issue.number);
+    if (action === 'assigned' && issue.state === 'open') {
+      return { scaffoldIssue: issue.number };
+    }
   }
+  return {};
 }
