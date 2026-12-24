@@ -72,6 +72,7 @@ try {
       assert.notEqual(await token('--color-bg-hover'), surfaces.panel);
       assert.notEqual(await token('--color-bg-control-hover'), surfaces.control);
       assert.notEqual(await token('--color-bg-control-active'), surfaces.control);
+      assert.notEqual(await token('--color-bg-control-hover'), await token('--color-bg-control-active'));
       assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), rgba(surfaces.app));
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.rail')).backgroundColor), rgba(surfaces.panel));
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.cards .card')).backgroundColor), rgba(surfaces.card));

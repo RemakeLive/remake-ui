@@ -100,7 +100,7 @@ Charts, tutorials and avatars accept optional consumer colour data (`color` prop
 
 - Overriding accent or surface tokens must not change the status tokens. Errors, warnings and success states keep `--color-danger*`, `--color-warning`, `--color-success` and their text variants.
 - Focus indicators use `--color-border-focus` / `--focus-ring`; keep `--color-border-focus` readable against the panel background.
-- The gallery appearance generator derives `--color-text-accent`, `--color-text-on-accent`, `--color-text-on-selection`, hover/active accent tones and panel text ramps with WCAG contrast targets; unit tests check these combinations for dark/light themes and light/dark accents.
+- The gallery appearance generator derives `--color-text-accent`, `--color-text-on-accent`, `--color-text-on-selection`, hover/active accent tones and surface text ramps with WCAG contrast targets; unit tests check these combinations for dark/light themes and light/dark accents.
 - `--color-text-disabled` is intentionally lower contrast; `--color-text-muted` and `--color-text-subtle` target at least 4.5:1 in generated panel themes.
 
 ## Appearance generator and exports (gallery)
@@ -120,9 +120,10 @@ Copy those declarations into your own `.rm-theme` scope (or use the JSON export 
 
 The generator in `packages/themes/index.ts` derives secondary states from the chosen values:
 
-- Custom accents update `--color-accent*`, `--color-bg-selected*`, `--color-border-selected`, `--color-border-focus`, `--color-text-accent`, `--color-text-on-accent`, `--color-text-on-selection` and `--color-profile-active-*`.
-- Panel surfaces update `--color-bg-panel`, `--color-bg-panel-header`, `--color-bg-hover`, `--color-bg-overlay` and the text ramp (`--color-text`, muted, subtle, disabled).
-- Card and control surfaces update their raised/overlay and hover/active tokens.
+- Custom accents update `--color-accent*`, `--color-bg-selected*`, `--color-border-selected`, `--color-border-focus`, `--color-text-accent`, `--color-text-on-accent`, `--color-text-on-selection` and `--color-profile-active-*`; the profile metadata foreground is derived against its active background.
+- Any customized surface seeds a coherent app/panel/card/control scale when the other surfaces are automatic, keeping their shared text ramp readable.
+- Explicit surface combinations that cannot share a readable foreground are rejected instead of producing inaccessible card/panel combinations.
+- Card and control surfaces update their raised/overlay and distinct hover/active tokens.
 - Custom border colour/opacity also derives `--color-border-strong` and `--color-border-subtle`; default settings keep the base palette.
 
 ## Coverage and exceptions

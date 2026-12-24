@@ -47,6 +47,7 @@ export function parseAppearance(input: unknown): Appearance {
     throw new Error('Superficie inválida');
   }
   result.surfaces = { ...result.surfaces };
+  if (!compatibleSurfaces(result.surfaces)) throw new Error('Superficies incompatibles');
   return result;
 }
 
@@ -82,6 +83,28 @@ function readableTone(foreground: RGB, background: RGB, minimum: number): string
   }
   return hex(foreground);
 }
+function average(colors: readonly RGB[]): RGB {
+  return [0, 1, 2].map(index => colors.reduce((total, color) => total + color[index], 0) / colors.length) as RGB;
+}
+function readableToneAcross(foreground: RGB, backgrounds: readonly RGB[], minimum: number): string {
+  const reference = average(backgrounds);
+  for (let amount = 0; amount <= 1; amount += .01) {
+    const candidate = blend(reference, foreground, amount);
+    if (backgrounds.every(background => contrast(candidate, background) >= minimum)) return hex(candidate);
+  }
+  return hex(foreground);
+}
+function commonForeground(backgrounds: readonly RGB[]): { color: RGB; score: number } {
+  const black: RGB = [0, 0, 0];
+  const white: RGB = [255, 255, 255];
+  const blackScore = Math.min(...backgrounds.map(background => contrast(black, background)));
+  const whiteScore = Math.min(...backgrounds.map(background => contrast(white, background)));
+  return blackScore >= whiteScore ? { color: black, score: blackScore } : { color: white, score: whiteScore };
+}
+function compatibleSurfaces(surfaces: Appearance['surfaces']): boolean {
+  const backgrounds = Object.values(surfaces).map(rgb);
+  return !backgrounds.length || commonForeground(backgrounds).score >= 4.5;
+}
 function readableAccent(color: RGB, panel: RGB): string {
   const target = contrast([255, 255, 255], panel) >= contrast([0, 0, 0], panel) ? 255 : 0;
   for (let amount = 0; amount <= 100; amount++) {
@@ -104,7 +127,6 @@ export function appearanceTokens(settings: Appearance, theme: 'dark' | 'light' =
   const contrastTarget = onAccent === '#000000' ? 255 : 0;
   const hover = hex(mix(color, contrastTarget, .12));
   const active = hex(mix(color, contrastTarget, .2));
-  const readable = readableAccent(color, rgb(settings.surfaces.panel ?? (theme === 'dark' ? '#24272e' : '#ffffff')));
   const font = { sans: "'Segoe UI', system-ui, sans-serif", mono: "Consolas, 'Courier New', monospace", serif: "Georgia, serif" }[settings.font];
   const shadow = { none: 'none', soft: '0 2px 6px rgb(0 0 0 / 15%)', medium: '0 4px 14px rgb(0 0 0 / 35%)', raised: '0 8px 24px rgb(0 0 0 / 45%)' }[settings.shadow];
   const durations = { none: [0, 0, 0], fast: [40, 80, 120], normal: [80, 160, 240] }[settings.motion];
@@ -113,25 +135,36 @@ export function appearanceTokens(settings: Appearance, theme: 'dark' | 'light' =
   const borderStrong = hex(blend(borderRgb, theme === 'dark' ? [255, 255, 255] : [0, 0, 0], theme === 'dark' ? .14 : .17));
   const borderSubtle = hex(blend(borderRgb, theme === 'dark' ? [27, 29, 35] : [255, 255, 255], theme === 'dark' ? .4 : .55));
   const customBorder = Boolean(settings.borderColor) || settings.borderOpacity !== 100;
-  const panelSurface = settings.surfaces.panel;
+  const seedSurface = settings.surfaces.panel ?? settings.surfaces.card ?? settings.surfaces.control ?? settings.surfaces.app;
+  const seedRgb = seedSurface ? rgb(seedSurface) : null;
+  const appSurface = settings.surfaces.app ?? (seedRgb ? hex(seedRgb) : undefined);
+  const panelSurface = settings.surfaces.panel ?? (seedRgb ? hex(seedRgb) : undefined);
+  const cardSurface = settings.surfaces.card ?? (seedRgb ? hex(blend(seedRgb, [255, 255, 255], .07)) : undefined);
+  const controlSurface = settings.surfaces.control ?? (seedRgb ? hex(blend(seedRgb, [255, 255, 255], .14)) : undefined);
+  const appRgb = appSurface ? rgb(appSurface) : null;
   const panelRgb = panelSurface ? rgb(panelSurface) : null;
-  const panelForeground = panelRgb && luminance(panelRgb) < .18 ? '#ffffff' : '#000000';
-  const panelForegroundRgb = rgb(panelForeground);
-  const panelMuted = panelRgb ? readableTone(panelForegroundRgb, panelRgb, 7) : '';
-  const panelSubtle = panelRgb ? readableTone(panelForegroundRgb, panelRgb, 4.5) : '';
-  const panelDisabled = panelRgb ? readableTone(panelForegroundRgb, panelRgb, 3) : '';
-  const panelHeader = panelRgb ? hex(blend(panelRgb, panelForegroundRgb, .07)) : '';
-  const panelHover = panelRgb ? hex(blend(panelRgb, panelForegroundRgb, .08)) : '';
-  const cardSurface = settings.surfaces.card;
-  const overlaySurface = cardSurface ?? panelSurface;
-  const controlSurface = settings.surfaces.control;
+  const cardRgb = cardSurface ? rgb(cardSurface) : null;
   const controlRgb = controlSurface ? rgb(controlSurface) : null;
+  const textSurfaces = [appRgb, panelRgb, cardRgb, controlRgb].filter((surface): surface is RGB => Boolean(surface));
+  const foreground = textSurfaces.length ? commonForeground(textSurfaces) : null;
+  if (foreground && foreground.score < 4.5) throw new Error('Superficies incompatibles');
+  const panelForeground = foreground ? hex(foreground.color) : '';
+  const panelMuted = foreground ? readableToneAcross(foreground.color, textSurfaces, 7) : '';
+  const panelSubtle = foreground ? readableToneAcross(foreground.color, textSurfaces, 4.5) : '';
+  const panelDisabled = foreground ? readableToneAcross(foreground.color, textSurfaces, 3) : '';
+  const panelForegroundRgb = foreground?.color ?? null;
+  const panelHeader = panelRgb && panelForegroundRgb ? hex(blend(panelRgb, panelForegroundRgb, .07)) : '';
+  const panelHover = panelRgb && panelForegroundRgb ? hex(blend(panelRgb, panelForegroundRgb, .08)) : '';
+  const readable = readableAccent(color, panelRgb ?? rgb(theme === 'dark' ? '#24272e' : '#ffffff'));
+  const overlaySurface = cardSurface ?? panelSurface;
   const controlForegroundRgb = controlRgb ? rgb(luminance(controlRgb) < .18 ? '#ffffff' : '#000000') : null;
   const controlHover = controlRgb && controlForegroundRgb ? hex(blend(controlRgb, controlForegroundRgb, .1)) : '';
-  const controlActive = controlRgb ? hex(blend(controlRgb, [0, 0, 0], luminance(controlRgb) < .18 ? .22 : .1)) : '';
+  const controlActive = controlRgb ? hex(blend(controlRgb, [0, 0, 0], luminance(controlRgb) < .18 ? .22 : .2)) : '';
   const profileBg = hex(blend(color, [255, 255, 255], theme === 'dark' ? .18 : .72));
+  const profileBgRgb = rgb(profileBg);
+  const profileForegroundRgb = rgb(luminance(profileBgRgb) < .18 ? '#ffffff' : '#000000');
   const profileBar = theme === 'dark' ? hex(blend(color, [255, 255, 255], .55)) : accent;
-  const profileMuted = theme === 'dark' ? hex(blend(color, [255, 255, 255], .75)) : hex(blend(color, [0, 0, 0], .25));
+  const profileMuted = readableTone(profileForegroundRgb, profileBgRgb, 4.5);
   return {
     '--control-height-sm': `${density.heights[0]}px`,
     '--control-height-md': `${density.heights[1]}px`,
@@ -172,7 +205,7 @@ export function appearanceTokens(settings: Appearance, theme: 'dark' | 'light' =
     '--duration-fast': `${durations[0]}ms`,
     '--duration-normal': `${durations[1]}ms`,
     '--duration-slow': `${durations[2]}ms`,
-    ...(settings.surfaces.app ? { '--color-bg-app': settings.surfaces.app, '--shell': settings.surfaces.app } : {}),
+    ...(appSurface ? { '--color-bg-app': appSurface, '--shell': appSurface } : {}),
     ...(panelSurface ? {
       '--color-bg-panel': panelSurface, '--rail': panelSurface, '--stage': panelSurface,
       '--color-bg-panel-header': panelHeader,

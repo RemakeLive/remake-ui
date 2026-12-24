@@ -38,6 +38,11 @@ const builtins = computed(() => [
 watch(settings, () => { copied.value = ''; }, { deep: true, flush: 'sync' });
 watch(() => props.theme, () => { copied.value = ''; }, { flush: 'sync' });
 function reset() { settings.value = defaultAppearance(); }
+function setSurface(key: keyof Appearance['surfaces'], value: string) {
+  const candidate = { ...settings.value, surfaces: { ...settings.value.surfaces, [key]: value } };
+  try { settings.value = parseAppearance(candidate); }
+  catch { copied.value = t('appearance.surfaceIncompatible'); }
+}
 async function copyTokens() {
   try { await navigator.clipboard.writeText(exportAppearanceCss(settings.value, props.theme)); copied.value = t('appearance.tokensCopied'); }
   catch { copied.value = t('appearance.copyFailed'); }
@@ -101,7 +106,7 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', outside); do
       <div class="appearance__swatches" :aria-label="$t('appearance.accentColors')"><button v-for="color in swatches" :key="color" type="button" :style="{ background: color }" :aria-label="$t('appearance.accentSwatch', { color })" :aria-pressed="settings.accent === color" @click="settings.accent = color"></button></div>
       <label class="appearance__check"><input v-model="settings.dots" type="checkbox"  /> {{ $t('appearance.dottedBackground') }}</label>
       <label class="appearance__check"><input v-model="settings.source" type="checkbox"  /> {{ $t('appearance.showSource') }}</label>
-      <Disclosure :title="$t('appearance.surfaces')" dense><div v-for="(label, key) in surfaceLabels" :key="key" class="appearance__surface"><label>{{ label }}<input :value="settings.surfaces[key] ?? (theme === 'dark' ? '#24272e' : '#ffffff')" type="color" @input="settings.surfaces[key] = ($event.target as HTMLInputElement).value" /></label><Button size="sm" variant="ghost" :aria-label="$t('appearance.surfaceReset', { label })" @click="delete settings.surfaces[key]">{{ $t('appearance.automatic') }}</Button></div></Disclosure>
+      <Disclosure :title="$t('appearance.surfaces')" dense><div v-for="(label, key) in surfaceLabels" :key="key" class="appearance__surface"><label>{{ label }}<input :value="settings.surfaces[key] ?? (theme === 'dark' ? '#24272e' : '#ffffff')" type="color" @input="setSurface(key, ($event.target as HTMLInputElement).value)" /></label><Button size="sm" variant="ghost" :aria-label="$t('appearance.surfaceReset', { label })" @click="delete settings.surfaces[key]">{{ $t('appearance.automatic') }}</Button></div></Disclosure>
       <Disclosure :title="$t('appearance.typography')" dense>
         <label>{{ $t('appearance.fontFamily') }}<select v-model="settings.font"><option value="sans">Sans</option><option value="mono">{{ $t('appearance.fontMono') }}</option><option value="serif">{{ $t('appearance.fontSerif') }}</option></select></label>
         <label>{{ $t('appearance.fontSize') }} {{ settings.fontSize }} px<input v-model.number="settings.fontSize" type="range" min="12" max="18" /></label>

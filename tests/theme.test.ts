@@ -32,6 +32,7 @@ describe('accent application across interactive states', () => {
         expect(tokens['--focus-ring']).toContain('--color-border-focus');
         expect(tokens['--color-profile-active-border']).toBe(accent);
         expect(tokens['--color-profile-active-bg']).toBeTruthy();
+        expect(contrast(tokens['--color-profile-active-muted'], tokens['--color-profile-active-bg'])).toBeGreaterThanOrEqual(4.5);
         const foreground = tokens['--color-text-on-accent'];
         expect(tokens['--color-text-on-selection']).toBe(foreground);
         const base = contrast(accent, foreground);
@@ -67,11 +68,16 @@ describe('surface and border appearance tokens', () => {
       expect(tokens['--color-bg-panel-header']).toBeTruthy();
       expect(tokens['--color-bg-panel-header']).not.toBe(panel);
       expect(tokens['--color-bg-hover']).toBeTruthy();
-      expect(tokens['--color-bg-overlay']).toBe(panel);
+      expect(tokens['--color-bg-overlay']).toBe(tokens['--color-bg-card']);
       expect(tokens['--muted']).toBe(tokens['--color-text-muted']);
-      expect(contrast(tokens['--color-text-muted'], panel)).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(tokens['--color-text-subtle'], panel)).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(tokens['--color-text-disabled'], panel)).toBeGreaterThanOrEqual(3);
+      for (const surfaceToken of ['--color-bg-panel', '--color-bg-card', '--color-bg-control']) {
+        const surface = tokens[surfaceToken];
+        expect(surface, surfaceToken).toBeTruthy();
+        expect(contrast(tokens['--color-text'], surface)).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(tokens['--color-text-muted'], surface)).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(tokens['--color-text-subtle'], surface)).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(tokens['--color-text-disabled'], surface)).toBeGreaterThanOrEqual(3);
+      }
       expect(tokens['--rail']).toBe(panel);
       expect(tokens['--stage']).toBe(panel);
     }
@@ -92,6 +98,7 @@ describe('surface and border appearance tokens', () => {
     expect(dark['--color-bg-field']).toBe('#243d31');
     expect(dark['--color-bg-control-hover']).not.toBe('#243d31');
     expect(dark['--color-bg-control-active']).not.toBe('#243d31');
+    expect(dark['--color-bg-control-hover']).not.toBe(dark['--color-bg-control-active']);
     expect(luminance(dark['--color-bg-control-hover'])).toBeGreaterThan(luminance('#243d31'));
     expect(luminance(dark['--color-bg-control-active'])).toBeLessThan(luminance('#243d31'));
 
@@ -102,6 +109,20 @@ describe('surface and border appearance tokens', () => {
     expect(light['--color-bg-overlay']).toBe('#ffffff');
     expect(light['--color-bg-control-hover']).not.toBe('#fff5e8');
     expect(light['--color-bg-control-active']).not.toBe('#fff5e8');
+    expect(light['--color-bg-control-hover']).not.toBe(light['--color-bg-control-active']);
+  });
+
+  test('derives a coherent surface scale and rejects incompatible explicit surfaces', () => {
+    const derived = appearanceTokens(parseAppearance({ surfaces: { card: '#ffffff' } }), 'dark');
+    for (const surfaceToken of ['--color-bg-panel', '--color-bg-card', '--color-bg-control']) {
+      expect(derived[surfaceToken], surfaceToken).toBeTruthy();
+      expect(contrast(derived['--color-text'], derived[surfaceToken])).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(derived['--color-text-muted'], derived[surfaceToken])).toBeGreaterThanOrEqual(4.5);
+    }
+
+    const incompatible = { ...defaultAppearance(), surfaces: { panel: '#000000', card: '#ffffff' } };
+    expect(() => parseAppearance({ surfaces: { panel: '#000000', card: '#ffffff' } })).toThrow('Superficies incompatibles');
+    expect(() => appearanceTokens(incompatible, 'dark')).toThrow('Superficies incompatibles');
   });
 
   test('custom border settings derive strong and subtle borders with opacity', () => {

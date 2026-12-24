@@ -818,6 +818,7 @@
     "surfaceCard": "Tarjeta",
     "surfaceControl": "Control",
     "surfaceReset": "Restablecer {label}",
+    "surfaceIncompatible": "Esa combinación de superficies sería ilegible",
     "automatic": "Automático",
     "typography": "Tipografía",
     "fontFamily": "Familia",

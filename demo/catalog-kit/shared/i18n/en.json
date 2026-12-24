@@ -818,6 +818,7 @@
     "surfaceCard": "Card",
     "surfaceControl": "Control",
     "surfaceReset": "Reset {label}",
+    "surfaceIncompatible": "That surface combination would be unreadable",
     "automatic": "Automatic",
     "typography": "Typography",
     "fontFamily": "Family",
