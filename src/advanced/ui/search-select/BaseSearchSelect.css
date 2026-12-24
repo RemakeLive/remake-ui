@@ -98,6 +98,10 @@
   color: var(--color-text-on-selection, var(--color-text-on-accent));
 }
 
+.base-search-select__option--active:hover {
+  background: var(--color-bg-selected-hover);
+}
+
 .base-search-select__option[aria-disabled='true'] {
   background: transparent;
   color: var(--color-text-disabled);

@@ -58,6 +58,10 @@
   color: var(--color-text-on-selection, var(--color-text-on-accent));
 }
 
+.base-table__row[aria-selected='true']:hover {
+  background: var(--color-bg-selected-hover);
+}
+
 .base-table:focus-visible .base-table__row[aria-selected='true'] {
   outline: var(--border-width) solid var(--color-border-focus);
   outline-offset: calc(var(--border-width) * -1);

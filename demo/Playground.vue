@@ -24,10 +24,10 @@ const events = ref<string[]>([]);
 const report = ref({ focusable: 0, unlabeled: 0, missingAlt: 0 });
 const copied = ref('');
 const code = computed(() => exampleCode(props.entry.id, props.overrides, props.entry.exampleSource));
-const stateLabels: Record<string, string> = { normal: 'playground.states.normal', hover: 'playground.states.hover', focus: 'playground.states.focus', active: 'playground.states.active', disabled: 'playground.states.disabled', loading: 'playground.states.loading', error: 'playground.states.error' };
+const stateLabels: Record<string, string> = { normal: 'playground.states.normal', hover: 'playground.states.hover', focus: 'playground.states.focus', active: 'playground.states.active', checked: 'playground.states.checked', disabled: 'playground.states.disabled', loading: 'playground.states.loading', error: 'playground.states.error' };
 const controls = computed(() => props.entry.exampleSource ? [] : controlsFor(props.entry.id));
 const variantControls = computed(() => controls.value.filter(control => control.kind === 'select' && ['variant', 'tone', 'size'].includes(control.key)));
-const statesSupported = computed(() => variantControls.value.length > 0 || ['BaseButton', 'BaseTextField', 'BasePasswordField', 'BaseTextArea', 'BaseEmptyState', 'BaseNotification'].includes(props.entry.id));
+const statesSupported = computed(() => variantControls.value.length > 0 || ['BaseButton', 'BaseTextField', 'BasePasswordField', 'BaseTextArea', 'BaseEmptyState', 'BaseNotification', 'BaseCheckbox', 'BaseSwitch', 'BaseSlider'].includes(props.entry.id));
 const paneStyle = (theme: 'dark' | 'light') => appearanceTokens(props.appearance, theme);
 function setWidth(value: number | null) {
   width.value = value === null ? null : Math.max(280, Math.min(1600, Math.round(value)));
@@ -167,6 +167,12 @@ onBeforeUnmount(() => { endDrag(); observer?.disconnect(); document.removeEventL
         <template v-if="entry.id === 'BaseButton'">
           <div v-for="state in ['normal', 'hover', 'focus', 'active', 'disabled', 'loading']" :key="state"><small>{{ $t(stateLabels[state]) }}</small><Button :class="`playground-force--${state}`" variant="primary" :disabled="state === 'disabled' || state === 'loading'" :aria-busy="state === 'loading' || undefined">{{ state === 'loading' ? $t('playground.loadingButton') : $t('playground.createProject') }}</Button></div>
           <div><small>{{ $t('playground.longText') }}</small><Button variant="primary">Crear un proyecto con nombre largo</Button></div>
+        </template>
+        <template v-else-if="['BaseCheckbox', 'BaseSwitch'].includes(entry.id)">
+          <div v-for="state in ['normal', 'checked', 'disabled']" :key="state"><small>{{ $t(stateLabels[state]) }}</small><Preview :entry="entry" :overrides="{ ...overrides, modelValue: state !== 'normal', disabled: state === 'disabled' }" detail /></div>
+        </template>
+        <template v-else-if="entry.id === 'BaseSlider'">
+          <div v-for="state in ['normal', 'disabled']" :key="state"><small>{{ $t(stateLabels[state]) }}</small><Preview :entry="entry" :overrides="{ ...overrides, disabled: state === 'disabled' }" detail /></div>
         </template>
         <template v-else-if="['BaseTextField', 'BasePasswordField', 'BaseTextArea'].includes(entry.id)">
           <div v-for="state in ['normal', 'focus', 'disabled', 'error']" :key="state" :class="`playground-force--${state}`"><small>{{ $t(stateLabels[state]) }}</small><Preview :entry="entry" :overrides="{ ...overrides, disabled: state === 'disabled', invalid: state === 'error' }" detail /></div>

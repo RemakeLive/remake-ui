@@ -10,7 +10,7 @@ const text = (key: string, fallback: string) => localizedText({ i18key: 'tutoria
 </script>
 
 <template>
-  <TutorialCard :icon="IconChat" color="#9284fa" :aria-expanded="open"
+  <TutorialCard :icon="IconChat" color="var(--color-chart-4)" :aria-expanded="open"
     :title="text('feed', 'Live feed')" :meta="n(2) + ' ' + text('guides', 'guides')" @click="open = !open" />
   <ul v-if="open">
     <li>{{ text('feedTitle', 'Live feed') }}</li>

@@ -66,6 +66,11 @@
   color: var(--color-text-on-selection, var(--color-text-on-accent));
 }
 
+.base-segmented__option[aria-checked='true']:hover {
+  background: var(--color-bg-selected-hover);
+  color: var(--color-text-on-selection, var(--color-text-on-accent));
+}
+
 .base-segmented__option:focus-visible {
   box-shadow: inset var(--focus-ring);
 }

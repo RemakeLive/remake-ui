@@ -21,7 +21,7 @@
 }
 
 .base-dialog::backdrop {
-  background: rgb(0 0 0 / 45%);
+  background: var(--color-scrim);
 }
 
 @media (width < 640px) {

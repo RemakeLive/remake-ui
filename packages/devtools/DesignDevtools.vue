@@ -216,7 +216,7 @@ onUnmounted(() => {
       <span
         aria-hidden="true"
         class="fixed truncate rounded-[var(--radius-sm)] bg-[var(--color-bg-selected)] px-[var(--space-3)] py-[var(--space-1)]
-          text-[color:var(--color-text-on-accent)] shadow-lg"
+          text-[color:var(--color-text-on-accent)] [box-shadow:var(--shadow-popup)]"
         :style="{
           top: Math.max(0, outline.top > 24 ? outline.top - 23 : outline.top + 2) + 'px',
           left: 'clamp(0px, ' + outline.left + 'px, 100vw - 240px)',
@@ -234,7 +234,7 @@ onUnmounted(() => {
       class="design-pane fixed z-[10011] flex flex-col overflow-hidden [transition-timing-function:var(--ease-out)] [transition-duration:var(--duration-normal)]
         max-w-[calc(100vw_-_2*var(--space-4))]
         rounded-[var(--radius-md)] border border-solid border-[var(--color-border-strong)]
-        bg-[var(--color-bg-panel)] text-[color:var(--color-text)] shadow-lg"
+        bg-[var(--color-bg-panel)] text-[color:var(--color-text)] [box-shadow:var(--shadow-popup)]"
       :class="[
         left && !narrow ? 'left-[var(--space-4)]' : 'right-[var(--space-4)]',
         narrow && top ? 'top-[var(--space-4)]' : 'bottom-[calc(var(--control-height-lg)_+_var(--space-4))]',

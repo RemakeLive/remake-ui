@@ -29,7 +29,7 @@
   height: 100%;
   padding: 0;
   border: 0;
-  background: rgb(0 0 0 / 45%);
+  background: var(--color-scrim);
   cursor: pointer;
 }
 
@@ -96,8 +96,8 @@
 
 .rm-workspace-nav .app-navigation__link:hover {
   border-color: var(--color-border-selected);
-  background: var(--color-bg-selected);
-  color: var(--color-text);
+  background: var(--color-bg-selected-hover);
+  color: var(--color-text-on-selection, var(--color-text-on-accent));
 }
 
 .rm-workspace-nav .app-navigation__link:active {

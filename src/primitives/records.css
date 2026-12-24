@@ -121,10 +121,8 @@
 .rm-rank-list__rank--3 { font-weight: var(--font-weight-semibold); }
 
 .rm-rank-list__rank--1 { color: var(--color-chart-3); }
-.rm-rank-list__rank--2 { color: #c3c7d1; }
-.rm-rank-list__rank--3 { color: #c98a55; }
-[data-theme="light"] .rm-rank-list__rank--2 { color: var(--color-text-muted); }
-[data-theme="light"] .rm-rank-list__rank--3 { color: #87491d; }
+.rm-rank-list__rank--2 { color: var(--color-rank-2); }
+.rm-rank-list__rank--3 { color: var(--color-rank-3); }
 
 .rm-rank-list__name {
   min-width: 0;

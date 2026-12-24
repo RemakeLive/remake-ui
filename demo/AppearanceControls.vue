@@ -14,16 +14,35 @@ const copied = ref('');
 const transfer = ref('');
 const presetName = ref('');
 const presets = ref<{ name: string; settings: Appearance }[]>([]);
-const swatches = ['#6d8cf0', '#7c3aed', '#eab308', '#10b981', '#e45565'];
+const swatches = ['#6d8cf0', '#7c3aed', '#eab308', '#10b981', '#e45565', '#0ea5e9', '#c2410c'];
 const surfaceLabels = computed(() => ({ app: t('appearance.surfaceApp'), panel: t('appearance.surfacePanel'), card: t('appearance.surfaceCard'), control: t('appearance.surfaceControl') }));
 const builtins = computed(() => [
   { name: t('appearance.presetDefault'), settings: defaultAppearance() },
   { name: t('appearance.presetLight'), settings: { ...defaultAppearance(), mode: 'light' as const, accent: '#5b52d6' } },
   { name: t('appearance.presetCompact'), settings: { ...defaultAppearance(), density: 'compact' as const } },
+  { name: t('appearance.presetEmerald'), settings: {
+    ...defaultAppearance(), accent: '#10b981', radius: 10,
+    surfaces: { app: '#0f1c17', panel: '#16261f', card: '#1d3329', control: '#243d31' },
+    borderColor: '#3c6b58', borderOpacity: 80, shadow: 'soft' as const,
+  } },
+  { name: t('appearance.presetWarmLight'), settings: {
+    ...defaultAppearance(), mode: 'light' as const, accent: '#c2410c', radius: 12,
+    surfaces: { app: '#f7f1e8', panel: '#fffaf3', card: '#ffffff', control: '#fff5e8' },
+    borderColor: '#d9c7b2', borderOpacity: 90, shadow: 'soft' as const,
+  } },
+  { name: t('appearance.presetHighContrast'), settings: {
+    ...defaultAppearance(), accent: '#facc15', radius: 2,
+    borderWidth: 2, borderColor: '#ffffff', borderOpacity: 70, shadow: 'none' as const, weight: 500 as const,
+  } },
 ]);
 watch(settings, () => { copied.value = ''; }, { deep: true, flush: 'sync' });
 watch(() => props.theme, () => { copied.value = ''; }, { flush: 'sync' });
 function reset() { settings.value = defaultAppearance(); }
+function setSurface(key: keyof Appearance['surfaces'], value: string) {
+  const candidate = { ...settings.value, surfaces: { ...settings.value.surfaces, [key]: value } };
+  try { settings.value = parseAppearance(candidate); }
+  catch { copied.value = t('appearance.surfaceIncompatible'); }
+}
 async function copyTokens() {
   try { await navigator.clipboard.writeText(exportAppearanceCss(settings.value, props.theme)); copied.value = t('appearance.tokensCopied'); }
   catch { copied.value = t('appearance.copyFailed'); }
@@ -87,7 +106,7 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', outside); do
       <div class="appearance__swatches" :aria-label="$t('appearance.accentColors')"><button v-for="color in swatches" :key="color" type="button" :style="{ background: color }" :aria-label="$t('appearance.accentSwatch', { color })" :aria-pressed="settings.accent === color" @click="settings.accent = color"></button></div>
       <label class="appearance__check"><input v-model="settings.dots" type="checkbox"  /> {{ $t('appearance.dottedBackground') }}</label>
       <label class="appearance__check"><input v-model="settings.source" type="checkbox"  /> {{ $t('appearance.showSource') }}</label>
-      <Disclosure :title="$t('appearance.surfaces')" dense><div v-for="(label, key) in surfaceLabels" :key="key" class="appearance__surface"><label>{{ label }}<input :value="settings.surfaces[key] ?? (theme === 'dark' ? '#24272e' : '#ffffff')" type="color" @input="settings.surfaces[key] = ($event.target as HTMLInputElement).value" /></label><Button size="sm" variant="ghost" :aria-label="$t('appearance.surfaceReset', { label })" @click="delete settings.surfaces[key]">{{ $t('appearance.automatic') }}</Button></div></Disclosure>
+      <Disclosure :title="$t('appearance.surfaces')" dense><div v-for="(label, key) in surfaceLabels" :key="key" class="appearance__surface"><label>{{ label }}<input :value="settings.surfaces[key] ?? (theme === 'dark' ? '#24272e' : '#ffffff')" type="color" @input="setSurface(key, ($event.target as HTMLInputElement).value)" /></label><Button size="sm" variant="ghost" :aria-label="$t('appearance.surfaceReset', { label })" @click="delete settings.surfaces[key]">{{ $t('appearance.automatic') }}</Button></div></Disclosure>
       <Disclosure :title="$t('appearance.typography')" dense>
         <label>{{ $t('appearance.fontFamily') }}<select v-model="settings.font"><option value="sans">Sans</option><option value="mono">{{ $t('appearance.fontMono') }}</option><option value="serif">{{ $t('appearance.fontSerif') }}</option></select></label>
         <label>{{ $t('appearance.fontSize') }} {{ settings.fontSize }} px<input v-model.number="settings.fontSize" type="range" min="12" max="18" /></label>

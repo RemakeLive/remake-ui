@@ -45,6 +45,11 @@
 .base-button[aria-pressed='true'] {
   border-color: var(--color-border-selected);
   background: var(--color-bg-selected);
+  color: var(--color-text-on-selection, var(--color-text-on-accent));
+}
+
+.base-button[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--color-bg-selected-hover);
 }
 
 .base-button--primary {
@@ -65,7 +70,7 @@
 .base-button--danger {
   border-color: var(--color-danger);
   background: var(--color-danger);
-  color: var(--color-text-on-danger, #fff);
+  color: var(--color-text-on-danger);
 }
 
 .base-button--danger:hover {

@@ -17,11 +17,11 @@ const profiles = computed(() => [
   <ul style="margin:0;padding:0;list-style:none;min-width:0;width:100%">
     <CatalogRow v-for="profile in profiles" :key="profile.id" :title="profile.name" openable
       :aria-current="active === profile.id ? 'true' : undefined"
-      :style="active === profile.id ? { background: 'var(--color-profile-active-bg)', color: 'var(--color-text)' } : {}"
+      :style="active === profile.id ? { background: 'var(--color-bg-selected)', color: 'var(--color-text-on-selection)', borderColor: 'var(--color-border-selected)' } : {}"
       @open="active = profile.id">
       <template #metadata>
         <MetricGroup :label="n(profile.events) + ' ' + text('events', 'events') + ', ' + n(profile.actions) + ' ' + text('actions', 'actions')"
-          :style="active === profile.id ? { color: 'var(--color-profile-active-muted)' } : {}"
+          :style="active === profile.id ? { color: 'color-mix(in srgb, var(--color-text-on-selection) 78%, transparent)' } : {}"
           :items="[{ id: 'events', icon: IconZap, value: n(profile.events) }, { id: 'actions', icon: IconPlay, value: n(profile.actions) }]" />
       </template>
     </CatalogRow>

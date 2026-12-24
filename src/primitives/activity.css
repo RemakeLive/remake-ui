@@ -18,7 +18,7 @@
 .event-card--like { --event-accent: var(--color-chart-3); }
 .event-card--social { --event-accent: var(--color-chart-4); }
 .event-card--chat { --event-accent: var(--color-accent); }
-.event-card--selected { background: var(--color-bg-selected); border-color: var(--color-border-selected); }
+.event-card--selected { background: var(--color-bg-selected); border-color: var(--color-border-selected); color: var(--color-text-on-selection, var(--color-text-on-accent)); }
 
 .event-card__body { display: grid; flex: 1; min-width: 0; gap: var(--space-1); }
 /* An accessory occupies its own cell across both text rows. */
@@ -49,6 +49,8 @@
 .event-card__author:hover { text-decoration: underline; }
 .event-card__content { font-size: var(--font-size-md); overflow-wrap: anywhere; }
 .event-card__content:hover { color: var(--color-text-muted); }
+.event-card--selected .event-card__author:hover,
+.event-card--selected .event-card__content:hover { color: inherit; }
 .event-card__author:is(:hover, :active),
 .event-card__content:is(:hover, :active) { background: transparent; }
 .event-card__author:focus-visible,

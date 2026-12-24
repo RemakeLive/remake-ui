@@ -70,6 +70,21 @@ Open the builder in the gallery to edit the travel card or start with a blank ca
 
 The gallery's Appearance panel stores local theme preferences. Its component playground supports property edits, theme comparison, code generation, event inspection and an advisory accessibility check.
 
+## Theming and customization
+
+Every public component consumes semantic CSS custom properties under `.rm-theme`; dark is the default and `data-theme="light"` selects the light palette. Consumers can define their own theme by overriding tokens on `.rm-theme` or on a nested/ancestor wrapper without editing components. Custom accents drive primary actions, selected items, focus rings, hover/active states and disabled tokens, while error/warning/success colours stay semantic. Put `.rm-theme` on `html` or `body` when UI is teleported to `body` (devtools, overlays).
+
+See [docs/theming.md](docs/theming.md) for the supported token API, custom-theme and component-scoped examples, the appearance generator/export format, and [docs/theme-audit.md](docs/theme-audit.md) for the full component coverage matrix and intentional exceptions.
+
+The Appearance panel includes representative presets (default, light, compact, dark emerald, warm light, high contrast), and the `ThemeCustomization` gallery example demonstrates token-scoped component customization. Gallery screenshots for representative themes are in `docs/screenshots/`; `tests/theme-browser.mjs` verifies interactive states in Chromium.
+
+```
+docs/screenshots/gallery-dark-default.png
+docs/screenshots/gallery-dark-emerald.png
+docs/screenshots/gallery-light-violet.png
+docs/screenshots/gallery-light-amber.png
+```
+
 Run `bun install` and `bun run dev` to explore the gallery locally. No TikTools checkout is required. The [private compatibility kit](demo/catalog-kit/README.md) and original advanced components were adapted from MIT-licensed TikTools commit `0d1634de59212e3a715e7bf0c47fe03a68d91277`. Additional form, review, editor, feedback and chart components are adapted from [TikTools-app](https://github.com/RemakeLive/TikTools-app/tree/remake/src/web). The demo kit stays outside the public UI package.
 
 To reproduce the GitHub Pages build, run:

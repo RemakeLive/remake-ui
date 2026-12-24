@@ -30,6 +30,10 @@
   color: var(--color-text-on-selection, var(--color-text-on-accent));
 }
 
+.menu-list__item--active:hover {
+  background: var(--color-bg-selected-hover);
+}
+
 .menu-list__item[aria-disabled='true'] {
   border-color: transparent;
   background: transparent;

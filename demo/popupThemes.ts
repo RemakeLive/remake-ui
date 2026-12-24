@@ -5,7 +5,7 @@ export function attachPopupThemes(appearance: Ref<Appearance>) {
   type PopupInfo = { owner: HTMLElement; keys: string[]; originals: Map<string, [string, string]>; hadTheme: boolean; originalTheme: string | null };
   const popups = new Map<HTMLElement, PopupInfo>();
   let pane: HTMLElement | null = null;
-  const selector = '.popup-list, .menu-list, .base-floating-panel, .base-tooltip';
+  const selector = '.popup-list, .menu-list, .base-floating-panel, .base-tooltip, .rm-spotlight';
   function remember(event: Event) {
     const target = event.target;
     if (!(target instanceof Element) || target.closest('[data-design-devtools]')) { pane = null; return; }

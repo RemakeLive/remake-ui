@@ -36,6 +36,10 @@
   color: var(--color-text-on-selection, var(--color-text-on-accent));
 }
 
+.base-list__item[aria-selected='true']:hover {
+  background: var(--color-bg-selected-hover);
+}
+
 .base-list:focus-visible .base-list__item[aria-selected='true'] {
   border-color: var(--color-border-focus);
 }

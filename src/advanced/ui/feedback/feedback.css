@@ -168,7 +168,7 @@
   pointer-events: none;
   outline: 2px solid var(--spotlight-ring, Highlight);
   outline-offset: 3px;
-  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 48%);
+  box-shadow: 0 0 0 100vmax var(--color-scrim);
 }
 
 @media (pointer: coarse) {

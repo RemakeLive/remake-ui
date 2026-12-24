@@ -40,6 +40,10 @@
   background: var(--color-bg-selected);
 }
 
+.rm-adaptive-data-table[data-pin-last='true'] .base-table__row[aria-selected='true']:hover .base-table__cell:last-child {
+  background: var(--color-bg-selected-hover);
+}
+
 /* Use the collection toolbar layout but keep primary search and action controls
    together on a narrow panel until they genuinely need another line. */
 .rm-data-filter-bar.collection-toolbar {

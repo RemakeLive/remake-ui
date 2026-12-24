@@ -47,6 +47,7 @@ export function parseAppearance(input: unknown): Appearance {
     throw new Error('Superficie inválida');
   }
   result.surfaces = { ...result.surfaces };
+  if (!compatibleSurfaces(result.surfaces)) throw new Error('Superficies incompatibles');
   return result;
 }
 
@@ -72,6 +73,38 @@ function contrast(a: RGB, b: RGB): number {
 function mix(color: RGB, target: number, amount: number): RGB {
   return color.map(channel => Math.round(channel + (target - channel) * amount)) as RGB;
 }
+function blend(base: RGB, other: RGB, amount: number): RGB {
+  return base.map((channel, index) => Math.round(channel + (other[index] - channel) * amount)) as RGB;
+}
+function readableTone(foreground: RGB, background: RGB, minimum: number): string {
+  for (let amount = 0; amount <= 1; amount += .01) {
+    const candidate = blend(background, foreground, amount);
+    if (contrast(candidate, background) >= minimum) return hex(candidate);
+  }
+  return hex(foreground);
+}
+function average(colors: readonly RGB[]): RGB {
+  return [0, 1, 2].map(index => colors.reduce((total, color) => total + color[index], 0) / colors.length) as RGB;
+}
+function readableToneAcross(foreground: RGB, backgrounds: readonly RGB[], minimum: number): string {
+  const reference = average(backgrounds);
+  for (let amount = 0; amount <= 1; amount += .01) {
+    const candidate = blend(reference, foreground, amount);
+    if (backgrounds.every(background => contrast(candidate, background) >= minimum)) return hex(candidate);
+  }
+  return hex(foreground);
+}
+function commonForeground(backgrounds: readonly RGB[]): { color: RGB; score: number } {
+  const black: RGB = [0, 0, 0];
+  const white: RGB = [255, 255, 255];
+  const blackScore = Math.min(...backgrounds.map(background => contrast(black, background)));
+  const whiteScore = Math.min(...backgrounds.map(background => contrast(white, background)));
+  return blackScore >= whiteScore ? { color: black, score: blackScore } : { color: white, score: whiteScore };
+}
+function compatibleSurfaces(surfaces: Appearance['surfaces']): boolean {
+  const backgrounds = Object.values(surfaces).map(rgb);
+  return !backgrounds.length || commonForeground(backgrounds).score >= 4.5;
+}
 function readableAccent(color: RGB, panel: RGB): string {
   const target = contrast([255, 255, 255], panel) >= contrast([0, 0, 0], panel) ? 255 : 0;
   for (let amount = 0; amount <= 100; amount++) {
@@ -94,12 +127,44 @@ export function appearanceTokens(settings: Appearance, theme: 'dark' | 'light' =
   const contrastTarget = onAccent === '#000000' ? 255 : 0;
   const hover = hex(mix(color, contrastTarget, .12));
   const active = hex(mix(color, contrastTarget, .2));
-  const readable = readableAccent(color, rgb(settings.surfaces.panel ?? (theme === 'dark' ? '#24272e' : '#ffffff')));
   const font = { sans: "'Segoe UI', system-ui, sans-serif", mono: "Consolas, 'Courier New', monospace", serif: "Georgia, serif" }[settings.font];
   const shadow = { none: 'none', soft: '0 2px 6px rgb(0 0 0 / 15%)', medium: '0 4px 14px rgb(0 0 0 / 35%)', raised: '0 8px 24px rgb(0 0 0 / 45%)' }[settings.shadow];
   const durations = { none: [0, 0, 0], fast: [40, 80, 120], normal: [80, 160, 240] }[settings.motion];
   const border = settings.borderColor || (theme === 'dark' ? '#3f4350' : '#c9cfdb');
-  const darkPanel = settings.surfaces.panel && luminance(rgb(settings.surfaces.panel)) < .18;
+  const borderRgb = rgb(border);
+  const borderStrong = hex(blend(borderRgb, theme === 'dark' ? [255, 255, 255] : [0, 0, 0], theme === 'dark' ? .14 : .17));
+  const borderSubtle = hex(blend(borderRgb, theme === 'dark' ? [27, 29, 35] : [255, 255, 255], theme === 'dark' ? .4 : .55));
+  const customBorder = Boolean(settings.borderColor) || settings.borderOpacity !== 100;
+  const seedSurface = settings.surfaces.panel ?? settings.surfaces.card ?? settings.surfaces.control ?? settings.surfaces.app;
+  const seedRgb = seedSurface ? rgb(seedSurface) : null;
+  const appSurface = settings.surfaces.app ?? (seedRgb ? hex(seedRgb) : undefined);
+  const panelSurface = settings.surfaces.panel ?? (seedRgb ? hex(seedRgb) : undefined);
+  const cardSurface = settings.surfaces.card ?? (seedRgb ? hex(blend(seedRgb, [255, 255, 255], .07)) : undefined);
+  const controlSurface = settings.surfaces.control ?? (seedRgb ? hex(blend(seedRgb, [255, 255, 255], .14)) : undefined);
+  const appRgb = appSurface ? rgb(appSurface) : null;
+  const panelRgb = panelSurface ? rgb(panelSurface) : null;
+  const cardRgb = cardSurface ? rgb(cardSurface) : null;
+  const controlRgb = controlSurface ? rgb(controlSurface) : null;
+  const textSurfaces = [appRgb, panelRgb, cardRgb, controlRgb].filter((surface): surface is RGB => Boolean(surface));
+  const foreground = textSurfaces.length ? commonForeground(textSurfaces) : null;
+  if (foreground && foreground.score < 4.5) throw new Error('Superficies incompatibles');
+  const panelForeground = foreground ? hex(foreground.color) : '';
+  const panelMuted = foreground ? readableToneAcross(foreground.color, textSurfaces, 7) : '';
+  const panelSubtle = foreground ? readableToneAcross(foreground.color, textSurfaces, 4.5) : '';
+  const panelDisabled = foreground ? readableToneAcross(foreground.color, textSurfaces, 3) : '';
+  const panelForegroundRgb = foreground?.color ?? null;
+  const panelHeader = panelRgb && panelForegroundRgb ? hex(blend(panelRgb, panelForegroundRgb, .07)) : '';
+  const panelHover = panelRgb && panelForegroundRgb ? hex(blend(panelRgb, panelForegroundRgb, .08)) : '';
+  const readable = readableAccent(color, panelRgb ?? rgb(theme === 'dark' ? '#24272e' : '#ffffff'));
+  const overlaySurface = cardSurface ?? panelSurface;
+  const controlForegroundRgb = controlRgb ? rgb(luminance(controlRgb) < .18 ? '#ffffff' : '#000000') : null;
+  const controlHover = controlRgb && controlForegroundRgb ? hex(blend(controlRgb, controlForegroundRgb, .1)) : '';
+  const controlActive = controlRgb ? hex(blend(controlRgb, [0, 0, 0], luminance(controlRgb) < .18 ? .22 : .2)) : '';
+  const profileBg = hex(blend(color, [255, 255, 255], theme === 'dark' ? .18 : .72));
+  const profileBgRgb = rgb(profileBg);
+  const profileForegroundRgb = rgb(luminance(profileBgRgb) < .18 ? '#ffffff' : '#000000');
+  const profileBar = theme === 'dark' ? hex(blend(color, [255, 255, 255], .55)) : accent;
+  const profileMuted = readableTone(profileForegroundRgb, profileBgRgb, 4.5);
   return {
     '--control-height-sm': `${density.heights[0]}px`,
     '--control-height-md': `${density.heights[1]}px`,
@@ -120,6 +185,10 @@ export function appearanceTokens(settings: Appearance, theme: 'dark' | 'light' =
     '--color-text-on-selection': onAccent,
     '--color-border-focus': readable,
     '--color-border-selected': accent,
+    '--color-profile-active-bg': profileBg,
+    '--color-profile-active-border': accent,
+    '--color-profile-active-bar': profileBar,
+    '--color-profile-active-muted': profileMuted,
     '--font-family': font,
     '--font-size-xs': `${settings.fontSize - 2}px`,
     '--font-size-sm': `${settings.fontSize - 1}px`,
@@ -128,26 +197,62 @@ export function appearanceTokens(settings: Appearance, theme: 'dark' | 'light' =
     '--font-weight-regular': String(settings.weight),
     '--border-width': `${settings.borderWidth}px`,
     '--color-border': `color-mix(in srgb, ${border} ${settings.borderOpacity}%, transparent)`,
+    ...(customBorder ? {
+      '--color-border-strong': `color-mix(in srgb, ${borderStrong} ${settings.borderOpacity}%, transparent)`,
+      '--color-border-subtle': `color-mix(in srgb, ${borderSubtle} ${settings.borderOpacity}%, transparent)`,
+    } : {}),
     '--shadow-popup': shadow,
     '--duration-fast': `${durations[0]}ms`,
     '--duration-normal': `${durations[1]}ms`,
     '--duration-slow': `${durations[2]}ms`,
-    ...(settings.surfaces.app ? { '--color-bg-app': settings.surfaces.app, '--shell': settings.surfaces.app } : {}),
-    ...(settings.surfaces.panel ? {
-      '--color-bg-panel': settings.surfaces.panel, '--rail': settings.surfaces.panel, '--stage': settings.surfaces.panel,
-      '--color-text': darkPanel ? '#ffffff' : '#000000',
-      '--color-text-muted': darkPanel ? '#ffffff' : '#000000',
-      '--heading': darkPanel ? '#ffffff' : '#000000', '--muted': darkPanel ? '#ffffff' : '#000000',
+    ...(appSurface ? { '--color-bg-app': appSurface, '--shell': appSurface } : {}),
+    ...(panelSurface ? {
+      '--color-bg-panel': panelSurface, '--rail': panelSurface, '--stage': panelSurface,
+      '--color-bg-panel-header': panelHeader,
+      '--color-bg-hover': panelHover,
+      '--color-text': panelForeground,
+      '--color-text-muted': panelMuted,
+      '--color-text-subtle': panelSubtle,
+      '--color-text-disabled': panelDisabled,
+      '--heading': panelForeground, '--muted': panelMuted,
     } : {}),
-    ...(settings.surfaces.card ? { '--color-bg-raised': settings.surfaces.card, '--color-bg-card': settings.surfaces.card, '--surface': settings.surfaces.card } : {}),
-    ...(settings.surfaces.control ? { '--color-bg-control': settings.surfaces.control, '--color-bg-field': settings.surfaces.control } : {}),
+    ...(overlaySurface ? { '--color-bg-overlay': overlaySurface } : {}),
+    ...(cardSurface ? { '--color-bg-raised': cardSurface, '--color-bg-card': cardSurface, '--surface': cardSurface } : {}),
+    ...(controlSurface ? {
+      '--color-bg-control': controlSurface, '--color-bg-field': controlSurface,
+      '--color-bg-control-hover': controlHover, '--color-bg-control-active': controlActive,
+    } : {}),
   };
+}
+
+const DERIVED_APPEARANCE_TOKENS = [
+  '--color-profile-active-bg', '--color-profile-active-border', '--color-profile-active-bar', '--color-profile-active-muted',
+  '--color-border-strong', '--color-border-subtle',
+  '--color-bg-panel-header', '--color-bg-hover', '--color-bg-overlay',
+  '--color-bg-control-hover', '--color-bg-control-active',
+  '--color-text-subtle', '--color-text-disabled',
+] as const;
+
+function serializeAppearance(tokens: Record<string, string>, settings: Appearance, theme: 'dark' | 'light'): string {
+  return `/* remake-theme:${JSON.stringify({ theme, settings })} */\n` +
+    Object.entries(tokens).map(([key, value]) => `${key}: ${value};`).join('\n');
+}
+
+function legacyAppearanceTokens(settings: Appearance, theme: 'dark' | 'light'): Record<string, string> {
+  const tokens = { ...appearanceTokens(settings, theme) };
+  for (const key of DERIVED_APPEARANCE_TOKENS) delete tokens[key];
+  if (settings.surfaces.panel) {
+    const foreground = luminance(rgb(settings.surfaces.panel)) < .18 ? '#ffffff' : '#000000';
+    tokens['--color-text-muted'] = foreground;
+    tokens['--heading'] = foreground;
+    tokens['--muted'] = foreground;
+  }
+  return tokens;
 }
 
 export function exportAppearanceCss(settings: Appearance, theme: 'dark' | 'light'): string {
   const safe = parseAppearance(settings);
-  return `/* remake-theme:${JSON.stringify({ theme, settings: safe })} */\n` +
-    Object.entries(appearanceTokens(safe, theme)).map(([key, value]) => `${key}: ${value};`).join('\n');
+  return serializeAppearance(appearanceTokens(safe, theme), safe, theme);
 }
 
 export function importAppearanceCss(css: string): Appearance {
@@ -155,12 +260,20 @@ export function importAppearanceCss(css: string): Appearance {
   if (!match) throw new Error('CSS de apariencia no reconocido');
   const data = JSON.parse(match[1]) as { theme?: unknown; settings?: unknown };
   if (data.theme !== 'dark' && data.theme !== 'light') throw new Error('Tema inválido');
+  const theme = data.theme;
   const settings = parseAppearance(data.settings);
-  const canonical = exportAppearanceCss(settings, data.theme);
-  const selection = appearanceTokens(settings, data.theme)['--color-text-on-selection'];
-  // Accept the exact format exported before this token was introduced.
-  const previous = canonical.replace('\n--color-text-on-selection: ' + selection + ';', '');
-  const input = css.trim();
-  if (input !== canonical && input !== previous) throw new Error('CSS de apariencia modificado');
+  const current = appearanceTokens(settings, theme);
+  const legacy = legacyAppearanceTokens(settings, theme);
+  const withoutSelection = (tokens: Record<string, string>) => {
+    const { '--color-text-on-selection': _selection, ...rest } = tokens;
+    return rest;
+  };
+  const accepted = new Set([
+    serializeAppearance(current, settings, theme),
+    serializeAppearance(withoutSelection(current), settings, theme),
+    serializeAppearance(legacy, settings, theme),
+    serializeAppearance(withoutSelection(legacy), settings, theme),
+  ]);
+  if (!accepted.has(css.trim())) throw new Error('CSS de apariencia modificado');
   return settings;
 }

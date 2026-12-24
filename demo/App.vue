@@ -67,12 +67,20 @@ let contentObserver: ResizeObserver | undefined;
 let popupStyle: HTMLStyleElement | undefined;
 let popupRule: CSSStyleRule | undefined;
 let stopPopupThemes: (() => void) | undefined;
+let rootTokenKeys = new Set<string>();
+function mirrorRootTokens(tokens: Record<string, string>) {
+  const next = new Set(Object.keys(tokens));
+  for (const key of rootTokenKeys) if (!next.has(key)) document.documentElement.style.removeProperty(key);
+  for (const [key, value] of Object.entries(tokens)) document.documentElement.style.setProperty(key, value);
+  rootTokenKeys = next;
+}
 function updatePopupTokens(tokens: Record<string, string>) {
   if (!popupRule) return;
   popupRule.style.cssText = '';
   for (const [key, value] of Object.entries(tokens)) popupRule.style.setProperty(key, value);
 }
 watch(previewStyle, updatePopupTokens);
+watch(previewStyle, mirrorRootTokens, { immediate: true });
 function currentHash() {
   if (location.hash === '#/component/BaseCompactSelect') history.replaceState(null, '', '#/component/BaseComboBox');
   if (location.hash === '#/component/BaseDisclosure') history.replaceState(null, '', '#/component/Disclosure');
@@ -176,7 +184,12 @@ function selectCategory(id: string) {
   if (selectedId.value || building.value || showingMotion.value || showingHeaders.value || showingTutorials.value || showingScreens.value) location.hash = '#componentes';
 }
 function toggleTheme() { activeAppearance.value.mode = theme.value === 'dark' ? 'light' : 'dark'; }
-watch(theme, value => { document.documentElement.dataset.theme = value; }, { immediate: true });
+watch([theme, () => activeAppearance.value.motion], ([value, motion]) => {
+  const root = document.documentElement;
+  root.classList.add('rm-theme');
+  root.dataset.theme = value;
+  root.dataset.motion = motion;
+}, { immediate: true });
 watch(appearance, value => {
   try { localStorage.setItem('remake-ui:appearance:v1', JSON.stringify(parseAppearance(value))); } catch { /* Storage may be unavailable. */ }
 }, { deep: true });

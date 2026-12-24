@@ -33,6 +33,11 @@
 .base-icon-button[aria-pressed='true'] {
   border-color: var(--color-border-selected);
   background: var(--color-bg-selected);
+  color: var(--color-text-on-selection, var(--color-text-on-accent));
+}
+
+.base-icon-button[aria-pressed='true']:hover {
+  background: var(--color-bg-selected-hover);
 }
 
 .base-icon-button--default {

@@ -5,6 +5,7 @@
   --color-bg-panel: #25272f;
   --color-bg-panel-header: #2d3039;
   --color-bg-raised: #31343e;
+  --color-bg-card: var(--color-bg-raised);
   --color-bg-control: #3a3d48;
   --color-bg-control-hover: #454956;
   --color-bg-control-active: #2c2f38;
@@ -35,6 +36,13 @@
   --color-text-disabled: #646876;
   --color-text-on-accent: #ffffff;
   --color-text-on-selection: var(--color-text-on-accent);
+  --color-text-on-danger: #ffffff;
+
+  --color-scrim: rgb(0 0 0 / 45%);
+  --color-scrim-strong: rgb(0 0 0 / 55%);
+  --color-shadow: rgb(16 20 38 / 24%);
+  --color-rank-2: #c3c7d1;
+  --color-rank-3: #c98a55;
 
   /* Foreground-safe status/accent colours for text, icons and small badges on
      panel backgrounds. All measure >= 4.5:1 on --color-bg-panel-header (WCAG AA);
@@ -111,6 +119,7 @@
 
   --radius-sm: 2px;
   --radius-md: 3px;
+  --radius-lg: 3px;
 
   --border-width: 1px;
   --focus-ring: 0 0 0 1px var(--color-border-focus);
@@ -145,6 +154,7 @@
   --color-bg-panel: #ffffff;
   --color-bg-panel-header: #eef0f4;
   --color-bg-raised: #ffffff;
+  --color-bg-card: var(--color-bg-raised);
   --color-bg-control: #ffffff;
   --color-bg-control-hover: #f0f2f6;
   --color-bg-control-active: #e6eaf2;
@@ -173,6 +183,13 @@
   --color-text-disabled: #a2a9b6;
   --color-text-on-accent: #ffffff;
   --color-text-on-selection: var(--color-text);
+  --color-text-on-danger: #ffffff;
+
+  --color-scrim: rgb(24 32 56 / 38%);
+  --color-scrim-strong: rgb(24 32 56 / 48%);
+  --color-shadow: rgb(24 32 56 / 16%);
+  --color-rank-2: #596174;
+  --color-rank-3: #87491d;
 
   --color-text-success: #1e6b38;
   --color-text-warning: #8a5a00;

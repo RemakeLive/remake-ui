@@ -375,7 +375,7 @@ const saved = ref(JSON.stringify(globals.value));
   background: color-mix(in srgb, var(--color-text-accent) 14%, transparent);
   border-color: var(--color-text-accent);
   border-radius: 9px;
-  box-shadow: inset 5px 0 var(--color-text-accent), 0 2px 5px #10142626;
+  box-shadow: inset 5px 0 var(--color-text-accent), 0 2px 5px var(--color-shadow);
 }
 
 /* Name cells stack a title and a subtitle: give them room to breathe. */

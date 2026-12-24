@@ -64,15 +64,15 @@ const labels = computed<TutorialLabels>(() => ({
   steps: count => n(count) + ' ' + text(count === 1 ? 'step' : 'steps'),
 }));
 const categories = computed(() => [
-  { id: 'automations', label: text('automations'), icon: IconFlow, color: '#9284fa' },
-  { id: 'connection', label: text('connection'), icon: IconLink, color: '#20b7d9' },
-  { id: 'plugins', label: text('plugins'), icon: IconPuzzle, color: '#7895ff' },
-  { id: 'overlays', label: text('overlays'), icon: IconLayers, color: '#659df4' },
-  { id: 'points', label: text('points'), icon: IconCoins, color: '#aa84fa' },
-  { id: 'diagnostics', label: text('diagnostics'), icon: IconShield, color: '#4aa3bb' },
-  { id: 'feed', label: text('feed'), icon: IconChat, color: '#719bea' },
-  { id: 'analytics', label: text('analytics'), icon: IconChart, color: '#67a3ff' },
-  { id: 'settings', label: text('settings'), icon: IconGear, color: '#6b9bde' },
+  { id: 'automations', label: text('automations'), icon: IconFlow, color: 'var(--color-chart-4)' },
+  { id: 'connection', label: text('connection'), icon: IconLink, color: 'var(--color-chart-1)' },
+  { id: 'plugins', label: text('plugins'), icon: IconPuzzle, color: 'var(--color-chart-2)' },
+  { id: 'overlays', label: text('overlays'), icon: IconLayers, color: 'var(--color-chart-3)' },
+  { id: 'points', label: text('points'), icon: IconCoins, color: 'var(--color-chart-4)' },
+  { id: 'diagnostics', label: text('diagnostics'), icon: IconShield, color: 'var(--color-chart-1)' },
+  { id: 'feed', label: text('feed'), icon: IconChat, color: 'var(--color-chart-2)' },
+  { id: 'analytics', label: text('analytics'), icon: IconChart, color: 'var(--color-chart-5)' },
+  { id: 'settings', label: text('settings'), icon: IconGear, color: 'var(--color-chart-3)' },
 ]);
 const guides = computed<TutorialEntry[]>(() => props.entries ?? [{
   id: 'feed', category: 'feed', title: text('feedTitle'), description: text('feedSummary'),

@@ -219,6 +219,7 @@ const portableEntries: Record<string, [string, string, PreviewSize?]> = {
   SlotChart: ['Gráfico por intervalos', 'data', 'wide'],
   MetricStrip: ['Indicadores', 'data', 'wide'],
   ChartHoverTooltip: ['Detalles del gráfico', 'data'],
+  ThemeCustomization: ['Personalización de componentes', 'layout', 'full'],
 };
 for (const [id, [label, category, size = 'normal']] of Object.entries(portableEntries)) {
   const path = `./portable/${id}.vue`;

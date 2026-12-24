@@ -27,9 +27,9 @@ const canRedo = ref(false);
 const selectedIndex = ref(0);
 const layer = ref('Portada');
 const projects = [
-  { name: 'Campaña de verano', count: '8 archivos', description: 'Una colección visual para compartir la próxima campaña.', updated: 'Hoy, 10:42', color: '#8ba2ff' },
-  { name: 'Estudio de marca', count: '12 archivos', description: 'Identidad y recursos para construir una marca coherente.', updated: 'Ayer, 16:20', color: '#d19ae3' },
-  { name: 'Comunidad', count: '4 archivos', description: 'Ideas y piezas para conectar con la comunidad.', updated: 'Hace 3 días', color: '#74c6aa' },
+  { name: 'Campaña de verano', count: '8 archivos', description: 'Una colección visual para compartir la próxima campaña.', updated: 'Hoy, 10:42', color: 'var(--color-chart-4)' },
+  { name: 'Estudio de marca', count: '12 archivos', description: 'Identidad y recursos para construir una marca coherente.', updated: 'Ayer, 16:20', color: 'var(--color-chart-2)' },
+  { name: 'Comunidad', count: '4 archivos', description: 'Ideas y piezas para conectar con la comunidad.', updated: 'Hace 3 días', color: 'var(--color-chart-5)' },
 ];
 const selected = computed(() => projects[selectedIndex.value]);
 let resizeObserver: ResizeObserver | undefined;
@@ -200,8 +200,8 @@ onBeforeUnmount(() => { resizeObserver?.disconnect(); mutationObserver?.disconne
 .editor-side button span { margin-right: 4px; color: var(--color-text-accent); }
 .editor-canvas { display: grid; place-items: center; min-height: 250px; padding: var(--space-6); background: var(--color-bg-app); }
 .layout-editor--compact .editor-canvas { border-radius: var(--radius-md); }
-.editor-art { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: min(100%, 250px); min-height: 190px; padding: 16px; overflow: hidden; background: #354ca7; color: #fff; }
-.editor-art span, .editor-art small { font: 9px var(--font-family-mono); letter-spacing: .08em; overflow-wrap: anywhere; }.editor-art strong { position: relative; z-index: 1; max-width: 100%; font-size: clamp(14px, 6cqw, 19px); line-height: 1.15; overflow-wrap: anywhere; }.editor-art i { position: absolute; right: 10px; bottom: 18px; color: #91a7ff; font-size: 60px; font-style: normal; }
+.editor-art { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: min(100%, 250px); min-height: 190px; padding: 16px; overflow: hidden; background: var(--color-accent); color: var(--color-text-on-accent); }
+.editor-art span, .editor-art small { font: 9px var(--font-family-mono); letter-spacing: .08em; overflow-wrap: anywhere; }.editor-art strong { position: relative; z-index: 1; max-width: 100%; font-size: clamp(14px, 6cqw, 19px); line-height: 1.15; overflow-wrap: anywhere; }.editor-art i { position: absolute; right: 10px; bottom: 18px; color: color-mix(in srgb, var(--color-text-on-accent) 75%, transparent); font-size: 60px; font-style: normal; }
 .editor-properties > p:not(.layout-demo__eyebrow) { color: var(--color-text-muted); line-height: 1.4; }
 .editor-properties dl { margin: var(--space-6) 0 0; }.editor-properties dl div { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--color-border-subtle); }.editor-properties dt { color: var(--color-text-muted); }.editor-properties dd { margin: 0; }
 </style>

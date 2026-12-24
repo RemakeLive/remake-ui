@@ -7,7 +7,6 @@ import App from './App.vue';
 import '../src/styles.css';
 import '../src/advanced.css';
 import '../src/charts/charts.css';
-import './catalog-kit/styles/tokens.css';
 import './catalog-kit/styles/base.css';
 import './catalog-kit/styles/motion.css';
 import '../packages/devtools/devtools.css';

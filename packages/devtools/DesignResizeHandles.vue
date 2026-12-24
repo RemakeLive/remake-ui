@@ -109,7 +109,7 @@ defineExpose({ cancel });
     @keydown="step($event, axis)"
   >
     <span
-      class="rounded-[var(--radius-sm)] border border-solid border-[var(--color-text-on-accent)] bg-[var(--color-accent)] shadow-lg
+      class="rounded-[var(--radius-sm)] border border-solid border-[var(--color-text-on-accent)] bg-[var(--color-accent)] [box-shadow:var(--shadow-popup)]
         hover:bg-[var(--color-text-accent)]"
       :class="{
         'w-[7px] h-[14px]': axis === 'width',
