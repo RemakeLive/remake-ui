@@ -49,6 +49,10 @@
   color: var(--color-text);
 }
 
+.base-table__row {
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+
 .base-table__row:hover {
   background: var(--color-bg-hover);
 }

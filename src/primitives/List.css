@@ -24,6 +24,7 @@
   white-space: nowrap;
   cursor: default;
   user-select: none;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
 }
 
 .base-list__item:hover {

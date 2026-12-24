@@ -33,6 +33,7 @@
   cursor: pointer;
   outline: none;
   transform: none;
+  transition: background-color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .base-json__toggle:hover {

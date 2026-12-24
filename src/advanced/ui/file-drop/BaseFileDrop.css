@@ -11,6 +11,7 @@
   color: var(--color-text);
   text-align: center;
   outline: none;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .base-file-drop:focus-visible {
@@ -18,6 +19,7 @@
 }
 
 .base-file-drop--dragging {
+  box-shadow: inset 0 0 0 1px var(--color-accent);
   border-color: var(--color-accent);
   background: var(--color-bg-selected);
   color: var(--color-text-on-selection, var(--color-text-on-accent));
