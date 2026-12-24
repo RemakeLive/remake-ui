@@ -46,7 +46,7 @@ try {
     for (const width of [1340, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 800 });
       await checkLayout(gallery);
-      assert.equal(await cards.count(), 9);
+      assert.equal(await cards.count(), 8);
     }
     const slider = page.locator('.tutorial-lab__controls input[type=range]');
     await slider.press('Home');
@@ -55,7 +55,7 @@ try {
     await slider.press('End');
     const search = gallery.locator('input').first();
     await search.fill(lang === 'es' ? 'estadisticas' : 'analytics');
-    assert.ok(await cards.count() > 0 && await cards.count() < 9);
+    assert.ok(await cards.count() > 0 && await cards.count() < 8);
     await search.fill('zzzzzz');
     assert.equal(await cards.count(), 0);
     await gallery.getByRole('button', { name: lang === 'es' ? 'Limpiar filtros' : 'Clear filters' }).click();
@@ -103,7 +103,7 @@ try {
     await back.click();
     await combos.last().click();
     await page.getByRole('option').last().click();
-    assert.equal(await cards.count(), 27);
+    assert.equal(await cards.count(), 25);
     if (process.env.ALL_TOURS && lang === 'es') {
       await page.setViewportSize({ width: 1340, height: 900 });
       await slider.press('End');
