@@ -1,13 +1,12 @@
-name: Auto draft PR on issue assignment
+name: Auto draft PR on issue claim
 
 on:
   issues:
-    types: [assigned]
+    types: [assigned, labeled]
 
 permissions:
   contents: write
   pull-requests: write
-  issues: write
 
 concurrency:
   group: auto-draft-pr-${{ github.event.issue.number }}
@@ -15,14 +14,19 @@ concurrency:
 
 jobs:
   create-draft-pr:
-    name: Draft PR for issue #${{ github.event.issue.number }}
-    # Solo cuando la issue se asigna a mi usuario
-    if: github.event.issue.assignee.login == 'Grisyett'
+    name: "Draft PR for issue #${{ github.event.issue.number }}"
+    if: >-
+      github.event.issue.state == 'open' &&
+      github.event.issue.pull_request == null &&
+      (github.event.action == 'assigned' ||
+       github.event.label.name == 'claimed')
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
         with:
+          ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
 
       - name: Configure git identity
@@ -39,41 +43,48 @@ jobs:
         run: |
           set -euo pipefail
           BRANCH="issue-${ISSUE_NUMBER}"
+          BRANCH_EXISTS=false
 
-          # 1. Crear (o reutilizar) la rama vinculada a la issue
           if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null 2>&1; then
-            git fetch origin "$BRANCH"
-            git checkout -B "$BRANCH" "origin/$BRANCH"
-            echo "Rama existente $BRANCH reutilizada."
+            BRANCH_EXISTS=true
+            git fetch origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}"
+            echo "Reusing existing branch ${BRANCH}."
           else
             git checkout -b "$BRANCH" "origin/${BASE_BRANCH}"
+            git commit --allow-empty -m "chore: start work on #${ISSUE_NUMBER}"
             git push -u origin "$BRANCH"
-            echo "Rama $BRANCH creada desde ${BASE_BRANCH}."
+            echo "Created branch ${BRANCH} from ${BASE_BRANCH}."
           fi
 
-          # 2. Evitar duplicados: si ya hay un PR abierto para esta rama, no hacer nada
           OPEN_PRS="$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')"
           if [ "$OPEN_PRS" != "0" ]; then
-            echo "Ya existe un PR abierto para $BRANCH; se omite la creación."
+            echo "An open PR already exists for ${BRANCH}; skipping creation."
             exit 0
           fi
 
-          # 3. GitHub exige al menos un commit de diferencia: commit vacío si la rama no avanza
-          if [ "$(git rev-list --count "origin/${BASE_BRANCH}..HEAD")" = "0" ]; then
-            git commit --allow-empty -m "chore: start work on #${ISSUE_NUMBER}"
-            git push origin "$BRANCH"
+          CLOSED_PRS="$(gh pr list --head "$BRANCH" --state all --json number,state --jq '[.[] | select(.state != "OPEN")] | length')"
+          if [ "$CLOSED_PRS" != "0" ]; then
+            echo "A closed or merged PR already exists for ${BRANCH}; skipping automatic recreation."
+            exit 0
           fi
 
-          # 4. Draft PR con el enlace "Closes #n" que vincula PR e issue
+          if [ "$BRANCH_EXISTS" = "true" ]; then
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            if [ "$(git rev-list --count "origin/${BASE_BRANCH}..HEAD")" = "0" ]; then
+              echo "Existing branch ${BRANCH} has no changes; not adding commits to someone else's work."
+              exit 0
+            fi
+          fi
+
           gh pr create --draft \
             --base "$BASE_BRANCH" \
             --head "$BRANCH" \
             --title "Draft: #${ISSUE_NUMBER} - ${ISSUE_TITLE}" \
             --body "Closes #${ISSUE_NUMBER}
 
-          Draft PR creado automáticamente al asignarme la issue #${ISSUE_NUMBER}.
+          Draft PR created automatically when issue #${ISSUE_NUMBER} was claimed or assigned.
 
           - Issue: #${ISSUE_NUMBER}
-          - Rama: \`${BRANCH}\`"
+          - Branch: \`${BRANCH}\`"
 
-          echo "Draft PR creado para la issue #${ISSUE_NUMBER}."
+          echo "Draft PR created for issue #${ISSUE_NUMBER}."
