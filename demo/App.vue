@@ -13,7 +13,7 @@ import { categories, entries } from './catalog';
 import { packRows } from './packRows';
 import GalleryTools from './GalleryTools.vue';
 import IconGrid from '../packages/icons/icons/IconGrid.vue';
-import { appearanceTokens, defaultAppearance, parseAppearance } from './appearance';
+import { appearanceTokens, defaultAppearance, parseAppearance, tikToolsAppearance } from './appearance';
 import PreviewProperties from './PreviewProperties.vue';
 import Playground from './Playground.vue';
 import { allowedOverrides, type PropValue } from './previewProps';
@@ -55,8 +55,8 @@ const columns = computed(() => Math.max(1, Math.floor((contentWidth.value + 15) 
 function loadAppearance() {
   try {
     const stored = localStorage.getItem('remake-ui:appearance:v1');
-    return stored ? parseAppearance(JSON.parse(stored)) : defaultAppearance();
-  } catch { return defaultAppearance(); }
+    return stored ? parseAppearance(JSON.parse(stored)) : tikToolsAppearance();
+  } catch { return tikToolsAppearance(); }
 }
 const appearance = ref(loadAppearance());
 const linkedAppearance = ref<ReturnType<typeof defaultAppearance> | null>(null);
