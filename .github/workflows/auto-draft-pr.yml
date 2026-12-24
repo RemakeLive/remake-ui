@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: auto-draft-pr-${{ github.event.issue.number }}
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   create-draft-pr:

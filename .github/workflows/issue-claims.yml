@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: issue-claims
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   claim:
