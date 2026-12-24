@@ -155,8 +155,10 @@ async function claimIssue(github, repo, issueNumber, user, options = {}) {
   const assigned = issue.assignees.some((person) => person.id === user.id);
   const mine = reservation?.owner === user.id;
 
-  if (assigned) return 'already-claimed';
-  if (mine && options.automatic) return 'already-claimed';
+  if (assigned || (mine && options.automatic)) {
+    await syncClaimLabels(github, repo, issueNumber, true);
+    return 'already-claimed';
+  }
 
   if (issue.assignees.length > 0 || (reservation && !mine)) {
     if (options.explicit) {
