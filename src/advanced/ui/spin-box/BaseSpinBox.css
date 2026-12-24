@@ -10,7 +10,7 @@
   color: var(--color-text);
   font-family: var(--font-family);
   font-size: var(--font-size-md);
-  transition: border-color var(--duration-fast);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .base-spin-box:hover {

@@ -92,6 +92,7 @@
   color: var(--color-text-muted);
   text-decoration: none;
   outline: none;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
 }
 
 .rm-workspace-nav .app-navigation__link:hover {

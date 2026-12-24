@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Button, Disclosure } from '../src';
-import { defaultAppearance, exportAppearanceCss, importAppearanceCss, parseAppearance, type Appearance } from './appearance';
+import { defaultAppearance, exportAppearanceCss, importAppearanceCss, parseAppearance, tikToolsAppearance, type Appearance } from './appearance';
 
 const { t } = useI18n();
 const settings = defineModel<Appearance>({ required: true });
@@ -14,9 +14,11 @@ const copied = ref('');
 const transfer = ref('');
 const presetName = ref('');
 const presets = ref<{ name: string; settings: Appearance }[]>([]);
-const swatches = ['#6d8cf0', '#7c3aed', '#eab308', '#10b981', '#e45565', '#0ea5e9', '#c2410c'];
+const swatches = ['#d81b3c', '#6d8cf0', '#7c3aed', '#eab308', '#10b981', '#0ea5e9', '#c2410c'];
 const surfaceLabels = computed(() => ({ app: t('appearance.surfaceApp'), panel: t('appearance.surfacePanel'), card: t('appearance.surfaceCard'), control: t('appearance.surfaceControl') }));
 const builtins = computed(() => [
+  { name: t('appearance.presetTikTools'), settings: tikToolsAppearance('dark') },
+  { name: t('appearance.presetTikToolsLight'), settings: tikToolsAppearance('light') },
   { name: t('appearance.presetDefault'), settings: defaultAppearance() },
   { name: t('appearance.presetLight'), settings: { ...defaultAppearance(), mode: 'light' as const, accent: '#5b52d6' } },
   { name: t('appearance.presetCompact'), settings: { ...defaultAppearance(), density: 'compact' as const } },
@@ -108,7 +110,7 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', outside); do
       <label class="appearance__check"><input v-model="settings.source" type="checkbox"  /> {{ $t('appearance.showSource') }}</label>
       <Disclosure :title="$t('appearance.surfaces')" dense><div v-for="(label, key) in surfaceLabels" :key="key" class="appearance__surface"><label>{{ label }}<input :value="settings.surfaces[key] ?? (theme === 'dark' ? '#24272e' : '#ffffff')" type="color" @input="setSurface(key, ($event.target as HTMLInputElement).value)" /></label><Button size="sm" variant="ghost" :aria-label="$t('appearance.surfaceReset', { label })" @click="delete settings.surfaces[key]">{{ $t('appearance.automatic') }}</Button></div></Disclosure>
       <Disclosure :title="$t('appearance.typography')" dense>
-        <label>{{ $t('appearance.fontFamily') }}<select v-model="settings.font"><option value="sans">Sans</option><option value="mono">{{ $t('appearance.fontMono') }}</option><option value="serif">{{ $t('appearance.fontSerif') }}</option></select></label>
+        <label>{{ $t('appearance.fontFamily') }}<select v-model="settings.font"><option value="sans">Sans</option><option value="brand">Public Sans</option><option value="mono">{{ $t('appearance.fontMono') }}</option><option value="serif">{{ $t('appearance.fontSerif') }}</option></select></label>
         <label>{{ $t('appearance.fontSize') }} {{ settings.fontSize }} px<input v-model.number="settings.fontSize" type="range" min="12" max="18" /></label>
         <label>{{ $t('appearance.fontWeight') }}<select v-model.number="settings.weight"><option :value="400">{{ $t('appearance.weightNormal') }}</option><option :value="500">{{ $t('appearance.weightMedium') }}</option><option :value="600">{{ $t('appearance.weightSemibold') }}</option></select></label>
       </Disclosure>
@@ -118,6 +120,7 @@ onBeforeUnmount(() => { document.removeEventListener('pointerdown', outside); do
         <Button size="sm" variant="ghost" @click="settings.borderColor = ''">{{ $t('appearance.automaticColor') }}</Button>
         <label>{{ $t('appearance.borderOpacity') }} {{ settings.borderOpacity }} %<input v-model.number="settings.borderOpacity" type="range" min="0" max="100" /></label>
         <label>{{ $t('appearance.shadow') }}<select v-model="settings.shadow"><option value="none">{{ $t('appearance.shadowNone') }}</option><option value="soft">{{ $t('appearance.shadowSoft') }}</option><option value="medium">{{ $t('appearance.shadowMedium') }}</option><option value="raised">{{ $t('appearance.shadowRaised') }}</option></select></label>
+        <label>{{ $t('appearance.finish') }}<select v-model="settings.finish"><option value="flat">{{ $t('appearance.finishFlat') }}</option><option value="tactile">{{ $t('appearance.finishTactile') }}</option></select></label>
         <label>{{ $t('appearance.motion') }}<select v-model="settings.motion"><option value="none">{{ $t('appearance.motionNone') }}</option><option value="fast">{{ $t('appearance.motionFast') }}</option><option value="normal">{{ $t('appearance.motionNormal') }}</option></select></label>
       </Disclosure>
       <Disclosure :title="$t('appearance.presets')" dense>

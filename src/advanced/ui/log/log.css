@@ -40,6 +40,7 @@
   font: inherit;
   text-align: start;
   overflow-wrap: anywhere;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
 }
 
 .log-viewer__level,

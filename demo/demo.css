@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Public Sans';
+  src: url('./assets/PublicSans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 html { overflow: auto; }
 body, #app { min-height: 100%; height: auto; overflow: visible; }
 body { margin: 0; }
@@ -15,7 +23,7 @@ button, input, select, textarea { font: inherit; }
   --muted: var(--color-text-muted);
   --subtle: var(--color-text-subtle);
   --accent: var(--color-text-accent);
-  min-height: 100vh; display: flex; background: var(--shell); color: var(--heading);
+  min-height: 100vh; display: flex; background: radial-gradient(ellipse 62% 32% at 88% -8%, color-mix(in srgb, var(--color-accent) 13%, transparent), transparent), var(--shell); color: var(--heading);
   font-family: var(--font-family); font-size: var(--font-size-md); font-weight: var(--font-weight-regular); -webkit-font-smoothing: antialiased;
 }
 .rail { position: fixed; inset: 0 auto 0 0; z-index: 30; display: flex; flex-direction: column; width: 240px; padding: var(--space-7) var(--space-5) var(--space-6); background: var(--rail); border-right: 1px solid var(--line); }
@@ -27,7 +35,7 @@ button, input, select, textarea { font: inherit; }
 .rail__search { flex: none; margin-bottom: var(--space-6); font-size: 12px; }
 .rail__nav { min-height: 0; overflow-y: auto; }
 .catalog-workspace { width: calc(100% - 240px); min-width: 0; margin-left: 240px; }
-.topbar { min-height: calc(var(--control-height-lg) + var(--space-7)); display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); padding: var(--space-2) 38px; border-bottom: 1px solid var(--line); }
+.topbar { position: sticky; top: 0; z-index: 24; min-height: calc(var(--control-height-lg) + var(--space-7)); display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); padding: var(--space-2) 38px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--shell) 88%, transparent); backdrop-filter: blur(16px); }
 .topbar__title, .topbar__right { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .topbar__title h1, .topbar__title > span:not(.topbar__count) { overflow: hidden; margin: 0; color: var(--heading); font-size: 19px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 .topbar__title h1:focus { outline: none; }
@@ -44,9 +52,13 @@ button, input, select, textarea { font: inherit; }
 .detail-heading p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 15px; }
 .cards--icons { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.card { min-width: 0; border-color: var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.card { min-width: 0; border-color: var(--line); border-radius: var(--radius-md); background: var(--surface); transition: border-color var(--duration-fast), box-shadow var(--duration-fast), translate var(--duration-fast) var(--ease-out); }
+.card:hover { border-color: color-mix(in srgb, var(--color-accent) 34%, var(--line)); box-shadow: 0 14px 28px -22px rgb(0 0 0 / 65%); }
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover { translate: 0 -2px; }
+}
 .card > .rm-card__body { display: flex; flex-direction: column; }
-.card-stage, .detail-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; place-items: center; background-color: var(--stage); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 15px 15px; }
+.card-stage, .detail-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; place-items: center; background-color: var(--stage); background-image: radial-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px); background-size: 15px 15px; }
 .card-stage[data-dots='false'], .detail-stage[data-dots='false'] { background-image: none; }
 .card-stage { flex: 1; min-width: 0; min-height: 174px; padding: var(--space-6); border-radius: var(--radius-md) var(--radius-md) 0 0; }
 .cards--icons .card-stage { min-height: 120px; }
