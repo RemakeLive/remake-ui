@@ -56,6 +56,7 @@ export default defineConfig(({ mode }) => ({
         charts: resolve(root, 'src/charts/index.ts'),
         icons: resolve(root, 'packages/icons/index.ts'),
         devtools: resolve(root, 'packages/devtools/index.ts'),
+        themes: resolve(root, 'packages/themes/index.ts'),
       },
       formats: ['es'],
       fileName: (_format, name) => `${name}.js`,

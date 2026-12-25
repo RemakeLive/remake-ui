@@ -1,36 +1,11 @@
 import assert from 'node:assert/strict';
-import { mkdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 
 const url = process.env.THEME_URL ?? 'http://127.0.0.1:4187/';
-const media = process.env.THEME_MEDIA ?? resolve(process.cwd(), 'docs/screenshots');
-mkdirSync(media, { recursive: true });
-
-const scenarios = [
-  { name: 'gallery-dark-default', mode: 'dark', accent: '#6d8cf0' },
-  {
-    name: 'gallery-dark-tiktools', mode: 'dark', accent: '#d81b3c', dots: true,
-    radius: 12, weight: 500, font: 'brand', finish: 'tactile', borderColor: '#30313c', borderOpacity: 100, shadow: 'medium',
-    surfaces: { app: '#0b0c10', panel: '#15161d', card: '#1c1e27', control: '#252834' },
-  },
-  {
-    name: 'gallery-light-tiktools', mode: 'light', accent: '#d81b3c', dots: true,
-    radius: 12, weight: 500, font: 'brand', finish: 'tactile', borderColor: '#e0e2e8', borderOpacity: 100, shadow: 'soft',
-    surfaces: { app: '#fff7f8', panel: '#ffffff', card: '#ffffff', control: '#fff5f6' },
-  },
-  {
-    name: 'gallery-dark-emerald', mode: 'dark', accent: '#10b981',
-    radius: 10, borderColor: '#3c6b58', borderOpacity: 80, shadow: 'soft',
-    surfaces: { app: '#0f1c17', panel: '#16261f', card: '#1d3329', control: '#243d31' },
-  },
-  { name: 'gallery-light-violet', mode: 'light', accent: '#5b52d6' },
-  {
-    name: 'gallery-light-amber', mode: 'light', accent: '#c2410c',
-    radius: 12, borderColor: '#d9c7b2', borderOpacity: 90, shadow: 'soft',
-    surfaces: { app: '#f7f1e8', panel: '#fffaf3', card: '#ffffff', control: '#fff5e8' },
-  },
-];
+// CI runs this script from a temporary Playwright install with the repository as cwd.
+const { appearancePreset, appearancePresetIds } = await import(pathToFileURL(resolve('dist/themes.js')));
 
 function rgba(hex) {
   const value = hex.startsWith('#') ? hex : '#000000';
@@ -45,16 +20,16 @@ function normalizeColor(value) {
 
 const browser = await chromium.launch();
 try {
-  for (const scenario of scenarios) {
+  for (const id of appearancePresetIds) {
+    const scenario = appearancePreset(id);
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     page.setDefaultTimeout(8000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    const { name: _name, ...appearance } = scenario;
     await page.addInitScript(appearance => {
       localStorage.setItem('remake-ui:appearance:v1', JSON.stringify(appearance));
       localStorage.setItem('remake-ui:locale:v1', 'es');
-    }, appearance);
+    }, scenario);
 
     const token = async (name) => page.evaluate(tokenName =>
       getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim(), name);
@@ -80,7 +55,7 @@ try {
     }
 
     const surfaces = scenario.surfaces;
-    if (surfaces) {
+    if (surfaces.app) {
       assert.equal(await token('--color-bg-app'), surfaces.app);
       assert.equal(await token('--color-bg-panel'), surfaces.panel);
       assert.equal(await token('--color-bg-raised'), surfaces.card);
@@ -97,8 +72,6 @@ try {
       assert.match(borderStrong, /color-mix/);
       assert.match(borderStrong, new RegExp(`${scenario.borderOpacity}%`));
     }
-
-    await page.screenshot({ path: resolve(media, `${scenario.name}.png`) });
 
     // Primary action: normal, hover, active and focus states follow the accent.
     await page.goto(url + `?lang=es#/component/BaseButton`);
@@ -220,4 +193,4 @@ try {
   await browser.close();
 }
 
-console.log(`Theme browser checks passed; screenshots saved to ${media}`);
+console.log(`Theme browser checks passed for ${appearancePresetIds.length} presets.`);

@@ -7,10 +7,17 @@ import * as root from '@remakelive/ui';
 import * as advanced from '@remakelive/ui/advanced';
 import * as charts from '@remakelive/ui/charts';
 import * as icons from '@remakelive/ui/icons';
+import * as themes from '@remakelive/ui/themes';
 import * as devtools from '@remakelive/ui/devtools';
 
 for (const name of ['EntityList', 'EditorActions', 'RankList', 'MetricGroup', 'AdaptiveDataTable', 'DataFilterBar', 'DateRangePresets', 'ActivityFeed', 'EventCard', 'InspectorPanel', 'ProfileHeader', 'WorkspaceLayout', 'WorkspaceNavigation', 'StatusBar', 'ConnectionStatus', 'AdaptiveSegmented', 'CatalogRow', 'TaskProgress', 'Avatar', 'TutorialGallery', 'TutorialCard', 'TutorialDetail', 'TutorialSteps', 'TutorialPreview', 'TutorialFrame', 'AdaptiveHeader', 'useAdaptiveHeader', 'Button', 'Radio', 'ComboBox', 'List', 'DateRange', 'useSharedNavigation', 'useNavigationMotion', 'useComponentMotion']) {
   assert.ok(root[name], `Missing root export ${name}`);
+}
+assert.equal(themes.appearancePresetIds.length, 24);
+assert.equal(themes.appearanceAccentColors.length, 7);
+for (const id of themes.appearancePresetIds) {
+  const preset = themes.parseAppearance(themes.appearancePreset(id));
+  assert.equal(themes.appearanceTokens(preset, preset.mode === 'light' ? 'light' : 'dark')['--color-accent'], preset.accent);
 }
 const components = [
   'BackButton', 'IconButton', 'DateText', 'ConfirmDialog', 'Dialog', 'DialogRefreshBar', 'Disclosure',
@@ -54,6 +61,13 @@ function checkCss(file) {
 }
 for (const path of cssRoots) checkCss(require.resolve(path));
 assert.ok(seen.size >= 45);
+const controls = require.resolve('@remakelive/ui/base-controls.css');
+assert.ok(seen.has(controls), 'The main stylesheet must include base controls');
+const controlCss = readFileSync(controls, 'utf8');
+assert.doesNotMatch(controlCss, /@import/);
+for (const selector of ['.base-button', '.base-alert', '.base-empty-state']) {
+  assert.ok(controlCss.includes(selector + ' {'), `Missing ${selector}`);
+}
 assert.doesNotMatch(readFileSync(require.resolve('@remakelive/ui/devtools.css'), 'utf8'), /@import|url\s*\(/i);
 
 const dist = dirname(fileURLToPath(import.meta.resolve('@remakelive/ui/advanced')));

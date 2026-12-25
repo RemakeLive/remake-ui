@@ -10,5 +10,5 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": []
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "packages/icons/**/*.ts", "packages/icons/**/*.vue", "packages/devtools/**/*.ts", "packages/devtools/**/*.vue"]
+  "include": ["src/**/*.ts", "src/**/*.vue", "packages/icons/**/*.ts", "packages/icons/**/*.vue", "packages/devtools/**/*.ts", "packages/devtools/**/*.vue", "packages/themes/**/*.ts"]
 }

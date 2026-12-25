@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Button, Disclosure } from '../src';
-import { defaultAppearance, exportAppearanceCss, importAppearanceCss, parseAppearance, tikToolsAppearance, type Appearance } from './appearance';
+import { defaultAppearance, exportAppearanceCss, importAppearanceCss, parseAppearance, appearancePreset, appearancePresetIds, appearanceAccentColors, type Appearance, type AppearancePresetId } from './appearance';
 
 const { t } = useI18n();
 const settings = defineModel<Appearance>({ required: true });
@@ -14,29 +14,11 @@ const copied = ref('');
 const transfer = ref('');
 const presetName = ref('');
 const presets = ref<{ name: string; settings: Appearance }[]>([]);
-const swatches = ['#d81b3c', '#6d8cf0', '#7c3aed', '#eab308', '#10b981', '#0ea5e9', '#c2410c'];
+const swatches = appearanceAccentColors;
 const surfaceLabels = computed(() => ({ app: t('appearance.surfaceApp'), panel: t('appearance.surfacePanel'), card: t('appearance.surfaceCard'), control: t('appearance.surfaceControl') }));
-const builtins = computed(() => [
-  { name: t('appearance.presetTikTools'), settings: tikToolsAppearance('dark') },
-  { name: t('appearance.presetTikToolsLight'), settings: tikToolsAppearance('light') },
-  { name: t('appearance.presetDefault'), settings: defaultAppearance() },
-  { name: t('appearance.presetLight'), settings: { ...defaultAppearance(), mode: 'light' as const, accent: '#5b52d6' } },
-  { name: t('appearance.presetCompact'), settings: { ...defaultAppearance(), density: 'compact' as const } },
-  { name: t('appearance.presetEmerald'), settings: {
-    ...defaultAppearance(), accent: '#10b981', radius: 10,
-    surfaces: { app: '#0f1c17', panel: '#16261f', card: '#1d3329', control: '#243d31' },
-    borderColor: '#3c6b58', borderOpacity: 80, shadow: 'soft' as const,
-  } },
-  { name: t('appearance.presetWarmLight'), settings: {
-    ...defaultAppearance(), mode: 'light' as const, accent: '#c2410c', radius: 12,
-    surfaces: { app: '#f7f1e8', panel: '#fffaf3', card: '#ffffff', control: '#fff5e8' },
-    borderColor: '#d9c7b2', borderOpacity: 90, shadow: 'soft' as const,
-  } },
-  { name: t('appearance.presetHighContrast'), settings: {
-    ...defaultAppearance(), accent: '#facc15', radius: 2,
-    borderWidth: 2, borderColor: '#ffffff', borderOpacity: 70, shadow: 'none' as const, weight: 500 as const,
-  } },
-]);
+const presetNames: Record<AppearancePresetId, string> = { tiktoolsDark: 'presetTikTools', tiktoolsLight: 'presetTikToolsLight', default: 'presetDefault', remakeLight: 'presetLight', compact: 'presetCompact', emerald: 'presetEmerald', warmLight: 'presetWarmLight', highContrast: 'presetHighContrast',
+  midnight: 'presetMidnight', graphite: 'presetGraphite', ocean: 'presetOcean', violetNight: 'presetVioletNight', rosewood: 'presetRosewood', forest: 'presetForest', ember: 'presetEmber', terminal: 'presetTerminal', paper: 'presetPaper', porcelain: 'presetPorcelain', mint: 'presetMint', lavender: 'presetLavender', roseQuartz: 'presetRoseQuartz', sandstone: 'presetSandstone', steel: 'presetSteel', highContrastLight: 'presetHighContrastLight' };
+const builtins = computed(() => appearancePresetIds.map(id => ({ name: t(`appearance.${presetNames[id]}`), settings: appearancePreset(id) })));
 watch(settings, () => { copied.value = ''; }, { deep: true, flush: 'sync' });
 watch(() => props.theme, () => { copied.value = ''; }, { flush: 'sync' });
 function reset() { settings.value = defaultAppearance(); }

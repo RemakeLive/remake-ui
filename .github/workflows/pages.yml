@@ -71,16 +71,8 @@ jobs:
           TUTORIAL_URL=http://127.0.0.1:4173/ ALL_TOURS=1 node "$RUNNER_TEMP/remake-motion/tutorial-browser.mjs"
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
             MOTION_MEDIA="$RUNNER_TEMP/remake-motion-media" node "$RUNNER_TEMP/remake-motion/motion-browser.mjs"
-            THEME_MEDIA="$RUNNER_TEMP/remake-theme-media" THEME_URL=http://127.0.0.1:4173/ node "$RUNNER_TEMP/remake-motion/theme-browser.mjs"
+            THEME_URL=http://127.0.0.1:4173/ node "$RUNNER_TEMP/remake-motion/theme-browser.mjs"
           fi
-      - name: Upload theme gallery screenshots
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: remake-ui-theme-screenshots
-          path: ${{ runner.temp }}/remake-theme-media/*.png
-          if-no-files-found: error
-          retention-days: 7
       - name: Upload real motion lab recording
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
