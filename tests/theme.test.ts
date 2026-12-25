@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { appearanceTokens, defaultAppearance, exportAppearanceCss, importAppearanceCss, parseAppearance, tikToolsAppearance } from '../packages/themes';
+import { appearanceTokens, appearancePreset, appearancePresetIds, appearanceAccentColors, defaultAppearance, exportAppearanceCss, importAppearanceCss, parseAppearance, tikToolsAppearance } from '../packages/themes';
 
 type RGB = [number, number, number];
 function channels(hex: string): RGB {
@@ -200,4 +200,18 @@ describe('appearance CSS compatibility', () => {
     const withoutSelection = legacy.split('\n').filter(line => !line.startsWith('--color-text-on-selection:')).join('\n');
     expect(importAppearanceCss(withoutSelection)).toEqual(settings);
   });
+});
+
+
+test('shared appearance catalog exposes every validated preset and accent', () => {
+  expect(appearancePresetIds).toHaveLength(8);
+  expect(appearanceAccentColors).toHaveLength(7);
+  for (const id of appearancePresetIds) {
+    const settings = parseAppearance(appearancePreset(id));
+    expect(appearanceTokens(settings, settings.mode === 'light' ? 'light' : 'dark')['--color-accent']).toBe(settings.accent);
+    for (const accent of appearanceAccentColors) expect(parseAppearance({ ...settings, accent }).accent).toBe(accent);
+  }
+  const first = appearancePreset('emerald');
+  first.surfaces.app = '#000000';
+  expect(appearancePreset('emerald').surfaces.app).toBe('#0f1c17');
 });

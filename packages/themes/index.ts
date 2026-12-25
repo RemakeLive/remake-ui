@@ -41,6 +41,23 @@ export const tikToolsAppearance = (mode: 'dark' | 'light' = 'dark'): Appearance 
     : { app: '#fff7f8', panel: '#ffffff', card: '#ffffff', control: '#fff5f6' },
 });
 
+/** The catalog and consumers share one set of named appearance presets. */
+export const appearancePresetIds = ['tiktoolsDark', 'tiktoolsLight', 'default', 'remakeLight', 'compact', 'emerald', 'warmLight', 'highContrast'] as const;
+export type AppearancePresetId = typeof appearancePresetIds[number];
+export const appearanceAccentColors = ['#d81b3c', '#6d8cf0', '#7c3aed', '#eab308', '#10b981', '#0ea5e9', '#c2410c'] as const;
+export function appearancePreset(id: AppearancePresetId): Appearance {
+  switch (id) {
+    case 'tiktoolsDark': return tikToolsAppearance('dark');
+    case 'tiktoolsLight': return tikToolsAppearance('light');
+    case 'default': return defaultAppearance();
+    case 'remakeLight': return { ...defaultAppearance(), mode: 'light', accent: '#5b52d6' };
+    case 'compact': return { ...defaultAppearance(), density: 'compact' };
+    case 'emerald': return { ...defaultAppearance(), accent: '#10b981', radius: 10, surfaces: { app: '#0f1c17', panel: '#16261f', card: '#1d3329', control: '#243d31' }, borderColor: '#3c6b58', borderOpacity: 80, shadow: 'soft' };
+    case 'warmLight': return { ...defaultAppearance(), mode: 'light', accent: '#c2410c', radius: 12, surfaces: { app: '#f7f1e8', panel: '#fffaf3', card: '#ffffff', control: '#fff5e8' }, borderColor: '#d9c7b2', borderOpacity: 90, shadow: 'soft' };
+    case 'highContrast': return { ...defaultAppearance(), accent: '#facc15', radius: 2, borderWidth: 2, borderColor: '#ffffff', borderOpacity: 70, shadow: 'none', weight: 500 };
+  }
+}
+
 export function parseAppearance(input: unknown): Appearance {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Configuración inválida');
   const value = input as Record<string, unknown>;
@@ -185,7 +202,7 @@ export function appearanceTokens(settings: Appearance, theme: 'dark' | 'light' =
   const profileMuted = readableTone(profileForegroundRgb, profileBgRgb, 4.5);
   const tactile = settings.finish === 'tactile';
   const buttonSide = hex(blend(borderRgb, [0, 0, 0], theme === 'dark' ? .35 : .2));
-  const buttonTokens = tactile ? {
+  const buttonTokens: Record<string, string> = tactile ? {
     '--button-highlight': theme === 'dark' ? 'rgb(255 255 255 / 16%)' : 'rgb(255 255 255 / 72%)',
     '--button-depth': '3px',
     '--button-depth-active': '1px',

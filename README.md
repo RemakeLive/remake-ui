@@ -719,3 +719,7 @@ Each catalog entry includes an interactive Vue example with public imports. Pass
 The [builder](https://remakelive.github.io/remake-ui/#/builder) can insert a connection, profile and event together. Each block remains editable. Undo removes the whole insertion. TaskProgress is available separately under indicators.
 
 VirtualList accepts `follow` and `paused` to follow appended rows and suspend automatic scrolling. PropertyGrid accepts `readonly` and a field-to-label map. CommandPalette accepts consecutive items with the same `group` and localized close, clear and empty labels.
+
+### Appearance presets
+
+Import `appearancePreset`, `appearancePresetIds`, `appearanceAccentColors` and `appearanceTokens` from `@remakelive/ui/themes`. Apply the generated CSS properties to the `.rm-theme` container; the catalog and consumers share the same presets and accent palette.

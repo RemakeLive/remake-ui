@@ -30,6 +30,7 @@
       "types": "./dist/packages/devtools/index.d.ts",
       "import": "./dist/devtools.js"
     },
+    "./themes": { "types": "./dist/packages/themes/index.d.ts", "import": "./dist/themes.js" },
     "./styles.css": "./src/styles.css",
     "./adaptive-header.css": "./packages/adaptive-header/style.css",
     "./tokens.css": "./src/tokens.css",

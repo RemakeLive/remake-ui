@@ -7,10 +7,17 @@ import * as root from '@remakelive/ui';
 import * as advanced from '@remakelive/ui/advanced';
 import * as charts from '@remakelive/ui/charts';
 import * as icons from '@remakelive/ui/icons';
+import * as themes from '@remakelive/ui/themes';
 import * as devtools from '@remakelive/ui/devtools';
 
 for (const name of ['EntityList', 'EditorActions', 'RankList', 'MetricGroup', 'AdaptiveDataTable', 'DataFilterBar', 'DateRangePresets', 'ActivityFeed', 'EventCard', 'InspectorPanel', 'ProfileHeader', 'WorkspaceLayout', 'WorkspaceNavigation', 'StatusBar', 'ConnectionStatus', 'AdaptiveSegmented', 'CatalogRow', 'TaskProgress', 'Avatar', 'TutorialGallery', 'TutorialCard', 'TutorialDetail', 'TutorialSteps', 'TutorialPreview', 'TutorialFrame', 'AdaptiveHeader', 'useAdaptiveHeader', 'Button', 'Radio', 'ComboBox', 'List', 'DateRange', 'useSharedNavigation', 'useNavigationMotion', 'useComponentMotion']) {
   assert.ok(root[name], `Missing root export ${name}`);
+}
+assert.equal(themes.appearancePresetIds.length, 8);
+assert.equal(themes.appearanceAccentColors.length, 7);
+for (const id of themes.appearancePresetIds) {
+  const preset = themes.parseAppearance(themes.appearancePreset(id));
+  assert.equal(themes.appearanceTokens(preset, preset.mode === 'light' ? 'light' : 'dark')['--color-accent'], preset.accent);
 }
 const components = [
   'BackButton', 'IconButton', 'DateText', 'ConfirmDialog', 'Dialog', 'DialogRefreshBar', 'Disclosure',
