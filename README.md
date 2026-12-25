@@ -722,4 +722,4 @@ VirtualList accepts `follow` and `paused` to follow appended rows and suspend au
 
 ### Appearance presets
 
-Import `appearancePreset`, `appearancePresetIds`, `appearanceAccentColors` and `appearanceTokens` from `@remakelive/ui/themes`. Apply the generated CSS properties to the `.rm-theme` container; the catalog and consumers share the same presets and accent palette.
+Starting with `0.5.0-dev.6`, import `appearancePreset`, `appearancePresetIds`, `appearanceAccentColors` and `appearanceTokens` from `@remakelive/ui/themes`. Apply the generated CSS properties to the `.rm-theme` container; the catalog and consumers share the same presets and accent palette.
