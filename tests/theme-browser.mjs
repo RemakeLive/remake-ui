@@ -9,6 +9,8 @@ mkdirSync(media, { recursive: true });
 
 const scenarios = [
   { name: 'gallery-dark-default', mode: 'dark', accent: '#6d8cf0' },
+  { name: 'gallery-compact', mode: 'dark', accent: '#6d8cf0', density: 'compact' },
+  { name: 'gallery-highContrast', mode: 'dark', accent: '#facc15', radius: 2, borderWidth: 2, borderColor: '#ffffff', borderOpacity: 70, shadow: 'none', weight: 500 },
   {
     name: 'gallery-dark-tiktools', mode: 'dark', accent: '#d81b3c', dots: true,
     radius: 12, weight: 500, font: 'brand', finish: 'tactile', borderColor: '#30313c', borderOpacity: 100, shadow: 'medium',

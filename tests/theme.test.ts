@@ -209,9 +209,29 @@ test('shared appearance catalog exposes every validated preset and accent', () =
   for (const id of appearancePresetIds) {
     const settings = parseAppearance(appearancePreset(id));
     expect(appearanceTokens(settings, settings.mode === 'light' ? 'light' : 'dark')['--color-accent']).toBe(settings.accent);
-    for (const accent of appearanceAccentColors) expect(parseAppearance({ ...settings, accent }).accent).toBe(accent);
+    for (const accent of new Set([settings.accent, ...appearanceAccentColors])) {
+      const variant = parseAppearance({ ...settings, accent });
+      const tokens = appearanceTokens(variant, variant.mode === 'light' ? 'light' : 'dark');
+      expect(variant.accent).toBe(accent);
+      for (const surface of ['--color-bg-app', '--color-bg-panel', '--color-bg-card', '--color-bg-control']) {
+        if (tokens[surface]) expect(contrast(tokens['--color-text-accent'], tokens[surface]), `${id} ${accent} ${surface}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   }
   const first = appearancePreset('emerald');
   first.surfaces.app = '#000000';
   expect(appearancePreset('emerald').surfaces.app).toBe('#0f1c17');
+});
+
+test('accent contrast covers derived surfaces while importing previous exact exports', () => {
+  const settings = parseAppearance(tikToolsAppearance('dark'));
+  const tokens = appearanceTokens(settings, 'dark');
+  for (const surface of ['--color-bg-app', '--color-bg-panel', '--color-bg-card', '--color-bg-control']) {
+    expect(contrast(tokens['--color-text-accent'], tokens[surface])).toBeGreaterThanOrEqual(4.5);
+  }
+  const css = exportAppearanceCss(settings, 'dark');
+  // Previous generator checked the panel only; the original value was #e04963.
+  const oldCss = css.replace(/^--color-(text-accent|border-focus): .*;$/gm, '--color-$1: #e04963;');
+  expect(importAppearanceCss(oldCss)).toEqual(settings);
+  expect(() => importAppearanceCss(oldCss.replace('#e04963', '#eeeeee'))).toThrow();
 });
