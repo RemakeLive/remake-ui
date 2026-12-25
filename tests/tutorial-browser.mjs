@@ -69,7 +69,17 @@ try {
     const title = frame.locator('.ui-tour-title');
     const expectCurrent = async step => {
       const label = await step.locator('span').last().textContent();
-      await frame.getByText(label, { exact: true }).and(title).waitFor();
+      try {
+        await frame.getByText(label, { exact: true }).and(title).waitFor();
+      } catch (cause) {
+        const actual = await title.allTextContents().catch(() => []);
+        const guide = new URL(await preview.locator('iframe').getAttribute('src')).searchParams.get('tour');
+        throw new Error(
+          `Tutorial contract mismatch [${lang}/${guide}]: expected ${JSON.stringify(label)}, received ${JSON.stringify(actual)}. ` +
+          'Check the deployed TikTools demo and refresh demo/tutorials/tours.json with scripts/sync-tutorials.ts.',
+          { cause },
+        );
+      }
     };
     await expectCurrent(steps.first());
     const number = steps.first().locator('span').first();
@@ -104,11 +114,11 @@ try {
     await combos.last().click();
     await page.getByRole('option').last().click();
     assert.equal(await cards.count(), 25);
-    if (process.env.ALL_TOURS && lang === 'es') {
+    if (process.env.ALL_TOURS) {
       await page.setViewportSize({ width: 1340, height: 900 });
       await slider.press('End');
       for (let guide = 0; guide < await cards.count(); guide++) {
-        console.log(await cards.nth(guide).getAttribute('data-tutorial-id'));
+        console.log(lang, await cards.nth(guide).getAttribute('data-tutorial-id'));
         await cards.nth(guide).click();
         await expectCurrent(steps.first());
         const dimensions = await size();

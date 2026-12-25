@@ -629,9 +629,12 @@ The test defaults to `http://127.0.0.1:4187/`. Set `TUTORIAL_URL` to use
 another gallery URL, including its trailing slash. Vite proxies only the demo path.
 
 Deploy the matching TikTools demo before publishing the Remake UI gallery.
-The Pages deployment checks step selection in both directions against the live
-demo. If the versions disagree, deploy the compatible TikTools build and rerun
-the Pages workflow on `main`.
+The Pages workflow checks every guide in Spanish and English against the live
+demo on pull requests and again before deployment. A mismatch reports the tour,
+language, expected title and actual title. If the demo changed, synchronize
+`demo/tutorials/tours.json` from the deployed TikTools source (or deploy a
+compatible TikTools build), then rerun the check. Do not bypass the compatibility
+gate: the gallery and embedded demo must agree before publication.
 
 ### Collection controls
 

@@ -196,7 +196,7 @@
           "Regalos como disparador",
           "Encuentra tus reglas de regalo",
           "Crea una regla nueva",
-          "Elige tiktok.gift o live.gift",
+          "Elige live.gift",
           "Filtra por tipo y valor",
           "Vincula las acciones",
           "Cooldown por espectador"
@@ -209,7 +209,7 @@
           "Gifts as a trigger",
           "Find your gift rules",
           "Create a new rule",
-          "Pick tiktok.gift or live.gift",
+          "Pick live.gift",
           "Filter by type and value",
           "Link the actions",
           "Per-viewer cooldown"
@@ -306,10 +306,10 @@
         "permissions"
       ],
       "es": {
-        "title": "Acciones de overlay y sonido",
+        "title": "Acciones de sonido",
         "description": "Alertas visuales y efectos de audio reutilizables.",
         "steps": [
-          "Acciones de overlay y sonido",
+          "Acciones de sonido",
           "Encuentra tus acciones de media",
           "Crea una acción reutilizable",
           "Identifica la acción",
@@ -318,10 +318,10 @@
         ]
       },
       "en": {
-        "title": "Overlay and sound actions",
+        "title": "Sound actions",
         "description": "Reusable visual alerts and audio effects.",
         "steps": [
-          "Overlay and sound actions",
+          "Sound actions",
           "Find your media actions",
           "Create a reusable action",
           "Identify the action",
