@@ -16,7 +16,8 @@ const presetName = ref('');
 const presets = ref<{ name: string; settings: Appearance }[]>([]);
 const swatches = appearanceAccentColors;
 const surfaceLabels = computed(() => ({ app: t('appearance.surfaceApp'), panel: t('appearance.surfacePanel'), card: t('appearance.surfaceCard'), control: t('appearance.surfaceControl') }));
-const presetNames: Record<AppearancePresetId, string> = { tiktoolsDark: 'presetTikTools', tiktoolsLight: 'presetTikToolsLight', default: 'presetDefault', remakeLight: 'presetLight', compact: 'presetCompact', emerald: 'presetEmerald', warmLight: 'presetWarmLight', highContrast: 'presetHighContrast' };
+const presetNames: Record<AppearancePresetId, string> = { tiktoolsDark: 'presetTikTools', tiktoolsLight: 'presetTikToolsLight', default: 'presetDefault', remakeLight: 'presetLight', compact: 'presetCompact', emerald: 'presetEmerald', warmLight: 'presetWarmLight', highContrast: 'presetHighContrast',
+  midnight: 'presetMidnight', graphite: 'presetGraphite', ocean: 'presetOcean', violetNight: 'presetVioletNight', rosewood: 'presetRosewood', forest: 'presetForest', ember: 'presetEmber', terminal: 'presetTerminal', paper: 'presetPaper', porcelain: 'presetPorcelain', mint: 'presetMint', lavender: 'presetLavender', roseQuartz: 'presetRoseQuartz', sandstone: 'presetSandstone', steel: 'presetSteel', highContrastLight: 'presetHighContrastLight' };
 const builtins = computed(() => appearancePresetIds.map(id => ({ name: t(`appearance.${presetNames[id]}`), settings: appearancePreset(id) })));
 watch(settings, () => { copied.value = ''; }, { deep: true, flush: 'sync' });
 watch(() => props.theme, () => { copied.value = ''; }, { flush: 'sync' });

@@ -204,7 +204,7 @@ describe('appearance CSS compatibility', () => {
 
 
 test('shared appearance catalog exposes every validated preset and accent', () => {
-  expect(appearancePresetIds).toHaveLength(8);
+  expect(appearancePresetIds).toHaveLength(24);
   expect(appearanceAccentColors).toHaveLength(7);
   for (const id of appearancePresetIds) {
     const settings = parseAppearance(appearancePreset(id));
