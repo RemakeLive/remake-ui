@@ -30,7 +30,7 @@ jobs:
        github.event.pull_request.user.type == 'User' &&
        github.event.pull_request.base.ref == github.event.repository.default_branch &&
        github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 5
     permissions:
       contents: read
@@ -40,7 +40,7 @@ jobs:
       scaffold-issue: ${{ steps.process.outputs.scaffold-issue }}
     steps:
       - name: Checkout trusted claim script
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        uses: useblacksmith/checkout@v1 # v5.0.0
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -61,14 +61,14 @@ jobs:
     name: Create draft PR for claimed issue
     needs: claim
     if: needs.claim.outputs.scaffold-issue != ''
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 5
     permissions:
       contents: write
       pull-requests: write
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+        uses: useblacksmith/checkout@v1 # v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
