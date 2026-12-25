@@ -61,6 +61,13 @@ function checkCss(file) {
 }
 for (const path of cssRoots) checkCss(require.resolve(path));
 assert.ok(seen.size >= 45);
+const controls = require.resolve('@remakelive/ui/base-controls.css');
+assert.ok(seen.has(controls), 'The main stylesheet must include base controls');
+const controlCss = readFileSync(controls, 'utf8');
+assert.doesNotMatch(controlCss, /@import/);
+for (const selector of ['.base-button', '.base-alert', '.base-empty-state']) {
+  assert.ok(controlCss.includes(selector + ' {'), `Missing ${selector}`);
+}
 assert.doesNotMatch(readFileSync(require.resolve('@remakelive/ui/devtools.css'), 'utf8'), /@import|url\s*\(/i);
 
 const dist = dirname(fileURLToPath(import.meta.resolve('@remakelive/ui/advanced')));
