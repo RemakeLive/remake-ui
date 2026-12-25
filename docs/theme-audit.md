@@ -31,11 +31,7 @@ This audit covers every public component family and the gallery/labs that exerci
 
 - `tests/theme.test.ts`: accent derivation across dark/light themes and a representative accent set (`#6d8cf0`, `#7c3aed`, `#eab308`, `#10b981`, `#e45565`, `#c2410c`, black, white), contrast checks, surface/control/border derivations, status-colour independence and legacy CSS import compatibility.
 - `tests/theme-coverage.test.ts`: dark/light token parity, required semantic tokens, undefined global token scan, literal-colour allowlist scan and public stylesheet reachability.
-- `tests/theme-browser.mjs`: Playwright checks for representative appearances and component interactions, plus screenshots:
-  - `docs/screenshots/gallery-dark-default.png`
-  - `docs/screenshots/gallery-dark-emerald.png`
-  - `docs/screenshots/gallery-light-violet.png`
-  - `docs/screenshots/gallery-light-amber.png`
+- `tests/theme-browser.mjs` exercises every preset from the built package in Chromium.
 
 Run locally:
 
@@ -44,5 +40,5 @@ bun test tests
 bun run build
 bun run build:demo
 # with the gallery running on port 4187 and Playwright available:
-THEME_URL=http://127.0.0.1:4187/ THEME_MEDIA=docs/screenshots node tests/theme-browser.mjs
+THEME_URL=http://127.0.0.1:4187/ node tests/theme-browser.mjs
 ```
