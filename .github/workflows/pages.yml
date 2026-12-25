@@ -44,7 +44,7 @@ jobs:
       - run: bun run test
       - run: bun run build
       - run: bun run build:demo --base=/remake-ui/
-      - name: Verify PR motion or pre-deployment tutorial compatibility in Chromium
+      - name: Verify tutorial compatibility and PR motion in Chromium
         if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
         env:
           PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
@@ -60,15 +60,18 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           for attempt in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null 2>&1; then break; fi
             sleep 1
           done
+          if ! curl -fsS http://127.0.0.1:4173/ >/dev/null; then
+            cat "$RUNNER_TEMP/remake-motion-vite.log"
+            exit 1
+          fi
+          # Check the deployed TikTools contract before merge as well as before publishing.
+          TUTORIAL_URL=http://127.0.0.1:4173/ ALL_TOURS=1 node "$RUNNER_TEMP/remake-motion/tutorial-browser.mjs"
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
             MOTION_MEDIA="$RUNNER_TEMP/remake-motion-media" node "$RUNNER_TEMP/remake-motion/motion-browser.mjs"
             THEME_MEDIA="$RUNNER_TEMP/remake-theme-media" THEME_URL=http://127.0.0.1:4173/ node "$RUNNER_TEMP/remake-motion/theme-browser.mjs"
-          else
-            # Use the default Vite proxy to test the deployed TikTools demo before publishing.
-            TUTORIAL_URL=http://127.0.0.1:4173/ ALL_TOURS=1 node "$RUNNER_TEMP/remake-motion/tutorial-browser.mjs"
           fi
       - name: Upload theme gallery screenshots
         if: github.event_name == 'pull_request'
