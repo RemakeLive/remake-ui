@@ -173,5 +173,5 @@
 .rm-popover__icon-trigger svg { width: 16px; height: 16px; }
 .rm-popover__icon-trigger:hover, .rm-popover__icon-trigger[aria-expanded='true'] { color: var(--color-text); background: var(--color-bg-hover); }
 .rm-popover__icon-trigger:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 1px; }
-.rm-popover__panel--settings { position: fixed; inset: auto; margin: 0; z-index: var(--z-dropdown); width: min(280px, calc(100vw - 16px)); min-width: 0; max-height: calc(100dvh - 16px); overflow: auto; padding: var(--space-3) var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-overlay); color: var(--color-text); box-shadow: var(--shadow-popup); }
+.rm-popover__panel--settings { position: fixed; inset: auto; margin: 0; z-index: var(--z-dropdown); width: min(280px, calc(100vw - 16px)); min-width: 0; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow: auto; padding: var(--space-3) var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-overlay); color: var(--color-text); box-shadow: var(--shadow-popup); }
 @media (any-pointer: coarse) { .rm-popover__icon-trigger { width: var(--control-height-touch); height: var(--control-height-touch); } }
