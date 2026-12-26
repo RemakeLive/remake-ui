@@ -553,7 +553,7 @@
         "title": "Conectar un creador",
         "description": "Comprueba el creador, las salas LIVE y las integraciones instaladas.",
         "steps": [
-          "Elige una plataforma",
+          "Comprueba tu plataforma",
           "Elige un creador",
           "Conexión automática",
           "Explora salas LIVE",
@@ -564,7 +564,7 @@
         "title": "Connect a creator",
         "description": "Check the creator, live rooms and installed integrations.",
         "steps": [
-          "Choose a platform",
+          "Check your platform",
           "Choose a creator",
           "Automatic connection",
           "Explore LIVE rooms",
