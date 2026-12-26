@@ -1,6 +1,6 @@
 {
   "name": "@remakelive/ui",
-  "version": "0.5.0-dev.8.feed-review.1",
+  "version": "0.5.0-dev.8.feed-review.2",
   "description": "Reusable Vue UI primitives from the Remake ecosystem.",
   "type": "module",
   "license": "MIT",

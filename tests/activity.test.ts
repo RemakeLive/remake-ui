@@ -27,6 +27,18 @@ test('event cards retain distinct accessible author and message actions', async 
   expect(html).toContain('datetime="2026-01-01T12:04:00.000Z"');
 });
 
+test('transcript cards keep the avatar and details independently operable', async () => {
+  const html = await render('/src/components/EventCard.vue', {
+    transcript: true, author: 'Ada', text: 'Hello', messageLabel: 'Hello', alwaysTime: true, time: '12:04',
+  }, { avatar: () => h('i', 'A'), 'author-badges': () => h('span', 'MOD') });
+  expect(html).toContain('rm-event-card--transcript');
+  expect(html).toContain('aria-label="Ada"');
+  expect(html).toContain('aria-label="Hello"');
+  expect(html).toContain('MOD');
+  expect(html).toContain('12:04');
+  expect(html.match(/<button\b/g)).toHaveLength(2);
+});
+
 test('profile header can show a name, handle and level independently of avatar data', async () => {
   const html = await render('/src/components/ProfileHeader.vue', { name: 'Ada', handle: '@ada', level: 'Level 5' });
   expect(html).toContain('<strong>Ada</strong>');

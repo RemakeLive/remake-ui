@@ -20,7 +20,7 @@ defineEmits<{ close: [] }>();
   <section v-if="compact" class="base-panel rm-inspector-panel rm-inspector-panel--compact" :aria-label="title">
     <Tabs v-model="selected" class="rm-inspector-panel__tabs" :tabs="tabs" :label="tabLabel || title" :host-panel-motion="true">
       <template #bar>
-        <IconButton :label="closeLabel" size="sm" @click="$emit('close')"><IconClose /></IconButton>
+        <IconButton :label="closeLabel" size="sm" @click="$emit('close')"><slot name="close-icon"><IconClose /></slot></IconButton>
       </template>
       <template #default="{ value }"><div class="rm-inspector-panel__body"><slot :value="value" /></div></template>
     </Tabs>
