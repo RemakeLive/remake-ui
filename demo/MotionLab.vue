@@ -4,10 +4,12 @@ import ControlsLab from './ControlsLab.vue';
 import NavigationLab from './NavigationLab.vue';
 import { ref } from 'vue';
 import { Button, Drawer, Dropdown, Popover, Switch, ToastProvider, provideComponentMotion } from '../src';
-import { Dialog } from '../src/advanced';
+import { Dialog, Menu } from '../src/advanced';
 const enabled = ref(true);
 provideComponentMotion(enabled);
 const dialog = ref(false);
+const menuAnchor = ref<HTMLButtonElement | null>(null);
+const menuOpen = ref(false);
 const drawer = ref(false);
 const items = [{ id: 'edit', label: 'Edit alert' }, { id: 'duplicate', label: 'Duplicate' }];
 </script>
@@ -23,7 +25,12 @@ const items = [{ id: 'edit', label: 'Edit alert' }, { id: 'duplicate', label: 'D
         <Button @click="dialog = true">Open dialog</Button>
         <Button @click="drawer = true">Open drawer</Button>
         <Dropdown label="Alert actions" :items="items" @select="notify('Action selected')" />
-        <Popover label="Preview alert"><p>Gift alerts use your saved message.</p></Popover>
+        <Popover label="Preview alert">
+          <p>Gift alerts use your saved message.</p>
+          <Dropdown label="Preview options" :items="items" />
+          <button ref="menuAnchor" type="button" @click="menuOpen = true">More options</button>
+          <Menu v-model:open="menuOpen" :anchor="menuAnchor" :items="items" focus-first />
+        </Popover>
         <Button @click="notify('Alert saved')">Show confirmation</Button>
       </div>
     </ToastProvider>

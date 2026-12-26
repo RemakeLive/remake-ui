@@ -5,7 +5,7 @@ import { computed, nextTick, ref, shallowRef, useId, useTemplateRef, watch } fro
 import { useUiLocale } from '../../locale';
 import IconChevronDown from '../../../../packages/icons/icons/IconChevronDown.vue';
 import { stepEnabledIndex, firstEnabledIndex, lastEnabledIndex } from '../../../fields/list-navigation';
-import { useAnchoredPosition } from '../../../fields/use-anchored-position';
+import { anchoredPopupHost, useAnchoredPosition } from '../../../fields/use-anchored-position';
 import { useOutsidePointer } from '../../../fields/use-outside-pointer';
 import { useSplitAttrs } from '../../../fields/use-split-attrs';
 import type { SearchOption } from './search-option';
@@ -58,7 +58,7 @@ function show(): void {
       Array.from(computedStyle).filter(name => name.startsWith('--')).map(name => [name, computedStyle.getPropertyValue(name)]),
     );
   }
-  teleportTarget.value = root.value?.closest('dialog[open]') ?? 'body';
+  teleportTarget.value = anchoredPopupHost(root.value);
   open.value = true;
   const selectedIndex = filtered.value.findIndex(option => option.value === model.value && !option.disabled);
   setActive(selectedIndex >= 0 ? selectedIndex : firstEnabledIndex(filtered.value));
