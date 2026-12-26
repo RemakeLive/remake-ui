@@ -6,7 +6,7 @@ import IconCheck from '../../../../packages/icons/icons/IconCheck.vue';
 import IconChevronRight from '../../../../packages/icons/icons/IconChevronRight.vue';
 import type { AnchorTarget, Placement } from '../../../fields/anchored-position';
 import { firstEnabledIndex, lastEnabledIndex, stepEnabledIndex, typeaheadIndex } from '../../../fields/list-navigation';
-import { useAnchoredPosition } from '../../../fields/use-anchored-position';
+import { anchoredPopupHost, useAnchoredPosition } from '../../../fields/use-anchored-position';
 import { isMenuAction, menuContextKey, type MenuEntry } from './menu-types';
 
 const props = withDefaults(
@@ -34,7 +34,7 @@ const teleportTarget = computed(() => {
   const source = typeof Element !== 'undefined' && anchor.value instanceof Element
     ? anchor.value
     : typeof document !== 'undefined' ? document.activeElement : null;
-  return source?.closest('dialog[open]') ?? 'body';
+  return anchoredPopupHost(source);
 });
 const popupVariables = ref<Record<string, string>>({});
 const { style, placement: resolvedMotionPlacement } = useAnchoredPosition(anchor, list, ref(true), { placement: props.placement, offset: props.nested ? -2 : 1 });

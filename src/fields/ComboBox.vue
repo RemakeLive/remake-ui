@@ -2,7 +2,7 @@
 import { useComponentMotion } from '../component-motion';
 const componentMotion = useComponentMotion();
 import { computed, nextTick, onScopeDispose, ref, shallowRef, useId, useTemplateRef, watch } from 'vue';
-import { useAnchoredPosition } from './use-anchored-position';
+import { anchoredPopupHost, useAnchoredPosition } from './use-anchored-position';
 import { useOutsidePointer } from './use-outside-pointer';
 import { useSplitAttrs } from './use-split-attrs';
 import type { ControlSize, SelectOption } from './types';
@@ -64,7 +64,7 @@ function show(): void {
       Array.from(computedStyle).filter(name => name.startsWith('--')).map(name => [name, computedStyle.getPropertyValue(name)]),
     );
   }
-  teleportTarget.value = trigger.value?.closest('dialog[open]') ?? 'body';
+  teleportTarget.value = anchoredPopupHost(trigger.value);
   open.value = true;
   const current = selectedIndex.value;
   setActive(current >= 0 && !props.options[current]?.disabled ? current : firstEnabledIndex(props.options));

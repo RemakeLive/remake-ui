@@ -68,3 +68,9 @@ export function useAnchoredPosition(
 
   return { style, placement, update };
 }
+
+/** Keep keyboard focus and pointer events inside the nearest owning surface,
+ * including a popover in the browser's top layer or its in-page fallback. */
+export function anchoredPopupHost(source: Element | null | undefined): HTMLElement | 'body' {
+  return source?.closest<HTMLElement>('.rm-popover__panel, dialog[open]') ?? 'body';
+}

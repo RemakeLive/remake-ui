@@ -341,6 +341,11 @@ try {
   await innerMenu.waitFor({ state: 'hidden' });
   assert.equal(await panel.isVisible(), true);
   assert.equal(await options.evaluate(el => document.activeElement === el), true);
+  const more = panel.getByRole('button', { name: 'More options' });
+  await more.click();
+  await panel.getByRole('menuitem', { name: 'Duplicate' }).click();
+  assert.equal(await panel.isVisible(), true);
+  assert.equal(await more.evaluate(el => document.activeElement === el), true);
   await fast.keyboard.press('Escape');
   await panel.waitFor({state: 'hidden'});
   await fast.getByRole('button', { name: 'Show confirmation' }).click();
