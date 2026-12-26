@@ -15,13 +15,14 @@ test('feed separates the bounded event list from reactions', async () => {
 
 test('event cards retain distinct accessible author and message actions', async () => {
   const html = await render('/src/components/EventCard.vue', {
-    author: 'Ada', text: 'Hello', authorLabel: 'Profile Ada', messageLabel: 'Inspect Ada',
+    author: 'Ada', text: 'Hello', authorLabel: 'Profile Ada', messageLabel: 'Inspect Ada', messageDescription: 'Chat message',
     tone: 'chat', selected: true, time: '12:04', datetime: '2026-01-01T12:04:00.000Z',
   });
   expect(html).toContain('event-card--chat');
   expect(html).toContain('aria-current="true"');
   expect(html).toContain('aria-label="Profile Ada"');
   expect(html).toContain('aria-label="Inspect Ada"');
+  expect(html).toContain('aria-description="Chat message"');
   expect(html.match(/<button\b/g)).toHaveLength(2);
   expect(html).toContain('datetime="2026-01-01T12:04:00.000Z"');
 });

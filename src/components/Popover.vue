@@ -38,7 +38,13 @@ function close(restore = false) {
   if (restore) void nextTick(() => trigger.value?.focus());
 }
 function toggle(event: Event) { if ((event as ToggleEvent).newState === 'closed') open.value = false; }
-function outside(event: Event) { if (open.value && !root.value?.contains(event.target as Node) && !panel.value?.contains(event.target as Node)) close(); }
+function outside(event: Event) {
+  if (!open.value || root.value?.contains(event.target as Node) || panel.value?.contains(event.target as Node)) return;
+  close();
+  if (props.iconOnly && event.type === 'pointerdown') requestAnimationFrame(() => {
+    if (!open.value && document.activeElement === document.body) trigger.value?.focus({ preventScroll: true });
+  });
+}
 function escape(event: KeyboardEvent) { if (open.value && event.key === 'Escape' && !event.defaultPrevented && (root.value?.contains(event.target as Node) || panel.value?.contains(event.target as Node))) { event.preventDefault(); if (props.iconOnly) event.stopPropagation(); close(true); } }
 onMounted(() => { document.addEventListener('pointerdown', outside); document.addEventListener('keydown', escape, true); window.addEventListener('resize', reposition); document.addEventListener('scroll', reposition, true); document.addEventListener('focusin', outside); });
 onDeactivated(() => close());

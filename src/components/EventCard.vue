@@ -7,7 +7,9 @@ const props = withDefaults(defineProps<{
   tone?: 'neutral' | 'chat' | 'gift' | 'like' | 'social';
   selected?: boolean;
   authorLabel?: string;
+  authorDescription?: string;
   messageLabel?: string;
+  messageDescription?: string;
   time?: string;
   datetime?: string;
   neutral?: boolean;
@@ -17,7 +19,7 @@ const props = withDefaults(defineProps<{
   alwaysTime?: boolean;
 }>(), { tone: 'neutral' });
 
-defineEmits<{ select: []; 'open-author': [] }>();
+defineEmits<{ select: [trigger: EventTarget | null]; 'open-author': [trigger: EventTarget | null] }>();
 </script>
 
 <template>
@@ -26,18 +28,20 @@ defineEmits<{ select: []; 'open-author': [] }>();
     role="listitem" :aria-current="selected || undefined">
     <div class="event-card__body" :class="{ 'event-card__body--gift': $slots.accessory }">
       <div class="event-card__head">
-        <Button class="event-card__author" variant="ghost" size="sm" :aria-label="authorLabel || author"
-          @click="$emit('open-author')">
+        <Button class="event-card__author" variant="ghost" size="sm" :aria-label="authorLabel || author" :aria-description="authorDescription"
+          @click="$emit('open-author', $event.currentTarget)">
           <slot name="event-icon" />
           <slot name="avatar" />
-          {{ author }}
+          <span v-if="neutral" class="event-card__name">{{ author }}</span>
+          <template v-else>{{ author }}</template>
           <slot name="author-badges" />
         </Button>
         <time v-if="time" class="event-card__time" :datetime="datetime">{{ time }}</time>
       </div>
-      <Button v-if="$slots.message || text?.trim()" class="event-card__content" variant="ghost" size="sm" :aria-label="messageLabel"
-        @click="$emit('select')">
-        <slot name="message">{{ text }}</slot>
+      <Button v-if="$slots.message || text?.trim()" class="event-card__content" variant="ghost" size="sm" :aria-label="messageLabel" :aria-description="messageDescription"
+        @click="$emit('select', $event.currentTarget)">
+        <span v-if="neutral" class="event-card__message"><slot name="message">{{ text }}</slot></span>
+        <slot v-else name="message">{{ text }}</slot>
       </Button>
       <div v-if="$slots.accessory" class="event-card__accessory"><slot name="accessory" /></div>
     </div>
