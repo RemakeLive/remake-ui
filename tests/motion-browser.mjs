@@ -333,6 +333,14 @@ try {
   const panel = fast.locator('.rm-popover__panel:popover-open');
   await panel.waitFor();
   assert.equal((await state(panel))[0], 'on');
+  const options = panel.getByRole('button', { name: 'Preview options' });
+  await options.click();
+  const innerMenu = panel.getByRole('menu');
+  await innerMenu.waitFor();
+  await fast.keyboard.press('Escape');
+  await innerMenu.waitFor({ state: 'hidden' });
+  assert.equal(await panel.isVisible(), true);
+  assert.equal(await options.evaluate(el => document.activeElement === el), true);
   await fast.keyboard.press('Escape');
   await panel.waitFor({state: 'hidden'});
   await fast.getByRole('button', { name: 'Show confirmation' }).click();

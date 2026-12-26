@@ -45,16 +45,23 @@ function outside(event: Event) {
     if (!open.value && document.activeElement === document.body) trigger.value?.focus({ preventScroll: true });
   });
 }
-function escape(event: KeyboardEvent) { if (open.value && event.key === 'Escape' && !event.defaultPrevented && (root.value?.contains(event.target as Node) || panel.value?.contains(event.target as Node))) { event.preventDefault(); if (props.iconOnly) event.stopPropagation(); close(true); } }
-onMounted(() => { document.addEventListener('pointerdown', outside); document.addEventListener('keydown', escape, true); window.addEventListener('resize', reposition); document.addEventListener('scroll', reposition, true); document.addEventListener('focusin', outside); });
+// Bubble from the focused control so an inner menu can consume Escape first.
+// Bind both surfaces locally because the fallback panel is teleported.
+function escape(event: KeyboardEvent) {
+  if (!open.value || event.key !== 'Escape' || event.defaultPrevented) return;
+  event.preventDefault();
+  if (props.iconOnly) event.stopPropagation();
+  close(true);
+}
+onMounted(() => { document.addEventListener('pointerdown', outside); window.addEventListener('resize', reposition); document.addEventListener('scroll', reposition, true); document.addEventListener('focusin', outside); });
 onDeactivated(() => close());
-onBeforeUnmount(() => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape, true); window.removeEventListener('resize', reposition); document.removeEventListener('scroll', reposition, true); document.removeEventListener('focusin', outside); });
+onBeforeUnmount(() => { document.removeEventListener('pointerdown', outside); window.removeEventListener('resize', reposition); document.removeEventListener('scroll', reposition, true); document.removeEventListener('focusin', outside); });
 </script>
 <template>
   <span ref="root" class="rm-popover">
-    <button ref="trigger" class="rm-control" :class="{ 'rm-popover__icon-trigger': iconOnly }" type="button" :aria-label="iconOnly ? label : undefined" :aria-expanded="open" :aria-controls="open ? id : undefined" @click="show"><slot name="trigger">{{ label }}</slot></button>
+    <button ref="trigger" class="rm-control" :class="{ 'rm-popover__icon-trigger': iconOnly }" type="button" :aria-label="iconOnly ? label : undefined" :aria-expanded="open" :aria-controls="open ? id : undefined" @click="show" @keydown="escape"><slot name="trigger">{{ label }}</slot></button>
     <Teleport to="body" :disabled="!iconOnly || nativePopover">
-    <div v-if="open" :id="id" ref="panel" :popover="iconOnly ? 'manual' : 'auto'" class="rm-popover__panel" :class="{ 'rm-popover__panel--settings': iconOnly }" :data-rm-motion="componentMotion" :style="{ ...position, visibility: positioned ? undefined : 'hidden' }" @toggle="toggle"><slot /></div>
+    <div v-if="open" :id="id" ref="panel" :popover="iconOnly ? 'manual' : 'auto'" class="rm-popover__panel" :class="{ 'rm-popover__panel--settings': iconOnly }" :data-rm-motion="componentMotion" :style="{ ...position, visibility: positioned ? undefined : 'hidden' }" @toggle="toggle" @keydown="escape"><slot /></div>
     </Teleport>
   </span>
 </template>

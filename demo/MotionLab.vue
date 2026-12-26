@@ -23,7 +23,10 @@ const items = [{ id: 'edit', label: 'Edit alert' }, { id: 'duplicate', label: 'D
         <Button @click="dialog = true">Open dialog</Button>
         <Button @click="drawer = true">Open drawer</Button>
         <Dropdown label="Alert actions" :items="items" @select="notify('Action selected')" />
-        <Popover label="Preview alert"><p>Gift alerts use your saved message.</p></Popover>
+        <Popover label="Preview alert">
+          <p>Gift alerts use your saved message.</p>
+          <Dropdown label="Preview options" :items="items" />
+        </Popover>
         <Button @click="notify('Alert saved')">Show confirmation</Button>
       </div>
     </ToastProvider>
