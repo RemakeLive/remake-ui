@@ -10,13 +10,22 @@ defineProps<{
   tabs: readonly TabOption<T>[];
   closeLabel: string;
   tabLabel?: string;
+  compact?: boolean;
 }>();
 const selected = defineModel<T>({ required: true });
 defineEmits<{ close: [] }>();
 </script>
 
 <template>
-  <Panel class="rm-inspector-panel" :title="title" header-layout="inline" flush>
+  <section v-if="compact" class="base-panel rm-inspector-panel rm-inspector-panel--compact" :aria-label="title">
+    <Tabs v-model="selected" class="rm-inspector-panel__tabs" :tabs="tabs" :label="tabLabel || title" :host-panel-motion="true">
+      <template #bar>
+        <IconButton :label="closeLabel" size="sm" @click="$emit('close')"><IconClose /></IconButton>
+      </template>
+      <template #default="{ value }"><div class="rm-inspector-panel__body"><slot :value="value" /></div></template>
+    </Tabs>
+  </section>
+  <Panel v-else class="rm-inspector-panel" :title="title" header-layout="inline" flush>
     <template #actions>
       <IconButton :label="closeLabel" size="sm" @click="$emit('close')"><IconClose /></IconButton>
     </template>

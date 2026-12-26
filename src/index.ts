@@ -88,3 +88,5 @@ export { default as WorkspaceLayout } from './components/WorkspaceLayout.vue';
 export { default as WorkspaceNavigation } from './components/WorkspaceNavigation.vue';
 export { default as StatusBar } from './components/StatusBar.vue';
 export { default as ConnectionStatus } from './components/ConnectionStatus.vue';
+
+export { default as DetailMetrics } from './components/DetailMetrics.vue';

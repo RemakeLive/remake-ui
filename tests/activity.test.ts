@@ -58,3 +58,19 @@ test('an author-only card omits the blank select action and still accepts slot m
   expect(rich.match(/<button\b/g)).toHaveLength(2);
   expect(rich).toContain('<strong>Welcome</strong>');
 });
+
+test('compact inspector has one tab bar and no redundant heading', async () => {
+  const html = await render('/src/components/InspectorPanel.vue', { title: 'Inspector', compact: true, closeLabel: 'Close', modelValue: 'selection', tabs: [{value:'audience',label:'Audience'},{value:'selection',label:'Selection'}] });
+  expect(html).toContain('rm-inspector-panel--compact');
+  expect(html.match(/role="tab"/g)).toHaveLength(2);
+  expect(html).not.toContain('<h2');
+  expect(html).toContain('aria-label="Close"');
+});
+
+test('detail metrics preserve values and semantic labels', async () => {
+  const html = await render('/src/components/DetailMetrics.vue',{items:[{id:'count',label:'Quantity',value:0},{id:'points',label:'Points',value:'+3'}]});
+  expect(html).toContain('rm-detail-metrics');
+  expect(html).toContain('Quantity</dt>');
+  expect(html).toContain('<dd>0</dd>');
+  expect(html).toContain('<dd>+3</dd>');
+});

@@ -136,3 +136,42 @@
   font-size: var(--font-size-sm);
   white-space: nowrap;
 }
+
+/* Compact inspector: a single equal-width navigation row, then scrollable content. */
+.rm-inspector-panel--compact > .rm-inspector-panel__tabs { min-height: 0; flex: 1; }
+.rm-inspector-panel--compact .base-tabs__list { gap: var(--space-1); padding: var(--space-2) var(--space-4); }
+.rm-inspector-panel--compact .base-tabs__actions { align-items: center; padding-inline: 0 var(--space-4); }
+.rm-inspector-panel--compact .base-tabs__tab { border: 0; border-radius: var(--radius-sm); font-weight: var(--font-weight-semibold); }
+.rm-inspector-panel--compact .base-tabs__tab[aria-selected='true'] { background: var(--color-bg-hover); color: var(--color-text); }
+.rm-inspector-panel--compact .base-tabs__indicator, .rm-inspector-panel--compact .base-tabs__tab::after { display: none; }
+.rm-inspector-panel--compact .base-tabs__panel { overflow-y: auto; }
+.rm-inspector-panel--compact .rm-inspector-panel__body { height: auto; overflow: visible; padding: var(--space-4) var(--space-6); }
+
+.rm-detail-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: var(--border-width) solid var(--color-border-subtle); }
+.rm-detail-metrics__cell { min-width: 0; display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4); border-bottom: var(--border-width) solid var(--color-border-subtle); }
+.rm-detail-metrics__cell:nth-child(odd) { padding-inline-start: 0; border-inline-end: var(--border-width) solid var(--color-border-subtle); }
+.rm-detail-metrics__cell:nth-child(even) { padding-inline-end: 0; }
+.rm-detail-metrics__cell:last-child:nth-child(odd) { grid-column: 1 / -1; border-inline-end: 0; padding-inline-end: 0; }
+.rm-detail-metrics dt { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--font-size-sm); overflow-wrap: anywhere; }
+.rm-detail-metrics dt svg { flex: none; width: 14px; height: 14px; }
+.rm-detail-metrics dd { margin: 0; font-size: calc(var(--font-size-lg) * 1.25); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.rm-event-card--neutral { border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-text); contain-intrinsic-block-size: auto 48px; }
+.rm-event-card--neutral:hover, .rm-event-card--neutral.event-card--selected { background: var(--color-bg-hover); color: var(--color-text); }
+.rm-event-card--neutral.event-card--selected { outline: var(--border-width) solid var(--color-border-strong); outline-offset: -1px; }
+.rm-event-card--neutral .event-card__time { position: static; background: transparent; color: var(--color-text-muted); white-space: nowrap; padding: 0; }
+.rm-event-card--always-time .event-card__time { opacity: 1; }
+.rm-event-card--compact { padding: var(--space-1) var(--space-3); }
+.rm-event-card--dividers { border-bottom: var(--border-width) solid var(--color-border-subtle); }
+.rm-event-card--inline .event-card__body { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); }
+.rm-event-card--inline .event-card__head { flex: 0 1 auto; }
+.rm-event-card--inline .event-card__content { flex: 1 1 10ch; }
+@media (any-hover: none) { .rm-event-card--neutral .event-card__time { opacity: 1; } }
+
+.rm-popover:has(> .rm-popover__icon-trigger) { position: relative; display: inline-flex; flex: none; }
+.rm-popover__icon-trigger { display: inline-grid; width: var(--control-height-sm); height: var(--control-height-sm); min-height: 0; place-items: center; padding: 0; border: 0; border-radius: var(--radius-sm); color: var(--color-text-muted); background: transparent; cursor: pointer; }
+.rm-popover__icon-trigger svg { width: 16px; height: 16px; }
+.rm-popover__icon-trigger:hover, .rm-popover__icon-trigger[aria-expanded='true'] { color: var(--color-text); background: var(--color-bg-hover); }
+.rm-popover__icon-trigger:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 1px; }
+.rm-popover__panel--settings { position: fixed; inset: auto; margin: 0; z-index: var(--z-dropdown); width: min(280px, calc(100vw - 16px)); min-width: 0; max-height: calc(100dvh - 16px); overflow: auto; padding: var(--space-3) var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-overlay); color: var(--color-text); box-shadow: var(--shadow-popup); }
+@media (any-pointer: coarse) { .rm-popover__icon-trigger { width: var(--control-height-touch); height: var(--control-height-touch); } }

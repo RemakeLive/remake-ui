@@ -10,7 +10,7 @@ import * as icons from '@remakelive/ui/icons';
 import * as themes from '@remakelive/ui/themes';
 import * as devtools from '@remakelive/ui/devtools';
 
-for (const name of ['EntityList', 'EditorActions', 'RankList', 'MetricGroup', 'AdaptiveDataTable', 'DataFilterBar', 'DateRangePresets', 'ActivityFeed', 'EventCard', 'InspectorPanel', 'ProfileHeader', 'WorkspaceLayout', 'WorkspaceNavigation', 'StatusBar', 'ConnectionStatus', 'AdaptiveSegmented', 'CatalogRow', 'TaskProgress', 'Avatar', 'TutorialGallery', 'TutorialCard', 'TutorialDetail', 'TutorialSteps', 'TutorialPreview', 'TutorialFrame', 'AdaptiveHeader', 'useAdaptiveHeader', 'Button', 'Radio', 'ComboBox', 'List', 'DateRange', 'useSharedNavigation', 'useNavigationMotion', 'useComponentMotion']) {
+for (const name of ['EntityList', 'EditorActions', 'RankList', 'MetricGroup', 'DetailMetrics', 'AdaptiveDataTable', 'DataFilterBar', 'DateRangePresets', 'ActivityFeed', 'EventCard', 'InspectorPanel', 'ProfileHeader', 'WorkspaceLayout', 'WorkspaceNavigation', 'StatusBar', 'ConnectionStatus', 'AdaptiveSegmented', 'CatalogRow', 'TaskProgress', 'Avatar', 'TutorialGallery', 'TutorialCard', 'TutorialDetail', 'TutorialSteps', 'TutorialPreview', 'TutorialFrame', 'AdaptiveHeader', 'useAdaptiveHeader', 'Button', 'Radio', 'ComboBox', 'List', 'DateRange', 'useSharedNavigation', 'useNavigationMotion', 'useComponentMotion']) {
   assert.ok(root[name], `Missing root export ${name}`);
 }
 assert.equal(themes.appearancePresetIds.length, 24);

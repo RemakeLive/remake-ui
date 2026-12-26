@@ -10,6 +10,11 @@ const props = withDefaults(defineProps<{
   messageLabel?: string;
   time?: string;
   datetime?: string;
+  neutral?: boolean;
+  inline?: boolean;
+  compact?: boolean;
+  dividers?: boolean;
+  alwaysTime?: boolean;
 }>(), { tone: 'neutral' });
 
 defineEmits<{ select: []; 'open-author': [] }>();
@@ -17,12 +22,13 @@ defineEmits<{ select: []; 'open-author': [] }>();
 
 <template>
   <article class="rm-event-card event-card"
-    :class="[`event-card--${props.tone}`, { 'event-card--selected': selected }]"
+    :class="[`event-card--${props.tone}`, { 'event-card--selected': selected, 'rm-event-card--neutral': neutral, 'rm-event-card--inline': inline, 'rm-event-card--compact': compact, 'rm-event-card--dividers': dividers, 'rm-event-card--always-time': alwaysTime }]"
     role="listitem" :aria-current="selected || undefined">
     <div class="event-card__body" :class="{ 'event-card__body--gift': $slots.accessory }">
       <div class="event-card__head">
         <Button class="event-card__author" variant="ghost" size="sm" :aria-label="authorLabel || author"
           @click="$emit('open-author')">
+          <slot name="event-icon" />
           <slot name="avatar" />
           {{ author }}
           <slot name="author-badges" />
