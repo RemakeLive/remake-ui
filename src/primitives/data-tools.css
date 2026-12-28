@@ -16,8 +16,31 @@
 }
 
 .rm-adaptive-data-table[data-density='compact'] :is(.base-table__header, .base-table__cell) {
-  padding-inline: var(--space-2);
+  padding-inline: var(--space-3);
 }
+
+.rm-adaptive-data-table .base-table__cell {
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-adaptive-data-table .base-table__sort {
+  width: 100%;
+  min-height: var(--control-height-md);
+}
+.rm-adaptive-data-table .base-table__cell--end > .base-table__sort { justify-content: flex-end; }
+.rm-adaptive-data-table .base-table__cell--center > .base-table__sort { justify-content: center; }
+.rm-adaptive-data-table .base-table__sort:focus-visible { outline-offset: -2px; }
+
+.rm-adaptive-data-table[data-density='compact'] .base-table__header {
+  overflow-wrap: normal;
+  white-space: normal;
+  line-height: var(--line-height-tight);
+  padding-block: var(--space-2);
+}
+.rm-adaptive-data-table[data-density='compact'] .base-table__sort {
+  text-align: inherit;
+}
+.rm-adaptive-data-table[data-density='compact'] .base-table__sort svg { flex: none; }
 
 /* Keep the trailing action column usable while the remaining columns scroll. */
 .rm-adaptive-data-table[data-pin-last='true'] .base-table__header:last-child {

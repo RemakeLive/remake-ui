@@ -25,6 +25,17 @@ try {
     await scroll.focus();
     await page.keyboard.press('ArrowDown');
     assert.equal(await rows.first().getAttribute('aria-selected'), 'true');
+    await scroll.evaluate(el => {
+      const heading = el.querySelector('thead').offsetHeight;
+      const row = el.querySelector('tbody tr').offsetHeight;
+      el.style.maxHeight = (heading + row * 1.5) + 'px';
+    });
+    await page.keyboard.press('End');
+    assert.equal(await rows.last().getAttribute('aria-selected'), 'true');
+    assert.ok(await scroll.evaluate(el => el.scrollTop > 0));
+    await page.keyboard.press('Home');
+    assert.equal(await rows.first().getAttribute('aria-selected'), 'true');
+    assert.ok(await scroll.evaluate(el => el.scrollTop < 2));
     await rows.nth(1).getByRole('button').focus();
     await page.keyboard.press('Enter');
     assert.equal(await rows.nth(1).getAttribute('aria-selected'), 'true');
@@ -32,6 +43,13 @@ try {
     await table.locator('xpath=self::*[@data-density="comfortable"]').waitFor();
     await table.locator('th').nth(2).getByRole('button').press('Enter');
     assert.equal(await table.locator('th').nth(2).getAttribute('aria-sort'), 'ascending');
+
+    await open('MetricStrip');
+    const metric = stage.locator('button.rm-metrics__card').first();
+    await metric.hover();
+    await stage.locator('button.rm-metrics__card[aria-expanded="true"]').waitFor();
+    await page.keyboard.press('Escape');
+    assert.equal(await metric.getAttribute('aria-expanded'), 'false');
 
     await open('DataFilterBar');
     const filters = stage.locator('.rm-data-filter-bar');

@@ -27,6 +27,7 @@ export { default as FormRow } from './primitives/FormRow.vue';
 export { default as GroupBox } from './primitives/GroupBox.vue';
 export { default as List } from './primitives/List.vue';
 export { default as SettingsRow } from './primitives/SettingsRow.vue';
+export { default as SettingsSection } from './primitives/SettingsSection.vue';
 export { default as Splitter } from './primitives/Splitter.vue';
 export { default as Toolbar } from './primitives/Toolbar.vue';
 export { default as Section } from './primitives/Section.vue';

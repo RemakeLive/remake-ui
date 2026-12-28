@@ -82,6 +82,25 @@ Starting with [v0.5.0-dev.9](https://github.com/RemakeLive/remake-ui/releases/ta
 
 Import `AccountForm` from `@remakelive/ui` and include `@remakelive/ui/styles.css`. Use `compact` inside an existing settings panel. Optional `emailPrefix`, `passwordPrefix` and `passwordHint` slots customize the fields. The form generates unique IDs by default. Set `field-prefix`, `heading-id` or `password-hint-id` for existing external references. The component performs no requests or storage of its own and keeps its field models out of the presentation inspector.
 
+## Settings panels and metrics
+
+Use `SettingsSection` to group related controls in a named section. It accepts a title, an optional description, and slots for the icon, description, actions, rows and footer. Each `SettingsRow` links its help to the control group. Use `for` to label a single input and `#details` to place an expanded editor across both columns. Below 32rem of available panel width, ordinary controls move under their labels while switches stay beside them.
+
+```vue
+<SettingsSection title="Appearance" description="Choose how the workspace looks.">
+  <template #actions><Button @click="reset">Reset</Button></template>
+  <SettingsRow label="Name" for="name">
+    <TextField id="name" v-model="name" />
+  </SettingsRow>
+  <SettingsRow label="Reduce motion" toggle>
+    <Switch v-model="reduced" aria-label="Reduce motion" />
+  </SettingsRow>
+  <template #footer><Button variant="primary" @click="save">Save changes</Button></template>
+</SettingsSection>
+```
+
+Import these components from `@remakelive/ui` with the shared stylesheet. The settings recipes live in `primitives.css`. For summaries use `MetricStrip` from `@remakelive/ui/charts` with `charts.css`. Its standard grid fits two figures per row at 320px and wraps long translated labels. Set `compact` for a vertical sidebar. Escape dismisses a trend preview even when keyboard focus is elsewhere.
+
 ## Gallery and constructor
 
 Explore the [gallery](https://remakelive.github.io/remake-ui/) or open the [visual builder](https://remakelive.github.io/remake-ui/#/builder).

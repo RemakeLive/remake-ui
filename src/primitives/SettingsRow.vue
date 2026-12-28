@@ -15,14 +15,15 @@ const id = useId();
         :for="$props.for"
         class="settings-row__label"
       >
+        <span v-if="$slots.icon" class="settings-row__icon" aria-hidden="true"><slot name="icon" /></span>
         {{ label }}
       </component>
       <p
-        v-if="description"
+        v-if="description || $slots.description"
         :id="`setting-description-${id}`"
         class="settings-row__description"
       >
-        {{ description }}
+        <slot name="description">{{ description }}</slot>
       </p>
       <slot name="status" />
     </div>
@@ -30,7 +31,7 @@ const id = useId();
       class="settings-row__control"
       role="group"
       :aria-labelledby="`setting-${id}`"
-      :aria-describedby="description ? `setting-description-${id}` : undefined"
+      :aria-describedby="description || $slots.description ? `setting-description-${id}` : undefined"
     >
       <slot />
     </div>

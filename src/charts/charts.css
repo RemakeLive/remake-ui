@@ -172,12 +172,24 @@
 
 .rm-metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   gap: var(--space-4);
+}
+
+.rm-metrics > [role='listitem'],
+.rm-metrics__label,
+.rm-metrics__value,
+.rm-metrics__value > *,
+.rm-metrics__preview,
+.rm-metrics__stats {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .rm-metrics__card {
   display: flex;
+  min-width: 0;
+  overflow-wrap: anywhere;
   flex-direction: column;
   justify-content: center;
   gap: var(--space-2);
@@ -196,7 +208,13 @@
 
 button.rm-metrics__card { cursor: pointer; }
 .rm-metrics__card[aria-expanded='true'] { border-color: var(--metric-color); }
-.rm-metrics__label { color: var(--color-text-muted); }
+.rm-metrics__label {
+  flex-wrap: nowrap;
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+}
+.rm-metrics__label > svg { flex: none; }
+.rm-metrics__card:focus-visible { outline-offset: -2px; }
 .rm-metrics__label .rm-chart__swatch,
 .rm-metrics__preview > svg { color: var(--metric-color); }
 .rm-metrics__value > strong { font-size: 1.6em; }
@@ -216,12 +234,13 @@ button.rm-metrics__card { cursor: pointer; }
 .rm-metrics__preview {
   display: grid;
   place-items: center stretch;
+  grid-template-columns: minmax(0, 1fr);
   margin-top: auto;
   padding-top: var(--space-4);
   min-height: 40px;
 }
 
-.rm-metrics__preview > svg { height: 36px; }
+.rm-metrics__preview > svg { min-width: 0; height: 36px; }
 .rm-metrics__preview .rm-chart__dots { stroke-width: 3; }
 .rm-metrics__stats > span {
   display: flex;

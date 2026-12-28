@@ -55,7 +55,22 @@ function onKeydown(event: KeyboardEvent): void {
   const target = targets[event.key];
   if (!target) return;
   event.preventDefault();
-  select(target());
+  const index = target();
+  select(index);
+
+  // Scroll only this viewport and preserve horizontal position. The sticky
+  // heading can hide the first visible row when navigating back up.
+  const viewport = event.currentTarget;
+  if (!(viewport instanceof HTMLElement)) return;
+  const table = viewport.querySelector('table');
+  const row = table?.tBodies[0]?.rows[index];
+  if (!row || !table) return;
+  const bounds = viewport.getBoundingClientRect();
+  const box = row.getBoundingClientRect();
+  const top = bounds.top + viewport.clientTop + (table.tHead?.getBoundingClientRect().height ?? 0);
+  const bottom = bounds.top + viewport.clientTop + viewport.clientHeight;
+  if (box.top < top) viewport.scrollTop += box.top - top;
+  else if (box.bottom > bottom) viewport.scrollTop += box.bottom - bottom;
 }
 </script>
 
