@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Badge, Button, ComboBox, Slider } from '../src';
+import { studioDemo } from './tutorials/screen';
 
 const props = defineProps<{ theme: 'dark' | 'light' }>();
 const { t, locale } = useI18n();
@@ -33,9 +34,7 @@ const instance = ref(crypto.randomUUID());
 const actual = ref(0);
 const overflow = ref<number>();
 const src = computed(() => {
-  const origin = location.hostname === 'remakelive.github.io' || import.meta.env.DEV
-    ? location.origin : 'https://remakelive.github.io';
-  const url = new URL('/TikTools-app/demo/', origin);
+  const url = studioDemo();
   url.search = new URLSearchParams({ scenario: selected.value, locale: language.value,
     theme: props.theme, framed: '1', instance: instance.value }).toString();
   return url.href;

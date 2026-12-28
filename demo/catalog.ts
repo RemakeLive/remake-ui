@@ -147,7 +147,7 @@ export interface CatalogEntry {
   label: string;
   labelKey?: string;
   category: string;
-  source: 'Remake UI' | 'TikTools' | 'Propuesta';
+  source: 'Remake UI' | 'RemakeLive Studio' | 'Propuesta';
   size: PreviewSize;
   component?: Component;
   exampleSource?: string;
@@ -163,7 +163,7 @@ export const entries: CatalogEntry[] = Object.entries(modules).map(([path, loade
     label: labels[id] ?? id.replace(/^(Base|Icon)/, '').replace(/([a-z])([A-Z])/g, '$1 $2'),
     labelKey: 'catalog.components.' + id,
     category: icon ? 'icons' : categoryForDirectory[directory] ?? 'layout',
-    source: icon || migrated[id] ? 'Remake UI' : 'TikTools',
+    source: icon || migrated[id] ? 'Remake UI' : 'RemakeLive Studio',
     size: previewSizes[id] ?? 'normal',
     component: migrated[id] ?? defineAsyncComponent(loader as () => Promise<{ default: Component }>),
   };

@@ -125,7 +125,7 @@ describe('surface and border appearance tokens', () => {
     expect(() => appearanceTokens(incompatible, 'dark')).toThrow('Superficies incompatibles');
   });
 
-  test('TikTools presets use brand surfaces with readable text and distinct controls', () => {
+  test('RemakeLive Studio presets use brand surfaces with readable text and distinct controls', () => {
     for (const mode of ['dark', 'light'] as const) {
       const settings = tikToolsAppearance(mode);
       expect(parseAppearance(settings)).toEqual(settings);

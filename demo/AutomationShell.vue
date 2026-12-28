@@ -47,7 +47,7 @@ const runs: { id: string }[] = [];
       <IconButton class="automation-shell__rail-toggle" size="sm" :label="rail ? 'Hide sidebar' : 'Show sidebar'"
         :aria-expanded="rail" @click="rail = !rail"><IconMenu /></IconButton>
       <span aria-hidden="true">File</span><span aria-hidden="true">View</span><span aria-hidden="true">Help</span>
-      <span aria-hidden="true">?</span><span class="automation-shell__brand">TikTools</span>
+      <span aria-hidden="true">?</span><span class="automation-shell__brand">RemakeLive Studio</span>
     </div>
     <div class="automation-shell__desk">
       <div v-if="rail" class="automation-shell__rail">
@@ -108,7 +108,7 @@ const runs: { id: string }[] = [];
 .automation-shell__menu span { padding: 0 8px; }
 .automation-shell__rail-toggle { margin-right: 8px; }
 .automation-shell__menu span:nth-last-child(2) { margin-left: 7px; }
-.automation-shell__menu .automation-shell__brand { margin-left: auto; color: var(--color-text-subtle); font-size: 12px; }
+.automation-shell__menu .automation-shell__brand { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-left: auto; color: var(--color-text-subtle); font-size: 12px; }
 .automation-shell__desk { display: flex; min-width: 0; }
 .automation-shell__rail { flex: 0 0 208px; padding: 6px 4px; border-right: 1px solid var(--color-border-subtle); overflow: auto; }
 .automation-shell__rail > div + div { margin-top: 8px; }

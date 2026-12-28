@@ -20,7 +20,7 @@ export function avatarInitials(name: string, handle: boolean) {
   return prefix(initials.toLocaleUpperCase(), 2) || '•';
 }
 
-// Preserve the palette assignment of existing TikTools viewer handles.
+// Preserve the palette assignment of existing RemakeLive Studio viewer handles.
 export function avatarColor(name: string) {
   let hash = 0;
   for (let index = 0; index < name.length; index++) {

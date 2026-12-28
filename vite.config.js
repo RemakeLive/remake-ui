@@ -23,8 +23,8 @@ function checkCatalog() {
 function demoProxy(mode) {
   const origin = loadEnv(mode, root, 'TIKTOOLS_').TIKTOOLS_DEMO_ORIGIN;
   return {
-    '^/TikTools-app/demo/': {
-      target: origin || 'https://remakelive.github.io',
+    '^/remakelive-studio/demo/': {
+      target: origin || 'https://remakelive.stream',
       changeOrigin: true,
       configure(proxy) {
         proxy.on('proxyReq', request => {

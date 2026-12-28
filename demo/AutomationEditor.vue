@@ -17,7 +17,7 @@ const emit = defineEmits<{ close: []; open: []; save: [record: Row] }>();
 const types = [
   { type: 'Write to the log', key: 'core.log', label: 'Message', help: 'Leave a line in the automation log.' },
   { type: 'Call a URL', key: 'core.fetch', label: 'Body', help: 'POST or GET event data to a server or webhook.' },
-  { type: 'Play a sound', key: 'audio.play', label: 'File', help: 'Play a local audio file without copying it into TikTools.' },
+  { type: 'Play a sound', key: 'audio.play', label: 'File', help: 'Play a local audio file without copying it into RemakeLive Studio.' },
   { type: 'Speak with Demo Audio', key: 'demo.audio.speak', label: 'Text', help: 'Simulated text-to-speech action owned by the demo audio plugin.' },
 ];
 const options = (values: string[]) => values.map(value => ({ value, label: value }));

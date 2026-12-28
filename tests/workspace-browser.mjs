@@ -63,7 +63,7 @@ try {
   const board = page.locator('.studio-artboard');
   await board.waitFor();
   const count = await board.locator('[data-block-key]').count();
-  await page.getByRole('button', { name: 'Insertar actividad de TikTools' }).click();
+  await page.getByRole('button', { name: 'Insertar actividad de RemakeLive Studio' }).click();
   await board.locator('.rm-event-card').waitFor();
   assert.equal(await board.locator('[data-block-key]').count(), count + 3);
   await page.getByRole('button', { name: 'Deshacer', exact: true }).click();

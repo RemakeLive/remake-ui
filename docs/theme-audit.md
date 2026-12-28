@@ -24,7 +24,7 @@ This audit covers every public component family and the gallery/labs that exerci
 - `ColorPicker.vue`, `ColorField.vue` and `SchemaFieldControl.vue` contain `#000000` / `#123456` defaults or validation example values for the value of a colour input. They are form data defaults/examples, not rendered theme colours.
 - Demo data (accent swatches, preset definitions, sample colour picker values, `remake.svg`) contains literal colours because those values are the data being edited or brand assets.
 - `Charts`, `MetricStrip` and `TutorialCard` accept an optional consumer `color`. When supplied, that colour is data and can override the theme token intentionally; gallery examples use token references.
-- `ScreenLab` and tutorial iframes load an external TikTools demo and forward only `theme=light|dark`; their internal colours are owned by the embedded application.
+- `ScreenLab` and tutorial iframes load an external RemakeLive Studio demo and forward only `theme=light|dark`; their internal colours are owned by the embedded application.
 - `packages/devtools/devtools.css` is a compiled Tailwind utility/reset file whose unused ring/shadow default variables still contain Tailwind defaults. Devtools components use host tokens for all visible surfaces and now consume `--shadow-popup` for panel shadows.
 
 ## Automated regression coverage

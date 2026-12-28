@@ -67,7 +67,7 @@ jobs:
             cat "$RUNNER_TEMP/remake-motion-vite.log"
             exit 1
           fi
-          # Check the deployed TikTools contract before merge as well as before publishing.
+          # Check the deployed RemakeLive Studio contract before merge as well as before publishing.
           TUTORIAL_URL=http://127.0.0.1:4173/ node "$RUNNER_TEMP/remake-motion/data-tools-browser.mjs"
           TUTORIAL_URL=http://127.0.0.1:4173/ ALL_TOURS=1 node "$RUNNER_TEMP/remake-motion/tutorial-browser.mjs"
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
