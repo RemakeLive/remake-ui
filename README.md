@@ -62,6 +62,26 @@ const end = ref('');
 </template>
 ```
 
+## Sign-in and registration
+
+Starting with [v0.5.0-dev.9](https://github.com/RemakeLive/remake-ui/releases/tag/v0.5.0-dev.9), `AccountForm` shares one email and password form between sign-in and registration. The host supplies the translated `AccountFormLabels`, a password rule for new accounts, and an async authentication callback. The callback receives the trimmed email, the unmodified password and the registration flag. Handle failures in the callback and pass a safe message through `error`. The form clears the password and resets its visibility after every request or mode change.
+
+```vue
+<AccountForm
+  v-model:registering="registering"
+  :labels="labels"
+  :authenticate="authenticate"
+  :validate-registration-password="validNewPassword"
+  :error="error"
+  @update:registering="error = ''"
+>
+  <template #description>Use the same account on all your devices.</template>
+  <template #feedback="{ message }">{{ message }}</template>
+</AccountForm>
+```
+
+Import `AccountForm` from `@remakelive/ui` and include `@remakelive/ui/styles.css`. Use `compact` inside an existing settings panel. Optional `emailPrefix`, `passwordPrefix` and `passwordHint` slots customize the fields. The form generates unique IDs by default. Set `field-prefix`, `heading-id` or `password-hint-id` for existing external references. The component performs no requests or storage of its own and keeps its field models out of the presentation inspector.
+
 ## Gallery and constructor
 
 Explore the [gallery](https://remakelive.github.io/remake-ui/) or open the [visual builder](https://remakelive.github.io/remake-ui/#/builder).
