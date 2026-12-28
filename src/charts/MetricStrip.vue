@@ -106,7 +106,7 @@ function close() {
 // A hover preview can be open even when focus is elsewhere.
 watch([preview, () => props.compact], ([active, compact], _, onCleanup) => {
   const doc = strip.value?.ownerDocument;
-  if (active === null || !compact || !doc) return;
+  if (active === null || !doc) return;
   function escape(event: KeyboardEvent) {
     if (event.key === 'Escape') close();
   }
@@ -114,7 +114,7 @@ watch([preview, () => props.compact], ([active, compact], _, onCleanup) => {
     if (strip.value && !event.composedPath().includes(strip.value)) close();
   }
   doc.addEventListener('keydown', escape);
-  doc.addEventListener('pointerdown', outside);
+  if (compact) doc.addEventListener('pointerdown', outside);
   onCleanup(() => {
     doc.removeEventListener('keydown', escape);
     doc.removeEventListener('pointerdown', outside);
