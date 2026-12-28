@@ -22,6 +22,14 @@ try {
     assert.equal(await rows.count(), 3);
     const scroll = table.locator('.base-table');
     assert.ok(await scroll.evaluate(el => el.scrollWidth > el.clientWidth));
+    // Keep a native run and exercise DOM implementations such as happy-dom
+    // where a table section exposes children but no rows collection.
+    if (locale === 'en') {
+      await scroll.evaluate(viewport => {
+        const body = viewport.querySelector('tbody');
+        Object.defineProperty(body, 'rows', { value: undefined });
+      });
+    }
     await scroll.focus();
     await page.keyboard.press('ArrowDown');
     assert.equal(await rows.first().getAttribute('aria-selected'), 'true');

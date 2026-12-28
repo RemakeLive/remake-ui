@@ -55,7 +55,7 @@ jobs:
           if [[ "$PLAYWRIGHT_CACHE_HIT" != "true" ]]; then
             "$playwright" install --no-progress chromium-headless-shell ffmpeg
           fi
-          cp tests/{motion,tutorial,theme}-browser.mjs "$RUNNER_TEMP/remake-motion/"
+          cp tests/{motion,tutorial,theme,data-tools}-browser.mjs "$RUNNER_TEMP/remake-motion/"
           bun run dev --host 127.0.0.1 --port 4173 --strictPort >"$RUNNER_TEMP/remake-motion-vite.log" 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
@@ -68,6 +68,7 @@ jobs:
             exit 1
           fi
           # Check the deployed TikTools contract before merge as well as before publishing.
+          TUTORIAL_URL=http://127.0.0.1:4173/ node "$RUNNER_TEMP/remake-motion/data-tools-browser.mjs"
           TUTORIAL_URL=http://127.0.0.1:4173/ ALL_TOURS=1 node "$RUNNER_TEMP/remake-motion/tutorial-browser.mjs"
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
             MOTION_MEDIA="$RUNNER_TEMP/remake-motion-media" node "$RUNNER_TEMP/remake-motion/motion-browser.mjs"

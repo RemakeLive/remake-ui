@@ -62,12 +62,15 @@ function onKeydown(event: KeyboardEvent): void {
   // heading can hide the first visible row when navigating back up.
   const viewport = event.currentTarget;
   if (!(viewport instanceof HTMLElement)) return;
-  const table = viewport.querySelector('table');
-  const row = table?.tBodies[0]?.rows[index];
+  const table = viewport.querySelector(':scope > table');
+  // Some DOMs implement the section element but omit its rows collection.
+  // Match the direct children so a cell's nested table cannot shift the index.
+  const row = table?.querySelector(':scope > tbody')?.children.item(index);
   if (!row || !table) return;
+  const heading = table.querySelector(':scope > thead');
   const bounds = viewport.getBoundingClientRect();
   const box = row.getBoundingClientRect();
-  const top = bounds.top + viewport.clientTop + (table.tHead?.getBoundingClientRect().height ?? 0);
+  const top = bounds.top + viewport.clientTop + (heading?.getBoundingClientRect().height ?? 0);
   const bottom = bounds.top + viewport.clientTop + viewport.clientHeight;
   if (box.top < top) viewport.scrollTop += box.top - top;
   else if (box.bottom > bottom) viewport.scrollTop += box.bottom - bottom;
