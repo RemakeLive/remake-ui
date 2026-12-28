@@ -18,26 +18,26 @@
         "title": "Automatizaciones: eventos",
         "description": "Disparadores, filtros, cooldowns, acciones vinculadas e historial.",
         "steps": [
-          "Elige el perfil de trabajo",
-          "Abre la pestaña Eventos",
-          "Lee la tabla de eventos",
-          "Edita un evento a la vez",
+          "Elige un perfil",
+          "Abre Eventos",
+          "Revisa la tabla",
+          "Edita la regla",
           "Vincula las acciones",
-          "Crea una regla nueva",
-          "Verifica con el historial"
+          "Nuevo evento",
+          "Consulta el historial"
         ]
       },
       "en": {
         "title": "Automations: events",
         "description": "Triggers, filters, cooldowns, linked actions and run history.",
         "steps": [
-          "Choose the working profile",
-          "Open the Events tab",
+          "Choose a profile",
+          "Open Events",
           "Read the events table",
           "Edit one event at a time",
-          "Link the actions",
-          "Create a new rule",
-          "Verify with the run history"
+          "Link actions",
+          "New event",
+          "Check recent runs"
         ]
       }
     },
@@ -58,24 +58,24 @@
         "title": "Automatizaciones: acciones",
         "description": "Efectos reutilizables, configuración del editor y plantillas.",
         "steps": [
-          "Abre la pestaña Acciones",
-          "Lee la tabla de acciones",
-          "Empieza con una plantilla",
-          "Crea una acción reutilizable",
-          "Configura la acción",
-          "Identifica la acción"
+          "Abre Acciones",
+          "Revisa el destino",
+          "Revisa la plantilla",
+          "Nueva acción",
+          "Configura el efecto",
+          "Nombra la acción"
         ]
       },
       "en": {
         "title": "Automations: actions",
         "description": "Reusable effects, editor configuration and rule templates.",
         "steps": [
-          "Open the Actions tab",
-          "Read the actions table",
-          "Start from a template",
-          "Create a reusable action",
-          "Configure the action",
-          "Identify the action"
+          "Open Actions",
+          "Check the target",
+          "Preview a template",
+          "New action",
+          "Configure the effect",
+          "Name the action"
         ]
       }
     },
@@ -93,18 +93,18 @@
         "title": "Automatizaciones: variables",
         "description": "Valores compartidos, secretos de solo escritura y revisión local/Cloud.",
         "steps": [
-          "Abre la pestaña Variables",
-          "Revisa valores compartidos",
-          "Revisa Cambios antes de sincronizar"
+          "Abre Variables",
+          "Revisa los valores",
+          "Compara versiones"
         ]
       },
       "en": {
         "title": "Automations: variables",
         "description": "Shared values, write-only secrets and local versus Cloud review.",
         "steps": [
-          "Open the Variables tab",
+          "Open Variables",
           "Review shared values",
-          "Review Changes before syncing"
+          "Compare versions"
         ]
       }
     },
@@ -122,18 +122,18 @@
         "title": "Cambios de biblioteca",
         "description": "Revisa los cambios y conflictos pendientes antes de aplicarlos.",
         "steps": [
-          "Elige los registros",
-          "Revisa Changes",
-          "Mantén la recuperación explícita"
+          "Conserva tu borrador",
+          "Revisa los cambios",
+          "Verifica lo pendiente"
         ]
       },
       "en": {
         "title": "Library changes",
         "description": "Review pending changes and conflicts before applying them.",
         "steps": [
-          "Choose the records",
-          "Review Changes",
-          "Keep recovery explicit"
+          "Keep your draft",
+          "Review changes",
+          "Check pending changes"
         ]
       }
     },
@@ -154,11 +154,11 @@
         "title": "Eventos de chat y comandos",
         "description": "Mensajes, emotes y comandos con prefijo como disparadores.",
         "steps": [
-          "Chat como disparador",
-          "Encuentra tus reglas de chat",
-          "Crea una regla nueva",
-          "Elige el tipo de chat",
-          "Filtra por contenido del mensaje",
+          "Elige un comando",
+          "Busca una regla de chat",
+          "Nuevo evento",
+          "Elige el disparador",
+          "Filtra por !dice",
           "Vincula las acciones"
         ]
       },
@@ -166,12 +166,12 @@
         "title": "Chat events and commands",
         "description": "Messages, emotes and prefixed commands as triggers.",
         "steps": [
-          "Chat as a trigger",
-          "Find your chat rules",
-          "Create a new rule",
-          "Pick the chat type",
-          "Filter by message content",
-          "Link the actions"
+          "Choose a command",
+          "Find a chat rule",
+          "New event",
+          "Choose the trigger",
+          "Match !dice",
+          "Link actions"
         ]
       }
     },
@@ -193,26 +193,26 @@
         "title": "Eventos de regalo",
         "description": "Agradecimientos y efectos por tipo, cantidad y valor del regalo.",
         "steps": [
-          "Regalos como disparador",
-          "Encuentra tus reglas de regalo",
-          "Crea una regla nueva",
+          "Elige un regalo",
+          "Busca la regla",
+          "Nuevo evento",
           "Elige live.gift",
-          "Filtra por tipo y valor",
+          "Filtra por rosa",
           "Vincula las acciones",
-          "Cooldown por espectador"
+          "Limita repeticiones"
         ]
       },
       "en": {
         "title": "Gift events",
         "description": "Thank-yous and effects by gift type, count and value.",
         "steps": [
-          "Gifts as a trigger",
-          "Find your gift rules",
-          "Create a new rule",
-          "Pick live.gift",
-          "Filter by type and value",
-          "Link the actions",
-          "Per-viewer cooldown"
+          "Choose a gift",
+          "Find a gift rule",
+          "New event",
+          "Choose live.gift",
+          "Filter for Rose",
+          "Link actions",
+          "Limit repeats"
         ]
       }
     },
@@ -233,11 +233,11 @@
         "title": "Eventos sociales",
         "description": "Follows, likes y shares con umbrales para alto volumen.",
         "steps": [
-          "Interacción social como disparador",
-          "Encuentra tus reglas sociales",
-          "Crea una regla nueva",
-          "Elige follow, like o share",
-          "Umbrales para alto volumen",
+          "Elige una interacción",
+          "Revisa las acciones",
+          "Nuevo evento",
+          "Elige live.like",
+          "Define el mínimo",
           "Vincula las acciones"
         ]
       },
@@ -245,12 +245,12 @@
         "title": "Social events",
         "description": "Follows, likes and shares with high-volume thresholds.",
         "steps": [
-          "Social interaction as a trigger",
-          "Find your social rules",
-          "Create a new rule",
-          "Pick follow, like or share",
-          "Thresholds for high volume",
-          "Link the actions"
+          "Choose an interaction",
+          "Check shared actions",
+          "New event",
+          "Choose live.like",
+          "Set a minimum",
+          "Link actions"
         ]
       }
     },
@@ -271,11 +271,11 @@
         "title": "Eventos de sala",
         "description": "Entradas, estadísticas y ciclo de vida de la conexión.",
         "steps": [
-          "La sala como disparador",
-          "Encuentra tus reglas de sala",
-          "Crea una regla nueva",
-          "Elige join, stats o conexión",
-          "Filtra entradas relevantes",
+          "Elige un evento de sala",
+          "Revisa los saludos",
+          "Nuevo evento",
+          "Elige live.join",
+          "Filtra las entradas",
           "Vincula las acciones"
         ]
       },
@@ -283,12 +283,12 @@
         "title": "Room events",
         "description": "Joins, stats and the connection lifecycle.",
         "steps": [
-          "The room as a trigger",
-          "Find your room rules",
-          "Create a new rule",
-          "Pick join, stats or connection",
-          "Filter relevant joins",
-          "Link the actions"
+          "Choose a room event",
+          "Review welcomes",
+          "New event",
+          "Choose live.join",
+          "Filter arrivals",
+          "Link actions"
         ]
       }
     },
@@ -307,26 +307,26 @@
       ],
       "es": {
         "title": "Acciones de sonido",
-        "description": "Alertas visuales y efectos de audio reutilizables.",
+        "description": "Reproduce un archivo local cuando se cumpla una regla.",
         "steps": [
-          "Acciones de sonido",
-          "Encuentra tus acciones de media",
-          "Crea una acción reutilizable",
-          "Identifica la acción",
-          "Configura el efecto",
+          "Busca una acción de audio",
+          "Revisa los eventos",
+          "Nueva acción",
+          "Nombra la acción",
+          "Prueba el volumen",
           "Revisa los permisos"
         ]
       },
       "en": {
         "title": "Sound actions",
-        "description": "Reusable visual alerts and audio effects.",
+        "description": "Play a local file when an event matches.",
         "steps": [
-          "Sound actions",
-          "Find your media actions",
-          "Create a reusable action",
-          "Identify the action",
-          "Configure the effect",
-          "Review permissions"
+          "Find a sound action",
+          "Check linked events",
+          "New action",
+          "Name the action",
+          "Test the volume",
+          "Check file access"
         ]
       }
     },
@@ -347,11 +347,11 @@
         "title": "Acciones de voz (TTS)",
         "description": "Lectura en voz alta de mensajes y anuncios.",
         "steps": [
-          "Acciones de voz (TTS)",
-          "Encuentra tus acciones TTS",
-          "Crea una acción reutilizable",
-          "Identifica la acción",
-          "Configura voz y texto",
+          "Busca una acción de voz",
+          "Revisa los eventos",
+          "Nueva acción",
+          "Nombra la acción",
+          "Elige la voz",
           "Revisa los permisos"
         ]
       },
@@ -359,11 +359,11 @@
         "title": "Voice actions (TTS)",
         "description": "Reading messages and announcements aloud.",
         "steps": [
-          "Voice actions (TTS)",
-          "Find your TTS actions",
-          "Create a reusable action",
-          "Identify the action",
-          "Configure voice and text",
+          "Find a voice action",
+          "Check linked events",
+          "New action",
+          "Name the action",
+          "Choose a voice",
           "Review permissions"
         ]
       }
@@ -383,26 +383,26 @@
       ],
       "es": {
         "title": "Acciones webhook (HTTP)",
-        "description": "Llamadas a servicios externos con secretos seguros.",
+        "description": "Llama a un servicio sin exponer su token.",
         "steps": [
-          "Acciones webhook (HTTP)",
-          "Encuentra tus webhooks",
-          "Crea una acción reutilizable",
-          "Identifica la acción",
-          "Configura la llamada",
-          "Revisa los permisos de red"
+          "Busca acciones HTTP",
+          "Reutiliza el webhook",
+          "Nueva acción",
+          "Nombra la acción",
+          "Configura la petición",
+          "Verifica los destinos"
         ]
       },
       "en": {
         "title": "Webhook actions (HTTP)",
-        "description": "Calls to external services with safe secrets.",
+        "description": "Call a service without exposing its token.",
         "steps": [
-          "Webhook actions (HTTP)",
-          "Find your webhooks",
-          "Create a reusable action",
-          "Identify the action",
-          "Configure the call",
-          "Review network permissions"
+          "Find HTTP actions",
+          "Reuse a webhook",
+          "New action",
+          "Name the action",
+          "Set up the request",
+          "Verify destinations"
         ]
       }
     },
@@ -421,26 +421,26 @@
       ],
       "es": {
         "title": "Variables en acciones",
-        "description": "Interpolación de capturas y valores compartidos.",
+        "description": "Añade el nombre del espectador a un saludo.",
         "steps": [
-          "Variables dentro de acciones",
-          "Encuentra acciones con variables",
-          "Crea una acción reutilizable",
-          "Identifica la acción",
-          "Interpola valores en el texto",
-          "Secretos y permisos"
+          "Personaliza un mensaje",
+          "Revisa las referencias",
+          "Nueva acción",
+          "Nombra la acción",
+          "Inserta un nombre",
+          "Protege los secretos"
         ]
       },
       "en": {
         "title": "Variables in actions",
-        "description": "Interpolating captures and shared values.",
+        "description": "Add the viewer’s name to a greeting.",
         "steps": [
-          "Variables inside actions",
-          "Find actions using variables",
-          "Create a reusable action",
-          "Identify the action",
-          "Interpolate values in text",
-          "Secrets and permissions"
+          "Personalize a message",
+          "Check references",
+          "New action",
+          "Name the action",
+          "Insert a name",
+          "Protect secrets"
         ]
       }
     },
@@ -457,21 +457,21 @@
       ],
       "es": {
         "title": "Filtros y condiciones",
-        "description": "Operadores, cuantificadores y verificación de omisiones.",
+        "description": "Detecta una frase y combina dos condiciones.",
         "steps": [
-          "Qué son los filtros",
-          "Verifica en el historial",
-          "Operadores de comparación",
-          "Combina las condiciones"
+          "Elige una regla",
+          "Comprueba el filtro",
+          "Elige la comparación",
+          "Combina condiciones"
         ]
       },
       "en": {
         "title": "Filters and conditions",
-        "description": "Operators, quantifiers and skip verification.",
+        "description": "Match a phrase and combine two conditions.",
         "steps": [
-          "What filters are",
-          "Verify in the history",
-          "Comparison operators",
+          "Choose a rule",
+          "Check the match",
+          "Choose a comparison",
           "Combine conditions"
         ]
       }
@@ -488,23 +488,23 @@
         "runMode"
       ],
       "es": {
-        "title": "Cooldowns y modos",
-        "description": "Alcance global/por usuario y ejecución all o random.",
+        "title": "Espera y ejecución",
+        "description": "Controla la frecuencia y el orden de las acciones.",
         "steps": [
-          "Por qué importan los cooldowns",
-          "Verifica omisiones",
-          "Alcance global o por usuario",
-          "Modo de ejecución all o random"
+          "Limita repeticiones",
+          "Comprueba la espera",
+          "Elige quién espera",
+          "Elige cómo ejecutar"
         ]
       },
       "en": {
         "title": "Cooldowns and run modes",
-        "description": "Global/per-user scope and all or random execution.",
+        "description": "Control how often actions run and in what order.",
         "steps": [
-          "Why cooldowns matter",
-          "Verify skips",
-          "Global or per-user scope",
-          "all or random run mode"
+          "Limit repeats",
+          "Check timing",
+          "Choose who waits",
+          "Choose a run mode"
         ]
       }
     },
@@ -522,18 +522,18 @@
         "title": "Plantillas de reglas",
         "description": "Configuraciones listas para revisar, importar y ajustar.",
         "steps": [
-          "Empieza con una plantilla",
-          "Revisa lo importado",
-          "Ajusta antes de activar"
+          "Explora plantillas",
+          "Revisa la importación",
+          "Revisa antes de activar"
         ]
       },
       "en": {
         "title": "Rule templates",
         "description": "Configurations ready to review, import and adjust.",
         "steps": [
-          "Start from a template",
-          "Review what was imported",
-          "Adjust before enabling"
+          "Browse templates",
+          "Review the import",
+          "Check before enabling"
         ]
       }
     },
@@ -553,21 +553,21 @@
         "title": "Conectar un creador",
         "description": "Comprueba el creador, las salas LIVE y las integraciones instaladas.",
         "steps": [
-          "Comprueba tu plataforma",
-          "Elige un creador",
-          "Conexión automática",
-          "Explora salas LIVE",
-          "Comprueba integraciones"
+          "Elige plataforma",
+          "Indica el usuario",
+          "Espera un LIVE",
+          "Busca una sala",
+          "Revisa los servicios"
         ]
       },
       "en": {
         "title": "Connect a creator",
         "description": "Check the creator, live rooms and installed integrations.",
         "steps": [
-          "Check your platform",
-          "Choose a creator",
-          "Automatic connection",
-          "Explore LIVE rooms",
+          "Pick a platform",
+          "Enter the handle",
+          "Wait for a LIVE",
+          "Find a room",
           "Check integrations"
         ]
       }
@@ -587,20 +587,20 @@
         "title": "Recuperación de conexión",
         "description": "Diagnostica salas offline, autenticación e integraciones.",
         "steps": [
-          "Verifica la plataforma",
-          "Revisa creador y estado",
-          "Verifica la sala LIVE",
-          "Revisa integraciones tras reconectar"
+          "Revisa el proveedor",
+          "Consulta el estado",
+          "Actualiza la lista",
+          "Revisa los servicios"
         ]
       },
       "en": {
         "title": "Connection recovery",
         "description": "Diagnose offline rooms, authentication and integration recovery.",
         "steps": [
-          "Verify the platform",
-          "Recheck the creator and state",
-          "Verify the LIVE room",
-          "Check integrations after reconnecting"
+          "Check the provider",
+          "Check the status",
+          "Refresh the list",
+          "Check each service"
         ]
       }
     },
@@ -620,19 +620,19 @@
         "title": "Plugins",
         "description": "Explora, inspecciona e instala plugins de forma segura.",
         "steps": [
-          "Instalados y Explorar",
-          "Explora el catálogo",
+          "Revisa Instalados",
+          "Abre Explorar",
           "Busca un paquete",
           "Más opciones",
-          "Vuelve a detectar plugins"
+          "Vuelve a buscar"
         ]
       },
       "en": {
         "title": "Plugins",
         "description": "Explore, inspect and install plugins safely.",
         "steps": [
-          "Installed and Explore",
-          "Explore the catalog",
+          "Check installed plugins",
+          "Open Explore",
           "Find a package",
           "More options",
           "Rescan plugins"
@@ -654,20 +654,20 @@
         "title": "Configurar un plugin",
         "description": "Permisos, ajustes, conexión y acciones de prueba.",
         "steps": [
-          "Abre el plugin instalado",
-          "Revisa el estado y los permisos",
-          "Configura ajustes",
-          "Conecta y prueba"
+          "Abre un plugin",
+          "Revisa los permisos",
+          "Guarda los ajustes",
+          "Prueba la conexión"
         ]
       },
       "en": {
         "title": "Configure a plugin",
         "description": "Permissions, settings, connection and test actions.",
         "steps": [
-          "Open the installed plugin",
-          "Review state and permissions",
-          "Configure settings",
-          "Connect and test"
+          "Open a plugin",
+          "Review permissions",
+          "Save settings",
+          "Test the connection"
         ]
       }
     },
@@ -686,10 +686,10 @@
         "title": "Puntos",
         "description": "Revisa las reglas de puntos y la clasificación confirmada.",
         "steps": [
-          "Revisa reglas de puntos",
-          "Configura las interacciones",
-          "Guarda tu configuración",
-          "Inspecciona puntos confirmados"
+          "Revisa las reglas",
+          "Asigna los puntos",
+          "Guarda los valores",
+          "Comprueba un saldo"
         ]
       },
       "en": {
@@ -697,8 +697,8 @@
         "description": "Review earning rules and the confirmed leaderboard.",
         "steps": [
           "Review earning rules",
-          "Configure interactions",
-          "Save your configuration",
+          "Set a rate",
+          "Save the rates",
           "Inspect committed points"
         ]
       }
@@ -720,24 +720,24 @@
         "title": "Estadísticas",
         "description": "Rangos de fechas, métricas, actividad y contribuyentes.",
         "steps": [
-          "Elige el rango de fechas",
-          "Lee las métricas de un vistazo",
-          "Lee la actividad",
-          "Revisa los datos clave",
-          "Busca contribuyentes",
-          "Revisa cada emisión"
+          "Elige el periodo",
+          "Compara los totales",
+          "Busca el pico",
+          "Revisa los promedios",
+          "Busca espectadores",
+          "Compara directos"
         ]
       },
       "en": {
         "title": "Analytics",
         "description": "Date ranges, metrics, activity and top contributors.",
         "steps": [
-          "Choose the date range",
-          "Read the metrics at a glance",
-          "Read the activity chart",
-          "Check the key facts",
-          "Search contributors",
-          "Review each broadcast"
+          "Choose a period",
+          "Compare totals",
+          "Find the peak",
+          "Check the averages",
+          "Find top viewers",
+          "Compare broadcasts"
         ]
       }
     },
@@ -755,18 +755,18 @@
         "title": "Diagnóstico",
         "description": "Inspecciona el registro de la sesión y exporta evidencia.",
         "steps": [
-          "Inspecciona el historial acotado",
-          "Reduce el registro",
-          "Revisa evidencia y recupera"
+          "Busca errores repetidos",
+          "Filtra el registro",
+          "Comparte con cuidado"
         ]
       },
       "en": {
         "title": "Diagnostics",
         "description": "Inspect the session log and export evidence.",
         "steps": [
-          "Inspect bounded history",
-          "Narrow down the log",
-          "Review evidence and recover"
+          "Find repeated errors",
+          "Filter the log",
+          "Share safely"
         ]
       }
     },
@@ -786,22 +786,22 @@
         "title": "Feed en vivo",
         "description": "Chat, regalos y reacciones que llegan de la sala LIVE.",
         "steps": [
-          "Elige la vista del feed",
-          "Filtra la actividad",
+          "Elige la vista",
+          "Filtra eventos",
           "Busca un mensaje",
-          "Lee el muro en vivo",
-          "Pausar, limpiar e inspeccionar"
+          "Lee el feed",
+          "Pausa el desplazamiento"
         ]
       },
       "en": {
         "title": "Live feed",
         "description": "Chat, gifts and reactions arriving from the live room.",
         "steps": [
-          "Choose the feed view",
-          "Filter the activity",
-          "Search for a message",
-          "Read the live wall",
-          "Pause, clear and inspect"
+          "Choose a view",
+          "Filter events",
+          "Find a message",
+          "Read the feed",
+          "Pause scrolling"
         ]
       }
     },
@@ -822,9 +822,9 @@
         "description": "Inspecciona espectadores, evidencia de eventos y perfiles.",
         "steps": [
           "Abre el inspector",
-          "Entiende el panel",
-          "Compara espectadores activos",
-          "Inspecciona un evento",
+          "Elige la pestaña",
+          "Compara los rankings",
+          "Revisa un evento",
           "Abre el perfil"
         ]
       },
@@ -833,10 +833,10 @@
         "description": "Inspect viewers, event evidence and viewer profiles.",
         "steps": [
           "Open the inspector",
-          "Understand the panel",
-          "Compare active viewers",
-          "Inspect one event",
-          "Open a viewer profile"
+          "Choose a tab",
+          "Compare rankings",
+          "Inspect an event",
+          "Open the profile"
         ]
       }
     },
@@ -856,8 +856,8 @@
         "description": "Idioma, modo de revisión y actualizaciones de la aplicación.",
         "steps": [
           "Elige una sección",
-          "Cambia el idioma",
-          "Resuelve cambios simultáneos",
+          "Elige el idioma",
+          "Revisa conflictos",
           "Busca actualizaciones"
         ]
       },
@@ -865,10 +865,10 @@
         "title": "Settings",
         "description": "Language, review mode and application updates.",
         "steps": [
-          "Choose a settings section",
-          "Change the language",
-          "Resolve concurrent changes",
-          "Check updates manually"
+          "Choose a section",
+          "Choose a language",
+          "Review conflicts",
+          "Check for updates"
         ]
       }
     }
