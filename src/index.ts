@@ -7,6 +7,8 @@ export { default as Card } from './Card.vue';
 export { default as SearchInput } from './SearchInput.vue';
 export { default as NavigationList } from './NavigationList.vue';
 export { default as TextField } from './fields/TextField.vue';
+export { default as AccountForm } from './fields/AccountForm.vue';
+export type { AccountFormLabels } from './fields/types';
 export { default as TextArea } from './fields/TextArea.vue';
 export { default as Checkbox } from './fields/Checkbox.vue';
 export { default as Switch } from './fields/Switch.vue';

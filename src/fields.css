@@ -515,3 +515,79 @@
   color: var(--color-text-disabled);
   cursor: default;
 }
+
+/* AccountForm owns its spacing, the host chooses the page or dialog surface. */
+.rm-account-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--space-6);
+  color: var(--color-text);
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+}
+.rm-account-form:not(.rm-account-form--compact) {
+  --control-height-md: max(46px, var(--control-height-touch));
+  --control-padding-x: var(--space-5);
+  --font-size-md: 1rem;
+}
+.rm-account-form h2 {
+  font-size: 1.55rem;
+  line-height: var(--line-height-tight);
+  margin: 0 0 var(--space-3);
+  letter-spacing: -.025em;
+}
+.rm-account-form p { margin: 0; color: var(--color-text-muted); line-height: 1.5; }
+.rm-account-form label, .rm-account-form .base-button { font-weight: var(--font-weight-semibold); }
+.rm-account-form__field { display: grid; gap: var(--space-3); min-width: 0; }
+.rm-account-form__field p { font-size: var(--font-size-sm); }
+.rm-account-form .base-text-field { gap: var(--space-4); }
+.rm-account-form .base-text-field:not(.base-text-field--invalid, :focus-within) {
+  border-color: color-mix(in srgb, var(--color-text) 38%, var(--color-bg-field));
+}
+.rm-account-form .base-text-field:not(.base-text-field--invalid, :focus-within):hover {
+  border-color: var(--color-text-muted);
+}
+.rm-account-form .base-text-field__reveal {
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-md);
+  height: 100%;
+  margin-inline-end: calc(-1 * var(--control-padding-x));
+}
+.rm-account-form__switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: var(--space-2);
+}
+.rm-account-form__switch .base-button {
+  padding-inline: var(--space-3);
+  color: var(--color-text-accent);
+}
+.rm-account-form .base-button {
+  height: auto;
+  min-height: var(--control-height-md);
+  white-space: normal;
+}
+.rm-account-form__status:empty { position: absolute; }
+.rm-account-form__status:not(:empty) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-text-warning) 10%, var(--color-bg-panel));
+}
+.rm-account-form__status svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: var(--space-1);
+  color: var(--color-text-warning);
+}
+.rm-account-form--compact { gap: var(--space-5); }
+.rm-account-form--compact h2 { font-size: var(--font-size-lg); }
+.rm-account-form--compact .rm-account-form__field { gap: var(--space-2); }
