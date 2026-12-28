@@ -57,3 +57,11 @@ export function filterTutorials(items: readonly TutorialEntry[], groups: readonl
   if (sort === 'alphabetical') results.sort((a, b) => a.title.localeCompare(b.title, locale));
   return results;
 }
+
+/** A read-only illustration. Values are text, never HTML, form models or URLs to visit. */
+export interface TutorialSceneRow {
+  kind: 'field' | 'search' | 'select' | 'toggle' | 'check' | 'button' | 'code' | 'metric' | 'chart' | 'success';
+  label?: string;
+  value: string;
+  active?: boolean;
+}

@@ -72,6 +72,8 @@ export { default as TutorialDetail } from './tutorials/TutorialDetail.vue';
 export type { TutorialCategory, TutorialEntry, TutorialLabels, TutorialSort } from './tutorials/types';
 export { default as TutorialSteps } from './tutorials/TutorialSteps.vue';
 export { default as TutorialPreview } from './tutorials/TutorialPreview.vue';
+export { default as TutorialScene } from './tutorials/TutorialScene.vue';
+export type { TutorialSceneRow } from './tutorials/types';
 export { default as TutorialFrame } from './tutorials/TutorialFrame.vue';
 export { default as AdaptiveSegmented } from './components/AdaptiveSegmented.vue';
 export { default as CatalogRow } from './components/CatalogRow.vue';
