@@ -1,6 +1,6 @@
 {
   "workspace": {
-    "title": "Pantallas de TikTools",
+    "title": "Pantallas de RemakeLive Studio",
     "screen": "Pantalla",
     "language": "Idioma de la demo",
     "width": "Ancho",
@@ -27,7 +27,7 @@
     "disconnect": "Desconectar",
     "navigation": "Espacio de trabajo",
     "collapse": "Solo iconos",
-    "insertActivity": "Insertar actividad de TikTools"
+    "insertActivity": "Insertar actividad de RemakeLive Studio"
   },
   "activityLab": {
     "feed": "Actividad",
@@ -152,7 +152,7 @@
     "analytics": "Estadísticas",
     "settings": "Configuración",
     "closed": "Guía cerrada. Reinicia para volver al primer paso.",
-    "preview": "TikTools · Demo",
+    "preview": "RemakeLive Studio · Demo",
     "resetPreview": "Reiniciar pantalla",
     "full": "Pantalla completa",
     "exit": "Salir de pantalla completa",
@@ -848,8 +848,8 @@
     "motionNormal": "Normal",
     "presets": "Preajustes",
     "presetDefault": "Predeterminado",
-    "presetTikTools": "TikTools",
-    "presetTikToolsLight": "TikTools claro",
+    "presetTikTools": "RemakeLive Studio",
+    "presetTikToolsLight": "RemakeLive Studio claro",
     "presetLight": "Claro",
     "presetCompact": "Compacto",
     "presetEmerald": "Esmeralda oscuro",
@@ -1053,7 +1053,7 @@
     "accessibilityReport": "Elementos enfocables visibles: {focusable}. Posiblemente sin nombre: {unlabeled}. Imágenes sin atributo alt: {missingAlt}.",
     "accessibilityNote": "No sustituye una auditoría: no comprueba contraste, orden de lectura, contenido teleportado ni el significado de las etiquetas.",
     "refreshReview": "Actualizar revisión",
-    "nonPortableNote": "Este componente pertenece a TikTools o es una propuesta; se muestran solo las propiedades de la muestra, no una importación portable.",
+    "nonPortableNote": "Este componente pertenece a RemakeLive Studio o es una propuesta; se muestran solo las propiedades de la muestra, no una importación portable.",
     "tagLabel": "Etiqueta",
     "jsonPropsLabel": "Propiedades JSON",
     "cssTokensLabel": "Tokens CSS",

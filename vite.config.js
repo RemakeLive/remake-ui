@@ -23,8 +23,11 @@ function checkCatalog() {
 function demoProxy(mode) {
   const origin = loadEnv(mode, root, 'TIKTOOLS_').TIKTOOLS_DEMO_ORIGIN;
   return {
-    '^/TikTools-app/demo/': {
+    // Use the Pages origin that hosts the gallery. During the rename an
+    // already published demo can still reference assets under its old base.
+    '^/(?:remakelive-studio/demo/|TikTools-app/demo/assets/)': {
       target: origin || 'https://remakelive.github.io',
+      rewrite: path => path.replace(/^\/TikTools-app\/demo\/assets\//, '/remakelive-studio/demo/assets/'),
       changeOrigin: true,
       configure(proxy) {
         proxy.on('proxyReq', request => {

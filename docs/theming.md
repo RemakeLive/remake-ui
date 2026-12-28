@@ -106,7 +106,7 @@ Charts, tutorials and avatars accept optional consumer colour data (`color` prop
 
 ## Appearance generator and exports (gallery)
 
-The gallery's **Appearance** panel is a playground for this token contract. Its built-in presets include TikTools dark/light, default, light, compact, dark emerald, warm light, and high contrast; it also accepts custom accent colours, surfaces, borders, typography, radius/density, shadow, finish and motion settings. Presets can be saved locally and imported/exported as JSON or CSS.
+The gallery's **Appearance** panel is a playground for this token contract. Its built-in presets include RemakeLive Studio dark/light, default, light, compact, dark emerald, warm light, and high contrast; it also accepts custom accent colours, surfaces, borders, typography, radius/density, shadow, finish and motion settings. Presets can be saved locally and imported/exported as JSON or CSS.
 
 The CSS export format is a comment header followed by token declarations:
 
@@ -126,7 +126,7 @@ The generator in `packages/themes/index.ts` derives secondary states from the ch
 - Explicit surface combinations that cannot share a readable foreground are rejected instead of producing inaccessible card/panel combinations.
 - Card and control surfaces update their raised/overlay and distinct hover/active tokens.
 - Custom border colour/opacity also derives `--color-border-strong` and `--color-border-subtle`; default settings keep the base palette.
-- The TikTools presets use the `brand` font option (Public Sans, bundled by the gallery), crimson brand accent, site-inspired surfaces and tactile button depth; the finish setting emits `--button-*` tokens only when tactile depth is enabled.
+- The RemakeLive Studio presets use the `brand` font option (Public Sans, bundled by the gallery), crimson brand accent, site-inspired surfaces and tactile button depth; the finish setting emits `--button-*` tokens only when tactile depth is enabled.
 
 ## Coverage and exceptions
 
@@ -134,9 +134,9 @@ See [theme-audit.md](theme-audit.md) for the full component coverage matrix, int
 
 ## Gallery screenshots
 
-| Dark · TikTools | Light · TikTools |
+| Dark · RemakeLive Studio | Light · RemakeLive Studio |
 | --- | --- |
-| ![Gallery dark TikTools](screenshots/gallery-dark-tiktools.png) | ![Gallery light TikTools](screenshots/gallery-light-tiktools.png) |
+| ![Gallery dark RemakeLive Studio](screenshots/gallery-dark-tiktools.png) | ![Gallery light RemakeLive Studio](screenshots/gallery-light-tiktools.png) |
 | **Dark · default accent** | **Dark · emerald accent** |
 | ![Gallery dark default](screenshots/gallery-dark-default.png) | ![Gallery dark emerald](screenshots/gallery-dark-emerald.png) |
 | **Light · violet accent** | **Light · amber accent** |

@@ -1,8 +1,8 @@
-// Run with Bun and a TikTools checkout. Keep its registry out of the UI package.
+// Run with Bun and a RemakeLive Studio checkout. Keep its registry out of the UI package.
 import { resolve } from 'node:path';
 
 const checkout = process.argv[2];
-if (!checkout) throw new Error('Usage: bun scripts/sync-tutorials.ts /path/to/TikTools-app');
+if (!checkout) throw new Error('Usage: bun scripts/sync-tutorials.ts /path/to/remakelive-studio');
 const web = resolve(checkout, 'src/web');
 const { tourRegistry, tourCatalogs } = await import(resolve(web, 'features/guided-help/model/registry.ts'));
 const { tourCategory } = await import(resolve(web, 'features/guided-help/model/tutorial-taxonomy.ts'));

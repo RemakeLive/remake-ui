@@ -76,7 +76,7 @@ try {
         const guide = new URL(await preview.locator('iframe').getAttribute('src')).searchParams.get('tour');
         throw new Error(
           `Tutorial contract mismatch [${lang}/${guide}]: expected ${JSON.stringify(label)}, received ${JSON.stringify(actual)}. ` +
-          'Check the deployed TikTools demo and refresh demo/tutorials/tours.json with scripts/sync-tutorials.ts.',
+          'Check the deployed RemakeLive Studio demo and refresh demo/tutorials/tours.json with scripts/sync-tutorials.ts.',
           { cause },
         );
       }

@@ -1,6 +1,6 @@
 # Remake UI
 
-Remake UI is a Vue 3 component library extracted from TikTools. It provides accessible, themeable controls, layout primitives, overlays, feedback components and data displays. The gallery also includes a visual constructor for composing portable components.
+Remake UI is a Vue 3 component library extracted from RemakeLive Studio. It provides accessible, themeable controls, layout primitives, overlays, feedback components and data displays. The gallery also includes a visual constructor for composing portable components.
 
 ## Install
 
@@ -115,7 +115,7 @@ Every public component consumes semantic CSS custom properties under `.rm-theme`
 
 See [docs/theming.md](docs/theming.md) for the supported token API, custom-theme and component-scoped examples, the appearance generator/export format, and [docs/theme-audit.md](docs/theme-audit.md) for the full component coverage matrix and intentional exceptions.
 
-The Appearance panel includes representative presets (TikTools dark/light, default, light, compact, dark emerald, warm light, high contrast), and the `ThemeCustomization` gallery example demonstrates token-scoped component customization. Gallery screenshots for representative themes are in `docs/screenshots/`; `tests/theme-browser.mjs` verifies interactive states in Chromium.
+The Appearance panel includes representative presets (RemakeLive Studio dark/light, default, light, compact, dark emerald, warm light, high contrast), and the `ThemeCustomization` gallery example demonstrates token-scoped component customization. Gallery screenshots for representative themes are in `docs/screenshots/`; `tests/theme-browser.mjs` verifies interactive states in Chromium.
 
 ```
 docs/screenshots/gallery-dark-default.png
@@ -124,7 +124,7 @@ docs/screenshots/gallery-light-violet.png
 docs/screenshots/gallery-light-amber.png
 ```
 
-Run `bun install` and `bun run dev` to explore the gallery locally. No TikTools checkout is required. The [private compatibility kit](demo/catalog-kit/README.md) and original advanced components were adapted from MIT-licensed TikTools commit `0d1634de59212e3a715e7bf0c47fe03a68d91277`. Additional form, review, editor, feedback and chart components are adapted from [TikTools-app](https://github.com/RemakeLive/TikTools-app/tree/remake/src/web). The demo kit stays outside the public UI package.
+Run `bun install` and `bun run dev` to explore the gallery locally. No RemakeLive Studio checkout is required. The [private compatibility kit](demo/catalog-kit/README.md) and original advanced components were adapted from MIT-licensed RemakeLive Studio commit `0d1634de59212e3a715e7bf0c47fe03a68d91277`. Additional form, review, editor, feedback and chart components are adapted from [RemakeLive Studio](https://github.com/RemakeLive/remakelive-studio/tree/remake/src/web). The demo kit stays outside the public UI package.
 
 To reproduce the GitHub Pages build, run:
 
@@ -477,7 +477,7 @@ Chromium interaction smoke.
 
 ## License
 
-[MIT](LICENSE). The original components and tokens were extracted from TikTools.
+[MIT](LICENSE). The original components and tokens were extracted from RemakeLive Studio.
 
 
 ## Interaction motion
@@ -543,8 +543,8 @@ the same opt-in setting as the other interactions. Reduced motion replaces
 automatic playback with manual steps. The standalone view inherits the
 gallery theme and respects the system motion preference.
 
-The local English fixture follows TikTools' web demo at
-`/demo/?locale=en&theme=dark&route=/automations`. Its data resets on
+The local English fixture follows RemakeLive Studio's web demo at
+[the Automations screen](https://remakelive.stream/remakelive-studio/demo/?locale=en&theme=dark&route=/automations). Its data resets on
 unmount. Use this to compare Events and Actions. The surrounding menus,
 profile and connection status provide context. The editor supports a local
 subset of triggers and fields, and tests preview text without execution.
@@ -635,22 +635,22 @@ document for two-way synchronization. The child posts
 `{ type: 'remake-tutorial:select', step: id }` only from its own parent and
 origin. The child owns navigation, capabilities and task completion.
 
-The lab uses TikTools' real demo workspace with fixture data. To refresh
-the snapshot, run `bun scripts/sync-tutorials.ts /path/to/TikTools-app`.
+The lab uses RemakeLive Studio's real demo workspace with fixture data. To refresh
+the snapshot, run `bun scripts/sync-tutorials.ts /path/to/remakelive-studio`.
 For local browser tests, use three terminals and keep both servers running.
 
-1. In a clean TikTools checkout, build and serve the site.
+1. In a [RemakeLive Studio checkout](https://github.com/RemakeLive/remakelive-studio), start the demo.
 
    ```sh
-   bun scripts/task.ts site build
-   TIKTOOLS_SITE_PORT=4188 bun scripts/task.ts site preview
+   bun ci
+   bun scripts/task.ts demo dev
    ```
 
 2. In Remake UI, start the gallery with the local demo proxy.
 
    ```sh
    bun install --frozen-lockfile
-   TIKTOOLS_DEMO_ORIGIN=http://127.0.0.1:4188 bun run dev --host 127.0.0.1 --port 4187 --strictPort
+   TIKTOOLS_DEMO_ORIGIN=http://127.0.0.1:4174 bun run dev --host 127.0.0.1 --port 4187 --strictPort
    ```
 
 3. In Remake UI, run the gallery checks and walk all embedded guides.
@@ -667,12 +667,12 @@ For local browser tests, use three terminals and keep both servers running.
 The test defaults to `http://127.0.0.1:4187/`. Set `TUTORIAL_URL` to use
 another gallery URL, including its trailing slash. Vite proxies only the demo path.
 
-Deploy the matching TikTools demo before publishing the Remake UI gallery.
+Deploy the matching RemakeLive Studio demo before publishing the Remake UI gallery.
 The Pages workflow checks every guide in Spanish and English against the live
 demo on pull requests and again before deployment. A mismatch reports the tour,
 language, expected title and actual title. If the demo changed, synchronize
-`demo/tutorials/tours.json` from the deployed TikTools source (or deploy a
-compatible TikTools build), then rerun the check. Do not bypass the compatibility
+`demo/tutorials/tours.json` from the deployed RemakeLive Studio source (or deploy a
+compatible RemakeLive Studio build), then rerun the check. Do not bypass the compatibility
 gate: the gallery and embedded demo must agree before publication.
 
 ### Collection controls
@@ -744,7 +744,7 @@ Import its stylesheet from `@remakelive/adaptive-header/style.css`.
 
 ## Workspace components
 
-The [screens lab](https://remakelive.github.io/remake-ui/#/screens) loads ten scenarios from the TikTools demo. Its language selector controls the embedded app independently of the English or Spanish catalog. It supports Spanish, English, Portuguese, French, Japanese and Chinese. Use the slider to change the available width, or open the current scenario in a new tab. The overflow indicator measures the same-origin document. Individual scrollable tables and lists can still scroll within it.
+The [screens lab](https://remakelive.github.io/remake-ui/#/screens) loads ten scenarios from the RemakeLive Studio demo. Its language selector controls the embedded app independently of the English or Spanish catalog. It supports Spanish, English, Portuguese, French, Japanese and Chinese. Use the slider to change the available width, or open the current scenario in a new tab. The overflow indicator measures the same-origin document. Individual scrollable tables and lists can still scroll within it.
 
 | Surface | Components | State owned by the consumer |
 | --- | --- | --- |

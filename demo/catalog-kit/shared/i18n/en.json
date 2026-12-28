@@ -1,6 +1,6 @@
 {
   "workspace": {
-    "title": "TikTools screens",
+    "title": "RemakeLive Studio screens",
     "screen": "Screen",
     "language": "Demo language",
     "width": "Width",
@@ -27,7 +27,7 @@
     "disconnect": "Disconnect",
     "navigation": "Workspace",
     "collapse": "Icons only",
-    "insertActivity": "Insert TikTools activity"
+    "insertActivity": "Insert RemakeLive Studio activity"
   },
   "activityLab": {
     "feed": "Activity feed",
@@ -152,7 +152,7 @@
     "analytics": "Analytics",
     "settings": "Settings",
     "closed": "Guide closed. Reset to return to the first step.",
-    "preview": "TikTools · Demo",
+    "preview": "RemakeLive Studio · Demo",
     "resetPreview": "Reset screen",
     "full": "Full screen",
     "exit": "Exit full screen",
@@ -848,8 +848,8 @@
     "motionNormal": "Normal",
     "presets": "Presets",
     "presetDefault": "Default",
-    "presetTikTools": "TikTools",
-    "presetTikToolsLight": "TikTools light",
+    "presetTikTools": "RemakeLive Studio",
+    "presetTikToolsLight": "RemakeLive Studio light",
     "presetLight": "Light",
     "presetCompact": "Compact",
     "presetEmerald": "Dark emerald",
@@ -1053,7 +1053,7 @@
     "accessibilityReport": "Visible focusable elements: {focusable}. Possibly unlabeled: {unlabeled}. Images without alt text: {missingAlt}.",
     "accessibilityNote": "This does not replace an audit: it does not check contrast, reading order, teleported content, or label meaning.",
     "refreshReview": "Refresh review",
-    "nonPortableNote": "This component belongs to TikTools or is a proposal; only the sample properties are shown, not a portable import.",
+    "nonPortableNote": "This component belongs to RemakeLive Studio or is a proposal; only the sample properties are shown, not a portable import.",
     "tagLabel": "Tag",
     "jsonPropsLabel": "JSON properties",
     "cssTokensLabel": "CSS tokens",
